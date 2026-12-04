@@ -114,7 +114,7 @@ so.</p>
 </tr>
 <tr>
 <td><strong>Codebase and MCP</strong></td>
-<td>51 tools over MCP, a compact <code>/mcp/dev</code> profile for editors, a Claude Code plugin, and versioned knowledge packs of the skills your team already explains out loud. <a href="#connect-claude-code-and-other-mcp-clients">MCP</a> · <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/CODEBASE.md">Packs</a></td>
+<td>52 tools over MCP, a compact <code>/mcp/dev</code> profile for editors, a Claude Code plugin, and versioned knowledge packs of the skills your team already explains out loud. <a href="#connect-claude-code-and-other-mcp-clients">MCP</a> · <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/CODEBASE.md">Packs</a></td>
 </tr>
 <tr>
 <td><strong>Pull-request review</strong></td>
@@ -915,13 +915,13 @@ scope, through two tools, <code>search_project</code> and <code>ask_project</cod
 }
 </code></pre>
 <h3 id="what-an-agent-can-ask"><a class="anchor" href="#what-an-agent-can-ask" aria-label="Link to this section">#</a>What an agent can ask</h3>
-<p>The HTTP mount serves <strong>51 tools</strong>, and a client does not necessarily see all of
-them. Thirty-five are read-only; the sixteen that write — <code>add_repo</code>,
-<code>start_dep_audit</code>, <code>cancel_dep_audit</code>, <code>generate_docs</code>, <code>set_auto_review</code>,
+<p>The HTTP mount serves <strong>52 tools</strong>, and a client does not necessarily see all of
+them. Thirty-five are read-only; the seventeen that write — <code>add_repo</code>,
+<code>start_dep_audit</code>, <code>cancel_dep_audit</code>, <code>generate_docs</code>, <code>import_repo_docs</code>, <code>set_auto_review</code>,
 <code>migrate_consumers</code>, <code>ack_alert</code>, <code>retry_job</code>, <code>cancel_job</code>, <code>set_budget</code>,
 <code>update_review_setting</code>, <code>propose_review_rules</code>, <code>generate_review_rules</code>,
 <code>review_pr</code>, <code>index_repo</code>, <code>update_issue</code> —
-require a write scope (<code>write:repos</code>, <code>write:config</code>, <code>write:reviews</code>) that a
+require a write scope (<code>write:repos</code>, <code>write:config</code>, <code>write:reviews</code>, <code>write:docs</code>) that a
 default token does not carry, so they are absent from a read client's tool list
 and refused if called by name. This is what the read-only ones answer, and they are
 the questions a grep cannot:</p>
@@ -1004,7 +1004,7 @@ Claude Code picks it up automatically when this repository is open.</p>
 repositories in two languages — to a client that has checked out neither. The
 boundary a diff never crosses is the one this makes ordinary.</p>
 <p>The table below is the stdio server's graph-shaped set (<code>analyzer mcp serve</code>, 13 tools).
-The HTTP mount at <code>/mcp/</code> serves 51 tools in all (35 read, 16 write) over Streamable HTTP,
+The HTTP mount at <code>/mcp/</code> serves 52 tools in all (35 read, 17 write) over Streamable HTTP,
 authenticated like <code>/api/</code>, and a token sees only the ones its scopes allow. The graph
 lookups:</p>
 <div class="tablewrap"><table>
