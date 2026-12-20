@@ -49,7 +49,7 @@
     "Dependency and CVE audit, a CycloneDX SBOM and an evidence pack whose manifest of sha256 digests a third party can verify independently",
     "Fix from here: an alert or a finding opens an embedded session that edits the repository, and the runner opens a pull request; Celmis never merges or deploys",
     "Per-repository access control with visibility levels and deny globs",
-    "MCP server exposing 51 tools over the same index under the same access rules, 35 of them read-only, plus a compact developer profile and a Claude Code plugin",
+    "MCP server exposing 64 tools on one endpoint over the same index under the same access rules, 47 of them read-only, with browser sign-in and plugins for Claude Code, Codex and Cursor",
     "24 languages parsed, including 1C:Enterprise"
    ],
    "softwareRequirements": "Docker 24+ with Compose v2, about 4 GB of free RAM, and an API key for Google Gemini, Anthropic, OpenAI, OpenRouter, Groq or Mistral. Postgres and Qdrant are bundled.",
@@ -98,7 +98,7 @@
       "maxValue": 200,
       "unitText": "seats"
      },
-     "description": "Per seat per month, billed yearly, 6 to 200 seats. Adds single sign-on for everyone, repository sharing between workspaces and priority best-effort email support."
+     "description": "Per seat per month, billed yearly, 6 to 200 seats. Adds single sign-on for everyone, repository sharing between workspaces, help with deployment and priority best-effort email support."
     }
    ],
    "publisher": {
@@ -165,7 +165,7 @@
      "name": "How do coding agents such as Claude Code use Celmis?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Through MCP. A personal token names the repositories it may read; the /mcp/dev profile serves 11 read-only tools sized for an editor, including search across every readable repository and brief, which returns the team's own skills and checklists for a task. A Claude Code plugin configures it."
+      "text": "Through MCP, on one endpoint, /mcp/. A client signs in through the browser or with a personal token that names the repositories it may read. The code-reading tools find a symbol, read its body and list its callers across every readable repository, and brief returns the team's own skills and checklists for a task. Plugins configure Claude Code, Codex and Cursor."
      }
     },
     {
@@ -272,7 +272,7 @@
       <span class="badge"><b>AGPLv3</b> · source-available to every user</span>
       <span class="badge"><span class="g">●</span> <b>self-hosted</b> · one machine</span>
       <span class="badge"><b>24</b> languages parsed</span>
-      <span class="badge"><b>51</b> MCP tools</span>
+      <span class="badge"><b>64</b> MCP tools</span>
     </div>
   </div>
 </div>
@@ -405,7 +405,7 @@
       </div>
       <div class="row rv">
         <div class="who">Your own agent or editor needs to understand the codebase</div>
-        <p class="what">Point it at <code>/mcp/</code>. Fifty-one tools over the same index,
+        <p class="what">Point it at <code>/mcp/</code> and sign in through the browser. Sixty-four tools over the same index,
           under the same access rules — no second copy of your code anywhere.
           <a class="to" href="/mcp/">mcp server</a></p>
       </div>
@@ -435,7 +435,7 @@
       </div>
       <div class="row rv">
         <div class="who">Your team keeps explaining the same procedure to every new assistant</div>
-        <p class="what">Versioned knowledge packs of skills, API examples and checklists per workspace, read in the app and by coding assistants through a compact <code>/mcp/dev</code> profile and a Claude Code plugin.
+        <p class="what">Versioned knowledge packs of skills, API examples and checklists per workspace, read in the app and by coding assistants over MCP, with plugins for Claude Code, Codex and Cursor.
           <a class="to" href="/docs/guide/#connect-claude-code-and-other-mcp-clients">codebase packs</a></p>
       </div>
       <div class="row rv">
@@ -519,7 +519,7 @@
         <img src="img/mcp-cross-repo.svg" loading="lazy" decoding="async"
              alt="MCP transcript: one query resolving a symbol across two repositories">
       </div>
-      <figcaption><b>Fifty-one tools over MCP.</b> One query, two repositories, two
+      <figcaption><b>Sixty-four tools over MCP.</b> One query, two repositories, two
         languages, the same contract symbol — from a client that has never checked either
         of them out.</figcaption>
     </figure>

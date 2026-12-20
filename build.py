@@ -54,9 +54,9 @@ PAGES = [
 WRITING = [
     dict(slug="mcp", path="mcp", src="content/mcp.md",
          title="MCP server",
-         blurb="Fifty-one tools over the same index, under the same access rules — for "
-               "Claude Code, Cursor, and any other MCP client.",
-         date="2026-08-28"),
+         blurb="One endpoint, 64 tools and a browser sign-in over the same index and the "
+               "same access rules, with plugins for Claude Code, Codex and Cursor.",
+         date="2026-12-20"),
     dict(slug="one-question-two-repositories",
          src="content/one-question-two-repositories.md",
          title="Introducing Celmis",

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MCP server — Celmis</title>
-<meta name="description" content="Fifty-one tools over the same index, under the same access rules — for Claude Code, Cursor, and any other MCP client.">
+<meta name="description" content="One endpoint, 64 tools and a browser sign-in over the same index and the same access rules, with plugins for Claude Code, Codex and Cursor.">
 <link rel="canonical" href="https://celmis-labs.github.io/mcp/">
 <meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MCP server — Celmis">
-<meta property="og:description" content="Fifty-one tools over the same index, under the same access rules — for Claude Code, Cursor, and any other MCP client.">
+<meta property="og:description" content="One endpoint, 64 tools and a browser sign-in over the same index and the same access rules, with plugins for Claude Code, Codex and Cursor.">
 <meta property="og:url" content="https://celmis-labs.github.io/mcp/">
 <meta property="og:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP server","description":"Fifty-one tools over the same index, under the same access rules — for Claude Code, Cursor, and any other MCP client.","url":"https://celmis-labs.github.io/mcp/","datePublished":"2026-08-28","dateModified":"2026-08-28","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP server","description":"One endpoint, 64 tools and a browser sign-in over the same index and the same access rules, with plugins for Claude Code, Codex and Cursor.","url":"https://celmis-labs.github.io/mcp/","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"}}</script>
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -44,6 +44,7 @@
       <a href="/docs/">Docs</a>
       <a href="/#uses" class="opt">Uses</a>
       <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
       <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
       <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
@@ -56,23 +57,121 @@
   <div class="dochead">
     <p class="crumbs"><a href="/">Celmis</a><span>/</span>Writing</p>
     <h1 class="docttl">MCP server</h1>
-    <p class="docsub">Fifty-one tools over the same index, under the same access rules — for Claude Code, Cursor, and any other MCP client.</p>
-    <p class="docmeta"><span>2026-08-28</span></p>
+    <p class="docsub">One endpoint, 64 tools and a browser sign-in over the same index and the same access rules, with plugins for Claude Code, Codex and Cursor.</p>
+    <p class="docmeta"><span>2026-12-20</span></p>
   </div>
   <div class="doclayout">
     <article class="prose">
-<p><strong>Celmis exposes its index over the Model Context Protocol</strong>, so an agent or an editor can
-search symbols, read API surfaces and find who calls what — instead of grepping a checkout
-it does not have, or being handed a second copy of your code to keep.</p>
-<p>It is the same index the web interface reads, under the same access rules. A client that
-may not read a repository cannot read it over MCP either.</p>
-<h2 id="the-endpoint"><a class="anchor" href="#the-endpoint" aria-label="Link to this section">#</a>The endpoint</h2>
-<p>The running stack serves MCP at <code>/mcp/</code>. Mint a token from <strong>Settings → MCP</strong> in the
-interface, or from the command line:</p>
-<pre><code class="language-bash">docker compose exec api analyzer mcp issue-token \
-  --scopes &quot;read:graph read:groups&quot; --duration 86400
+<p><strong>Celmis serves its index to coding agents over the Model Context Protocol: one endpoint,
+<code>/mcp/</code>, 64 tools, and a browser sign-in instead of a copied token.</strong> An agent in Claude
+Code, Codex, Cursor or claude.ai can find a symbol, read its body and see who calls it
+across every repository it is allowed to read, without a checkout of any of them.</p>
+<p>It is the same index the web interface reads, under the same access rules. A person who may
+not read a repository cannot read it over MCP either, and every call is audited.</p>
+<h2 id="connect-a-client"><a class="anchor" href="#connect-a-client" aria-label="Link to this section">#</a>Connect a client</h2>
+<p>The address is your server's, ending in <code>/mcp/</code>. The web app shows it under <strong>Settings,
+MCP</strong>, with the steps for each client.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>claude mcp add --transport http celmis &lt;address&gt;/mcp/</code>, then <code>/mcp</code>, choose <code>celmis</code>, Authenticate</td>
+</tr>
+<tr>
+<td>claude.ai and Claude Desktop</td>
+<td><strong>Add to Claude</strong> under Settings, MCP in the web app. An organisation Owner can add it for everyone</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td>the <code>codex</code> plugin package from your own server, then sign in when Codex asks</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>the <code>cursor</code> plugin package, or add a remote MCP server with the address</td>
+</tr>
+<tr>
+<td>VS Code and other clients</td>
+<td>add a remote (HTTP) MCP server with the address; a client that supports MCP authorization opens the browser itself</td>
+</tr>
+<tr>
+<td>CI and other headless use</td>
+<td>a token, below</td>
+</tr>
+</tbody>
+</table></div>
+<p>The browser opens, the person signs in as usual and presses Allow. The client receives an
+access token that lasts an hour and a refresh token that rotates on every use. Nothing is
+copied by hand.</p>
+<p>A workspace administrator decides who may connect this way. If the browser says the
+connection is not allowed, that is the setting to ask about.</p>
+<h2 id="plugins-for-claude-code-codex-and-cursor"><a class="anchor" href="#plugins-for-claude-code-codex-and-cursor" aria-label="Link to this section">#</a>Plugins for Claude Code, Codex and Cursor</h2>
+<p>A plugin adds what the bare connection lacks: two skills that teach the agent the order of
+work, and hooks that keep it honest about your local checkout.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>Cursor</th>
+<th>Other Agent Plugins clients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skills <code>celmis-search</code>, <code>celmis-docs</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>The MCP server entry</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Subagent <code>celmis-explore</code></td>
+<td>yes</td>
+<td>no</td>
+<td>yes, read-only</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every running Celmis serves the packages for its own address, with no sign-in and no token
+inside:</p>
+<pre><code class="language-text">&lt;address&gt;/client-plugins/codex.zip
+&lt;address&gt;/client-plugins/cursor.zip
+&lt;address&gt;/client-plugins/agent-plugins.zip
 </code></pre>
-<p>Then point a client at it:</p>
+<p>The Claude Code plugin installs from the product repository's marketplace. Install steps for
+each client, and what does not port between them, are in
+<a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/CLIENT_PLUGINS.md">the client plugins document</a>.</p>
+<p>A client without a plugin still gets the skills: they are the built-in pack <code>celmis</code> of the
+<code>skills</code> tool and two MCP prompts, so an agent in Gemini CLI or any other client can open
+them by name.</p>
+<h2 id="a-token-where-there-is-no-browser"><a class="anchor" href="#a-token-where-there-is-no-browser" aria-label="Link to this section">#</a>A token, where there is no browser</h2>
+<p>A token belongs to one person and names the repositories it may read. A superadmin issues
+it under <strong>Administration, MCP tokens</strong>, or on the server:</p>
+<pre><code class="language-bash">docker compose exec api analyzer mcp issue-token \
+  --user dev@example.com --workspace acme --repos 'acme/shop-*' --days 30
+</code></pre>
 <pre><code class="language-jsonc">// ~/.claude.json, or .mcp.json in a project
 {
   &quot;mcpServers&quot;: {
@@ -84,25 +183,126 @@ interface, or from the command line:</p>
   }
 }
 </code></pre>
-<p>There is also a stdio transport, without the HTTP hop:</p>
-<pre><code class="language-jsonc">{
-  &quot;mcpServers&quot;: {
-    &quot;celmis&quot;: {
-      &quot;command&quot;: &quot;docker&quot;,
-      &quot;args&quot;: [&quot;compose&quot;, &quot;exec&quot;, &quot;-T&quot;, &quot;api&quot;, &quot;analyzer&quot;, &quot;mcp&quot;, &quot;serve&quot;]
-    }
-  }
-}
-</code></pre>
-<p><strong>The two transports are not the same set.</strong> stdio serves thirteen older, graph-shaped
-tools — <code>find_symbol</code>, <code>find_callers</code>, <code>query_graph</code>. The HTTP mount serves the fifty-one
-in the product README. Neither is a subset of the other, so pick the transport for the tools you want
-rather than for the convenience.</p>
+<p>For an outside client that should see one project only, a project token reaches that
+project's repositories through two tools, <code>search_project</code> and <code>ask_project</code>, for one hour
+to ninety days.</p>
+<h2 id="what-an-agent-can-ask"><a class="anchor" href="#what-an-agent-can-ask" aria-label="Link to this section">#</a>What an agent can ask</h2>
+<p><strong>Reading code.</strong> Short, budgeted plain-text answers, in the order an agent works:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repos</code></td>
+<td>which repositories this person can read</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>where a symbol is, ranked, with the call to make next</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td>what one file or directory holds</td>
+</tr>
+<tr>
+<td><code>read_symbol</code></td>
+<td>the body of one function or class</td>
+</tr>
+<tr>
+<td><code>refs</code></td>
+<td>who calls it</td>
+</tr>
+<tr>
+<td><code>grep</code></td>
+<td>literals and config keys</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>how a repository is laid out</td>
+</tr>
+<tr>
+<td><code>ask</code> · <code>docs</code> · <code>inspect_external</code></td>
+<td>a written answer about the code; the documentation and knowledge cards; an external library's API</td>
+</tr>
+<tr>
+<td><code>howto</code> · <code>skills</code> · <code>brief</code></td>
+<td>how a repository does one thing; the team's own skills and checklists for a pasted task</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Questions a grep cannot answer,</strong> because a grep has one repository open and no notion of
+who calls what:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search_symbols</code></td>
+<td>where a function or endpoint is defined, across a whole project</td>
+</tr>
+<tr>
+<td><code>find_consumers</code></td>
+<td>which repositories call a symbol, including ones you never cloned</td>
+</tr>
+<tr>
+<td><code>get_api_surface</code></td>
+<td>the HTTP handlers a service actually exposes</td>
+</tr>
+<tr>
+<td><code>get_owner</code> · <code>list_deprecations</code></td>
+<td>who owns a file; what is on the way out and who still uses it</td>
+</tr>
+<tr>
+<td><code>route_incident</code></td>
+<td>given a stack trace, which repository and owner it belongs to</td>
+</tr>
+<tr>
+<td><code>bootstrap_client</code> · <code>start_integration_walk</code></td>
+<td>what a client needs to call another team's service</td>
+</tr>
+<tr>
+<td><code>get_dep_audit</code> · <code>list_dep_findings</code> · <code>export_sbom</code></td>
+<td>the last dependency audit, its findings worst first, the SBOM</td>
+</tr>
+<tr>
+<td><code>get_review</code> · <code>list_reviews</code> · <code>list_issues</code></td>
+<td>reviews of a pull request and the issues they tracked</td>
+</tr>
+<tr>
+<td><code>get_spend</code> · <code>get_usage</code> · <code>get_budget</code></td>
+<td>model spend by surface and day, and the monthly cap</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>find_consumers</code> is the one that justifies the whole design. <em>What breaks if I change
+this</em> is a question about a graph, not about text, and no amount of searching answers it
+from inside a single repository.</p>
+<h2 id="tools-you-cannot-see"><a class="anchor" href="#tools-you-cannot-see" aria-label="Link to this section">#</a>Tools you cannot see</h2>
+<p>Sixty-four tools are registered on <code>/mcp/</code>. Forty-seven are read-only.</p>
+<p>The seventeen that write, such as <code>add_repo</code>, <code>review_pr</code>, <code>index_repo</code>, <code>generate_docs</code> and
+<code>set_budget</code>, require a write scope that a default token does not carry. They are <strong>absent
+from <code>tools/list</code></strong>, not merely refused when called.</p>
+<p>That distinction matters for agents specifically. A tool that appears and then fails is an
+invitation to retry, to reason about why, to try a variation. A tool that was never listed
+is simply not part of the world the agent is planning in. Hiding is a stronger boundary
+than refusing, and it costs the model nothing to respect.</p>
+<p>The same reasoning runs through the rest of the access model: per repository, visibility of
+<code>none</code>, <code>metadata</code> or <code>code</code>, with deny globs that win even at <code>code</code> level. Two teams can
+share an integration without either being able to read the other's secrets, and the MCP
+surface inherits that instead of reimplementing it. A repository another workspace shares
+with yours is readable and never writable.</p>
 <h2 id="a-real-session"><a class="anchor" href="#a-real-session" aria-label="Link to this section">#</a>A real session</h2>
 <p>One query, resolved across two repositories and two languages, from a client that has
-never checked either of them out. It was recorded on an earlier release with a
-token scoped to one project, so <code>tools/list</code> shows fewer tools than the fifty-one a
-personal token with every scope sees today:</p>
+never checked either of them out. It was recorded on an earlier release with a token scoped
+to one project, so <code>tools/list</code> shows fewer tools than a personal token sees today:</p>
 <pre><code>--&gt; initialize
 &lt;-- 200   serverInfo: { &quot;name&quot;: &quot;celmis&quot;, &quot;version&quot;: &quot;1.29.1&quot; }
 
@@ -124,102 +324,29 @@ personal token with every scope sees today:</p>
           }
 </code></pre>
 <p><img src="/img/mcp-cross-repo.svg" alt="An MCP client listing the tools and resolving one symbol across two repositories" /></p>
-<h2 id="what-an-agent-can-ask"><a class="anchor" href="#what-an-agent-can-ask" aria-label="Link to this section">#</a>What an agent can ask</h2>
-<p>These answer the questions a grep cannot, because a grep has one repository open and no
-notion of who calls what.</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Answers</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>list_projects</code> · <code>get_project</code></td>
-<td>which projects exist, and what is in one</td>
-</tr>
-<tr>
-<td><code>list_workspace_repos</code></td>
-<td>which repositories exist — indexed, documented, auto-review on</td>
-</tr>
-<tr>
-<td><code>search_symbols</code></td>
-<td>where a function or endpoint is defined, across a whole project</td>
-</tr>
-<tr>
-<td><code>find_consumers</code></td>
-<td>which repositories call a symbol, including ones you never cloned</td>
-</tr>
-<tr>
-<td><code>get_api_surface</code></td>
-<td>the HTTP handlers a service actually exposes</td>
-</tr>
-<tr>
-<td><code>get_architecture</code></td>
-<td>how a repository is put together</td>
-</tr>
-<tr>
-<td><code>get_owner</code></td>
-<td>who owns a file</td>
-</tr>
-<tr>
-<td><code>list_deprecations</code></td>
-<td>what is on the way out, and who still uses it</td>
-</tr>
-<tr>
-<td><code>route_incident</code></td>
-<td>given a stack trace, which repository and owner it belongs to</td>
-</tr>
-<tr>
-<td><code>bootstrap_client</code></td>
-<td>what a client needs in order to call another team's service</td>
-</tr>
-<tr>
-<td><code>start_integration_walk</code></td>
-<td>a guided path through an integration you have not seen before</td>
-</tr>
-<tr>
-<td><code>get_dep_audit</code> · <code>list_dep_findings</code></td>
-<td>the last dependency audit, and its findings worst first</td>
-</tr>
-<tr>
-<td><code>get_review</code> · <code>get_review_policy</code></td>
-<td>the latest review of a pull request, and which agents run where</td>
-</tr>
-<tr>
-<td><code>list_accessible_repos</code> · <code>get_my_access</code></td>
-<td>what this token may actually see</td>
-</tr>
-</tbody>
-</table></div>
-<p><code>find_consumers</code> is the one that justifies the whole design. <em>What breaks if I change
-this</em> is a question about a graph, not about text, and no amount of searching answers it
-from inside a single repository.</p>
-<h2 id="tools-you-cannot-see"><a class="anchor" href="#tools-you-cannot-see" aria-label="Link to this section">#</a>Tools you cannot see</h2>
-<p>Fifty-one tools are registered on the HTTP mount. A read-only token sees thirty-five.</p>
-<p>The five that write — <code>add_repo</code>, <code>start_dep_audit</code>, <code>generate_docs</code>, <code>set_auto_review</code>,
-<code>migrate_consumers</code> — require <code>write:repos</code> or <code>write:reviews</code>, which a token issued for
-reading does not carry. They are <strong>absent from <code>tools/list</code></strong>, not merely refused when
-called.</p>
-<p>That distinction matters for agents specifically. A tool that appears and then fails is an
-invitation to retry, to reason about why, to try a variation. A tool that was never listed
-is simply not part of the world the agent is planning in. Hiding is a stronger boundary
-than refusing, and it costs the model nothing to respect.</p>
-<p>The same reasoning runs through the rest of the access model: per repository, visibility of
-<code>none</code>, <code>metadata</code> or <code>code</code>, with deny globs that win even at <code>code</code> level. Two teams can
-share an integration without either being able to read the other's secrets — and the MCP
-surface inherits that rather than reimplementing it.</p>
+<h2 id="the-stdio-transport"><a class="anchor" href="#the-stdio-transport" aria-label="Link to this section">#</a>The stdio transport</h2>
+<p>There is also a stdio transport, without the HTTP hop:</p>
+<pre><code class="language-jsonc">{
+  &quot;mcpServers&quot;: {
+    &quot;celmis&quot;: {
+      &quot;command&quot;: &quot;docker&quot;,
+      &quot;args&quot;: [&quot;compose&quot;, &quot;exec&quot;, &quot;-T&quot;, &quot;api&quot;, &quot;analyzer&quot;, &quot;mcp&quot;, &quot;serve&quot;]
+    }
+  }
+}
+</code></pre>
+<p><strong>The two transports are not the same set.</strong> stdio serves thirteen older, graph-shaped
+tools such as <code>find_symbol</code>, <code>find_callers</code> and <code>query_graph</code>. Neither set is a subset of
+the other, so pick the transport for the tools you want.</p>
 <h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section">#</a>What it does not do</h2>
 <p>It does not send your code anywhere. The index stays on your machine, the MCP endpoint is
 yours, and the only outbound calls are the ones you configure for your model provider.</p>
 <p>It does not keep a second copy of your repositories for the agent to read. There is one
-index, and every surface — the web interface, the review agents, the MCP clients — reads
-that same one under the same rules.</p>
+index, and every surface reads that same one under the same rules.</p>
 
       <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
     </article>
-    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#the-endpoint">The endpoint</a></li><li><a class="lvl2" href="#a-real-session">A real session</a></li><li><a class="lvl2" href="#what-an-agent-can-ask">What an agent can ask</a></li><li><a class="lvl2" href="#tools-you-cannot-see">Tools you cannot see</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li></ol></aside>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#connect-a-client">Connect a client</a></li><li><a class="lvl2" href="#plugins-for-claude-code-codex-and-cursor">Plugins for Claude Code, Codex and Cursor</a></li><li><a class="lvl2" href="#a-token-where-there-is-no-browser">A token, where there is no browser</a></li><li><a class="lvl2" href="#what-an-agent-can-ask">What an agent can ask</a></li><li><a class="lvl2" href="#tools-you-cannot-see">Tools you cannot see</a></li><li><a class="lvl2" href="#a-real-session">A real session</a></li><li><a class="lvl2" href="#the-stdio-transport">The stdio transport</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li></ol></aside>
   </div>
 </main>
 <footer>

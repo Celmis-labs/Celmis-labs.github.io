@@ -50,10 +50,13 @@ person reviews and merges. Celmis never merges and never deploys.
   findings were fixed by a later commit and an implementation rate decided at merge
   or close. It does not yet track whether its own fix pull requests were merged
   without edits.
-- **How do coding agents use it?** A personal MCP token names the repositories it may
-  read. `/mcp/dev` serves 11 read-only tools sized for an editor (`repos`, `find`,
-  `outline`, `read_symbol`, `refs`, `grep`, `map`, `ask`, `howto`, `skills`,
-  `brief`); `/mcp` serves 51. A Claude Code plugin configures it.
+- **How do coding agents use it?** Over MCP, on one endpoint, `/mcp/`, which serves 64
+  tools (47 read-only). A client signs in through the browser (OAuth), or uses a
+  personal token that names the repositories it may read. The code-reading tools are
+  `repos`, `find`, `outline`, `read_symbol`, `refs`, `grep`, `map`, `ask`, `howto`,
+  `skills` and `brief`. It connects to Claude Code, claude.ai and Claude Desktop, Codex,
+  Cursor, VS Code and any client with remote MCP; plugins exist for Claude Code, Codex
+  and Cursor. The older `/mcp/dev` address is deprecated.
 - **What does it cost?** It is AGPLv3, and the official build admits up to five
   people without a licence; a licence lifts that. Licences start at six seats:
   Team is $15 per seat a month (6 to 50 seats, adds review
@@ -81,7 +84,7 @@ licence file. Source: https://github.com/Celmis-labs/Celmis
   tree-sitter; no model takes part in constructing it.
 - **Codebase and the developer MCP profile** — versioned knowledge packs (skills, API
   examples, checklists) per workspace, readable in the app and by coding assistants
-  through `/mcp/dev`, a compact read-only profile, and a Claude Code plugin;
+  over MCP, with plugins for Claude Code, Codex and Cursor;
   `celmis-pack` publishes them.
 - **Pull-request review** — agents read the diff and, where the graph is built,
   who else calls what is being changed, including from another repository. The
@@ -143,8 +146,8 @@ licence file. Source: https://github.com/Celmis-labs/Celmis
 - **Access control** — per-repository visibility of none, metadata or code, with
   deny globs that win even at code level, so two teams can share an integration
   without sharing credentials.
-- **MCP server** — fifty-one tools over the same index, thirty-five of them
-  read-only and sixteen requiring a write scope, under the same access rules,
+- **MCP server** — sixty-four tools on one endpoint over the same index, forty-seven
+  of them read-only and seventeen requiring a write scope, under the same access rules,
   for any MCP client.
 
 
