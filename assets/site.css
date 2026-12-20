@@ -297,7 +297,7 @@ pre{
   font-family:var(--mono);font-size:.845rem;line-height:1.75;color:#D6DEDA;
   box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;
 }
-pre .c{color:#6C7A73}
+pre .c{color:#84938B}
 pre .k{color:#3DBE83}
 pre .s{color:#C08A3E}
 
@@ -333,7 +333,7 @@ footer{padding:clamp(44px,7vw,66px) 0 clamp(52px,8vw,80px);border-top:1px solid 
 footer p{max-width:54ch}
 footer strong{color:var(--ink-2)}
 footer nav{display:flex;flex-direction:column;gap:10px}
-footer nav a{color:var(--ink-2);font-size:.92rem;box-shadow:none!important}
+footer nav a{color:var(--ink-2);font-size:.92rem;box-shadow:none!important;padding:2px 0}
 footer nav a:hover{color:var(--accent)}
 @media(max-width:700px){.fgrid{grid-template-columns:1fr}}
 
