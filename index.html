@@ -40,7 +40,6 @@
    "url": "https://celmis-labs.github.io/",
    "codeRepository": "https://github.com/Celmis-labs/Celmis",
    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-   "isAccessibleForFree": true,
    "description": "Celmis puts everything an engineering team needs to understand, review, secure and fix its code in one self-hosted place. It indexes all of a team's repositories once into a symbol graph, and every tool reads that index: questions across repositories with file and line citations, pull-request review that looks past the changed repository, dependency and CVE audit with a CycloneDX SBOM, fixes opened as pull requests from an alert or a finding, and the same context for coding agents over MCP. It runs on a single machine under docker compose with the model provider of your choice, and the code never leaves your network.",
    "audience": {"@type": "Audience", "audienceType": "Engineering teams that ship code and own it in production"},
    "featureList": [
@@ -54,11 +53,54 @@
     "24 languages parsed, including 1C:Enterprise"
    ],
    "softwareRequirements": "Docker 24+ with Compose v2, about 4 GB of free RAM, and an API key for Google Gemini, Anthropic, OpenAI, OpenRouter, Groq or Mistral. Postgres and Qdrant are bundled.",
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-   },
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Community",
+     "price": "0",
+     "priceCurrency": "USD",
+     "url": "https://celmis-labs.github.io/pricing/",
+     "description": "Self-hosted, up to five people, the whole AGPL core."
+    },
+    {
+     "@type": "Offer",
+     "name": "Team",
+     "url": "https://celmis-labs.github.io/pricing/",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "15",
+      "priceCurrency": "USD",
+      "unitText": "seat per month",
+      "billingDuration": "P1Y"
+     },
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "minValue": 10,
+      "maxValue": 50,
+      "unitText": "seats"
+     },
+     "description": "Per seat per month, billed yearly, 10 to 50 seats; a team of six to nine buys ten. Adds review analytics and email support."
+    },
+    {
+     "@type": "Offer",
+     "name": "Business",
+     "url": "https://celmis-labs.github.io/pricing/",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "29",
+      "priceCurrency": "USD",
+      "unitText": "seat per month",
+      "billingDuration": "P1Y"
+     },
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "minValue": 10,
+      "maxValue": 200,
+      "unitText": "seats"
+     },
+     "description": "Per seat per month, billed yearly, 10 to 200 seats. Adds single sign-on for everyone and repository sharing between workspaces."
+    }
+   ],
    "publisher": {
     "@id": "https://celmis-labs.github.io/#org"
    }
@@ -124,6 +166,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Through MCP. A personal token names the repositories it may read; the /mcp/dev profile serves 11 read-only tools sized for an editor, including search across every readable repository and brief, which returns the team's own skills and checklists for a task. A Claude Code plugin configures it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does Celmis cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is free for up to five people. Above that, Team is $15 per seat a month and Business is $29, billed yearly, and licences start at ten seats. Every plan is self-hosted and model usage is paid to your own provider. Prices are at celmis-labs.github.io/pricing/."
      }
     },
     {
@@ -503,7 +553,8 @@
       <h2 class="rv">Docker, a model key, and about four gigabytes of RAM</h2>
       <p class="h2sub rv">Postgres and Qdrant are bundled — there is no external cluster to
         provision, and no Python or Node.js install needed for the Docker flow. A free
-        Gemini key is enough to evaluate.</p>
+        Gemini key is enough to evaluate. Free for up to five people;
+        <a href="/pricing/">prices above that are published</a>.</p>
     </div>
 
 <pre class="rv"><span class="c"># clone, then generate every secret in the format it needs</span>

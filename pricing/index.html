@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pricing — Celmis</title>
-<meta name="description" content="Celmis is free for up to five people. Team is $15 per seat a month and Business $29, billed yearly. Self-hosted on every plan, with an offline licence key.">
+<meta name="description" content="Celmis is one self-hosted place to understand, review, secure and fix code. Free for up to five people; Team is $15 per seat a month and Business $29, billed yearly, from ten seats.">
 <link rel="canonical" href="https://celmis-labs.github.io/pricing/">
 <meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
@@ -58,37 +58,71 @@
   },
   {
    "@type": "SoftwareApplication",
+   "@id": "https://celmis-labs.github.io/#software",
    "name": "Celmis",
    "applicationCategory": "DeveloperApplication",
-   "operatingSystem": "Linux, Docker",
    "url": "https://celmis-labs.github.io/",
+   "description": "Celmis is one self-hosted place to understand, review, secure and fix code across a team's repositories.",
    "offers": [
     {
      "@type": "Offer",
      "name": "Community",
      "price": "0",
      "priceCurrency": "USD",
+     "url": "https://celmis-labs.github.io/pricing/",
      "description": "Self-hosted, up to five people, the whole AGPL core."
     },
     {
      "@type": "Offer",
      "name": "Team",
-     "price": "15",
-     "priceCurrency": "USD",
-     "description": "Per seat per month, billed yearly, 10 to 50 seats. Adds review analytics and email support."
+     "url": "https://celmis-labs.github.io/pricing/",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "15",
+      "priceCurrency": "USD",
+      "unitText": "seat per month",
+      "billingDuration": "P1Y"
+     },
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "minValue": 10,
+      "maxValue": 50,
+      "unitText": "seats"
+     },
+     "description": "Per seat per month, billed yearly, 10 to 50 seats; a team of six to nine buys ten. Adds review analytics and email support."
     },
     {
      "@type": "Offer",
      "name": "Business",
-     "price": "29",
-     "priceCurrency": "USD",
-     "description": "Per seat per month, billed yearly, 10 to 200 seats. Adds single sign-on for everyone and repository sharing."
+     "url": "https://celmis-labs.github.io/pricing/",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "29",
+      "priceCurrency": "USD",
+      "unitText": "seat per month",
+      "billingDuration": "P1Y"
+     },
+     "eligibleQuantity": {
+      "@type": "QuantitativeValue",
+      "minValue": 10,
+      "maxValue": 200,
+      "unitText": "seats"
+     },
+     "description": "Per seat per month, billed yearly, 10 to 200 seats. Adds single sign-on for everyone and repository sharing between workspaces."
     }
    ]
   },
   {
    "@type": "FAQPage",
    "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "We are seven people. What do we pay?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "$1,800 a year on Team. Licences start at ten seats, so a team of six to nine buys ten."
+     }
+    },
     {
      "@type": "Question",
      "name": "What counts as a seat?",
@@ -170,6 +204,7 @@
     <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
     <nav>
       <a href="/docs/">Docs</a>
+      <a href="/mcp/">MCP</a>
       <a href="/#writing" class="opt">Writing</a>
       <a href="/pricing/">Pricing</a>
       <a href="/about/">About</a>
@@ -186,8 +221,9 @@
   <div class="dochead">
     <p class="crumbs"><a href="/">Celmis</a><span>/</span>Pricing</p>
     <h1 class="docttl">Free for five people. $15 a seat after that.</h1>
-    <p class="docsub">Every plan is self-hosted: your machine, your model keys, your network.
-      The prices are published, so nobody has to book a call to learn them.</p>
+    <p class="docsub">Celmis is one self-hosted place to understand, review, secure and fix
+      code across a team's repositories. Every plan runs on your machine with your model keys.
+      Licences start at ten seats, so a team of six to nine buys ten.</p>
   </div>
 
   <section class="plans" aria-label="Plans">
@@ -210,7 +246,7 @@
       <h2>Team</h2>
       <p class="amt">$15</p>
       <p class="per">per seat a month, billed yearly<br>10 to 50 seats</p>
-      <p class="who">From $1,800 a year.</p>
+      <p class="who">From $1,800 a year. Six to nine people buy ten seats.</p>
       <ul>
         <li>Everything in Community</li>
         <li>More than five people</li>
@@ -254,7 +290,7 @@
     <div class="tablewrap"><table>
       <thead><tr><th></th><th>Community</th><th>Team</th><th>Business</th><th>Enterprise</th></tr></thead>
       <tbody>
-        <tr><td>People</td><td>up to 5</td><td>10 to 50</td><td>10 to 200</td><td>200+</td></tr>
+        <tr><td>People</td><td>up to 5</td><td>6 to 50, billed from 10</td><td>6 to 200, billed from 10</td><td>200+</td></tr>
         <tr><td>Questions, review, audit, fixes, MCP</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
         <tr><td>Audit console and access control</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
         <tr><td>Review analytics</td><td class="no">no</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
@@ -270,8 +306,9 @@
         <span>Every plan is the same self-hosted installation. There is no hosted edition.</span></li>
       <li><b>Nothing calls home.</b>
         <span>A licence is a signed token checked offline at start-up. It works in a closed network.</span></li>
-      <li><b>Security is never a paid feature.</b>
-        <span>The audit log, access boundaries, secret redaction and GDPR tools are in the free core.</span></li>
+      <li><b>Security controls are never a paid feature.</b>
+        <span>The audit log, access boundaries, secret redaction and GDPR tools are in the free core.
+        Single sign-on is free for five people and licensed above that.</span></li>
       <li><b>A lapsed licence locks nobody out.</b>
         <span>People who have accounts keep working. Only adding people and the licensed features stop.</span></li>
       <li><b>The source is open.</b>
@@ -284,10 +321,13 @@
     <ol>
       <li>Write to <a href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20licence">kostiantynmakoid@gmail.com</a> with the plan and the number of seats.</li>
       <li>You get an invoice for one year.</li>
-      <li>After payment you get a licence key. Paste it under <em>Admin, Health</em>; no restart is needed.</li>
+      <li>After payment you get a licence key. Paste it under <em>Admin, Health</em>; no restart is needed.
+        If you manage the key through <code>CELMIS_LICENSE_KEY</code>, set it there instead.</li>
     </ol>
 
     <h2 id="faq">Questions</h2>
+    <h3>We are seven people. What do we pay?</h3>
+    <p>$1,800 a year on Team. Licences start at ten seats, so a team of six to nine buys ten.</p>
     <h3>What counts as a seat?</h3>
     <p>An active account. Deactivating an account frees its seat, and the built-in administrator account takes none.</p>
     <h3>What happens when a licence expires?</h3>
