@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pricing — Celmis</title>
-<meta name="description" content="Celmis is one self-hosted place to understand, review, secure and fix code. Free for up to five people; Team is $15 per seat a month and Business $29, billed yearly, from ten seats.">
+<meta name="description" content="Celmis is one self-hosted place to understand, review, secure and fix code. Free for up to five people; Team is $15 per seat a month and Business $29, billed yearly, from six seats.">
 <link rel="canonical" href="https://celmis-labs.github.io/pricing/">
 <meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
@@ -85,11 +85,11 @@
      },
      "eligibleQuantity": {
       "@type": "QuantitativeValue",
-      "minValue": 10,
+      "minValue": 6,
       "maxValue": 50,
       "unitText": "seats"
      },
-     "description": "Per seat per month, billed yearly, 10 to 50 seats; a team of six to nine buys ten. Adds review analytics and email support."
+     "description": "Per seat per month, billed yearly, 6 to 50 seats. Adds review analytics and best-effort email support."
     },
     {
      "@type": "Offer",
@@ -104,11 +104,11 @@
      },
      "eligibleQuantity": {
       "@type": "QuantitativeValue",
-      "minValue": 10,
+      "minValue": 6,
       "maxValue": 200,
       "unitText": "seats"
      },
-     "description": "Per seat per month, billed yearly, 10 to 200 seats. Adds single sign-on for everyone and repository sharing between workspaces."
+     "description": "Per seat per month, billed yearly, 6 to 200 seats. Adds single sign-on for everyone, repository sharing between workspaces and priority best-effort email support."
     }
    ]
   },
@@ -120,7 +120,15 @@
      "name": "We are seven people. What do we pay?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "$1,800 a year on Team. Licences start at ten seats, so a team of six to nine buys ten."
+      "text": "$1,260 a year on Team: seven seats at $15 a month. Licences start at six seats."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How fast is support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Best effort by email, with no guaranteed response time. Business requests are answered before Team ones. Security reports get a reply within three working days."
      }
     },
     {
@@ -223,7 +231,7 @@
     <h1 class="docttl">Free for five people. $15 a seat after that.</h1>
     <p class="docsub">Celmis is one self-hosted place to understand, review, secure and fix
       code across a team's repositories. Every plan runs on your machine with your model keys.
-      Licences start at ten seats, so a team of six to nine buys ten.</p>
+      Licences start at six seats, one more than the free edition holds.</p>
   </div>
 
   <section class="plans" aria-label="Plans">
@@ -245,26 +253,26 @@
     <div class="plan hl">
       <h2>Team</h2>
       <p class="amt">$15</p>
-      <p class="per">per seat a month, billed yearly<br>10 to 50 seats</p>
-      <p class="who">From $1,800 a year. Six to nine people buy ten seats.</p>
+      <p class="per">per seat a month, billed yearly<br>6 to 50 seats</p>
+      <p class="who">From $1,080 a year.</p>
       <ul>
         <li>Everything in Community</li>
         <li>More than five people</li>
         <li>Review analytics</li>
-        <li>Email support</li>
+        <li>Email support, best effort</li>
       </ul>
       <a class="btn primary" href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20Team%20licence">Get a licence</a>
     </div>
     <div class="plan">
       <h2>Business</h2>
       <p class="amt">$29</p>
-      <p class="per">per seat a month, billed yearly<br>10 to 200 seats</p>
-      <p class="who">From $3,480 a year.</p>
+      <p class="per">per seat a month, billed yearly<br>6 to 200 seats</p>
+      <p class="who">From $2,088 a year.</p>
       <ul>
         <li>Everything in Team</li>
         <li>Single sign-on for everyone</li>
         <li>Repository sharing between workspaces</li>
-        <li>Priority email support</li>
+        <li>Priority email support, best effort</li>
       </ul>
       <a class="btn" href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20Business%20licence">Get a licence</a>
     </div>
@@ -290,13 +298,13 @@
     <div class="tablewrap"><table>
       <thead><tr><th></th><th>Community</th><th>Team</th><th>Business</th><th>Enterprise</th></tr></thead>
       <tbody>
-        <tr><td>People</td><td>up to 5</td><td>6 to 50, billed from 10</td><td>6 to 200, billed from 10</td><td>200+</td></tr>
+        <tr><td>People</td><td>up to 5</td><td>6 to 50</td><td>6 to 200</td><td>200+</td></tr>
         <tr><td>Questions, review, audit, fixes, MCP</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
         <tr><td>Audit console and access control</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
         <tr><td>Review analytics</td><td class="no">no</td><td class="yes">yes</td><td class="yes">yes</td><td class="yes">yes</td></tr>
         <tr><td>Single sign-on (OIDC)</td><td>5 people</td><td>5 people</td><td class="yes">everyone</td><td class="yes">everyone</td></tr>
         <tr><td>Sharing a repository with another workspace</td><td class="no">no</td><td class="no">no</td><td class="yes">yes</td><td class="yes">yes</td></tr>
-        <tr><td>Support</td><td>public issues</td><td>email</td><td>priority email</td><td>agreed with you</td></tr>
+        <tr><td>Support</td><td>public issues</td><td>email, best effort</td><td>priority email, best effort</td><td>agreed with you</td></tr>
       </tbody>
     </table></div>
 
@@ -327,7 +335,9 @@
 
     <h2 id="faq">Questions</h2>
     <h3>We are seven people. What do we pay?</h3>
-    <p>$1,800 a year on Team. Licences start at ten seats, so a team of six to nine buys ten.</p>
+    <p>$1,260 a year on Team: seven seats at $15 a month. Licences start at six seats.</p>
+    <h3>How fast is support?</h3>
+    <p>Best effort by email, with no guaranteed response time. Business requests are answered before Team ones. Security reports get a reply within three working days.</p>
     <h3>What counts as a seat?</h3>
     <p>An active account. Deactivating an account frees its seat, and the built-in administrator account takes none.</p>
     <h3>What happens when a licence expires?</h3>
