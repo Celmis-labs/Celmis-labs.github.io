@@ -154,6 +154,13 @@ p code,li code,.what code,.l code{
   :root:not([data-theme="dark"]) .tog .sun{display:block}
 }
 @media(max-width:700px){.bar nav a.opt{display:none}}
+/* a phone has room for four links and the theme switch, not seven: without this the
+   bar is wider than the screen and the whole page scrolls sideways */
+@media(max-width:560px){
+  .bar nav{gap:0}
+  .bar nav a{padding-inline:8px;font-size:.86rem}
+  .bar nav a[href="/about/"],.bar nav a[href="/mcp/"],.bar nav a[href*="#uses"],.bar nav a[href^="https://github.com"]{display:none}
+}
 /* on narrow screens the graph would cross the text it sits behind */
 @media(max-width:820px){#graph{opacity:.45}}
 @media(max-width:560px){#graph{opacity:.28}}
