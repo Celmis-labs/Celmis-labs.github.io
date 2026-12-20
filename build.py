@@ -488,7 +488,7 @@ def build():
     urls += [("%s/%s/" % (SITE, d.name), "0.9")
              for d in sorted(root.iterdir())
              if d.is_dir() and not d.name.startswith((".", "_"))
-             and d.name not in ("docs", "img", "assets", "content", "writing")
+             and d.name not in ("docs", "img", "assets", "content", "writing", "for-ai")
              and (d / "index.html").exists()]
     # the writing index itself, now that it exists — it was 404 while the articles
     # under it were 200, which broke the one path a reader trims a URL to

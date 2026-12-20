@@ -198,6 +198,15 @@ the repository are right.
 
 ## Links
 
-- Site: https://celmis-labs.github.io/
+Last updated: 2026-12-20, for Celmis 3.2.9.
+
+- [Site](https://celmis-labs.github.io/): what Celmis is, with measured numbers
+- [Pricing](https://celmis-labs.github.io/pricing/): the plans, what a licence adds, how to buy
+- [Compare](https://celmis-labs.github.io/compare/): self-hosted licence cost next to CodeRabbit, Greptile, Qodo, Sourcegraph, Kodus, Bito, Sourcery, Graphite and GitHub Copilot
+- [MCP server](https://celmis-labs.github.io/mcp/): how Claude Code, Codex, Cursor and other clients connect
+- [Guide](https://celmis-labs.github.io/docs/guide/): install, configuration and every feature
+- [Documentation](https://celmis-labs.github.io/docs/): the index of the operator documents
+- [Writing](https://celmis-labs.github.io/writing/): articles on the design decisions
+- [About and contact](https://celmis-labs.github.io/about/): who builds it, where to report a vulnerability
 - Source and full documentation: https://github.com/Celmis-labs/Celmis
 - Benchmark results and the audit: https://github.com/Celmis-labs/Celmis#results
