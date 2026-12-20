@@ -54,8 +54,14 @@ person reviews and merges. Celmis never merges and never deploys.
   read. `/mcp/dev` serves 11 read-only tools sized for an editor (`repos`, `find`,
   `outline`, `read_symbol`, `refs`, `grep`, `map`, `ask`, `howto`, `skills`,
   `brief`); `/mcp` serves 51. A Claude Code plugin configures it.
-- **What does it cost?** It is AGPLv3 and free to run. An installation without a
-  licence admits up to five people; a licence is an offline signed token.
+- **What does it cost?** It is AGPLv3 and free for up to five people. Above that a
+  licence is needed: Team is $15 per seat a month (10 to 50 seats, adds review
+  analytics), Business is $29 per seat a month (10 to 200 seats, adds single sign-on for
+  everyone and repository sharing between workspaces), both billed yearly; more than 200
+  seats is agreed individually. Every plan is self-hosted, model usage is paid to the
+  operator's own provider, and a licence is an offline signed token. Prices:
+  https://celmis-labs.github.io/pricing/ and a comparison with other products' published
+  self-hosted prices: https://celmis-labs.github.io/compare/
 
 ## What it does not do
 

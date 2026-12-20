@@ -139,7 +139,7 @@
      "name": "Does Celmis send my code anywhere?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. It runs on one machine under docker compose with Postgres and Qdrant bundled. The only outbound calls are the ones the operator configures for their chosen model provider. There is no telemetry and no licence check."
+      "text": "No. It runs on one machine under docker compose with Postgres and Qdrant bundled. The only outbound calls are the ones the operator configures for their chosen model provider. There is no telemetry, and a licence is checked offline, never over the network."
      }
     },
     {
@@ -193,6 +193,7 @@
       <a href="/docs/">Docs</a>
       <a href="/mcp/">MCP</a>
       <a href="#writing" class="opt">Writing</a>
+      <a href="/pricing/">Pricing</a>
       <a href="/about/">About</a>
       <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
       <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
@@ -536,7 +537,7 @@ docker compose ps</pre>
         <li class="rv">
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.3-3 8-7.5 9.5-4.5-1.5-7.5-5.2-7.5-9.5V6z"/><path d="M4 20L20 4"/></svg></span>
           <b>Nothing phones home</b>The only outbound calls are the ones you configure.
-          No telemetry, no licence check.
+          No telemetry, and the licence check is offline.
         </li>
     </ul>
     <p class="rv" style="margin-top:30px">
