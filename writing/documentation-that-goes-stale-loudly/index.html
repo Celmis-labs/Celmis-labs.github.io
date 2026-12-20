@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The wiki cannot fail. That is what is wrong with it.","description":"Documentation with no build has no failure mode: it decays into a confident wrong answer that reads exactly like a right one. What an artefact with a provenance record does instead.","url":"https://celmis-labs.github.io/writing/documentation-that-goes-stale-loudly/","datePublished":"2026-09-01","dateModified":"2026-09-01","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -76,7 +79,7 @@ out forty minutes later, having built a mental model on top of it. The wiki nobo
 neutral. It is a trap already sprung on several new joiners, and the response is always the
 same: ask the person.</p>
 <p>So the person is the interface, and the wiki is a decoy pointing at them.</p>
-<h2 id="two-ways-to-go-stale"><a class="anchor" href="#two-ways-to-go-stale" aria-label="Link to this section">#</a>Two ways to go stale</h2>
+<h2 id="two-ways-to-go-stale"><a class="anchor" href="#two-ways-to-go-stale" aria-label="Link to this section"></a>Two ways to go stale</h2>
 <p>Take any statement about a codebase — &quot;requests are authenticated in the gateway&quot;. At some
 moment it stops being true. What happens then is the entire distinction.</p>
 <p><strong>Hand-written documentation goes stale silently.</strong> There is no event. Somebody merges a pull
@@ -92,7 +95,7 @@ being wrong, because nothing knows.</p>
 <p>That is the whole argument, and it is smaller than it sounds. Not that machines write better
 prose — they very often do not. It is a claim about <em>observability of decay</em>, and decay is what
 kills documentation, not prose quality.</p>
-<h2 id="where-the-loud-kind-fails-before-i-sell-you-on-it"><a class="anchor" href="#where-the-loud-kind-fails-before-i-sell-you-on-it" aria-label="Link to this section">#</a>Where the loud kind fails, before I sell you on it</h2>
+<h2 id="where-the-loud-kind-fails-before-i-sell-you-on-it"><a class="anchor" href="#where-the-loud-kind-fails-before-i-sell-you-on-it" aria-label="Link to this section"></a>Where the loud kind fails, before I sell you on it</h2>
 <p>Four honest limits, because the sales version of this argument skips all of them.</p>
 <p><strong>A generator recovers <em>what</em>, never <em>why</em>.</strong> It can tell you this module publishes to that
 topic. It cannot tell you the retry sits on the consumer because of an incident in 2023 and a
@@ -108,7 +111,7 @@ loudness you paid for is gone.</p>
 <p><strong>Derived documentation must name what it does not cover.</strong> A generated set that silently skips
 six of nine services is the same trap as the stale wiki, in a fresher timestamp.</p>
 <p>Build this yourself and those four are the specification. Below is one worked answer.</p>
-<h2 id="one-worked-answer"><a class="anchor" href="#one-worked-answer" aria-label="Link to this section">#</a>One worked answer</h2>
+<h2 id="one-worked-answer"><a class="anchor" href="#one-worked-answer" aria-label="Link to this section"></a>One worked answer</h2>
 <p>This part is about Celmis, which is mine — a self-hosted
 platform for the middle of a development cycle, AGPL-3.0-or-later, under docker compose. It
 keeps an index of the code current, and several things come out of that index: alerts you can
@@ -178,7 +181,7 @@ are re-checked against the files on disk: the file must exist, the cited line mu
 and any quoted code must actually appear there — that last check exists because a model once
 invented a plausible function and hung it under a real path. Failures are reported beside the
 answer, not dropped.</p>
-<h2 id="what-it-still-does-not-do"><a class="anchor" href="#what-it-still-does-not-do" aria-label="Link to this section">#</a>What it still does not do</h2>
+<h2 id="what-it-still-does-not-do"><a class="anchor" href="#what-it-still-does-not-do" aria-label="Link to this section"></a>What it still does not do</h2>
 <p>It does not know why. It does not replace the person in Croatia; it shortens the queue outside
 their inbox and moves the questions in it from &quot;how does this work&quot; towards &quot;why did we decide
 this&quot;. It cannot document a repository it has not indexed, and says so rather than guessing. It

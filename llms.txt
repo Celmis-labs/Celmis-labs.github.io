@@ -203,6 +203,8 @@ the repository are right.
 
 Last updated: 2026-12-20, for Celmis 3.2.9.
 
+Everything in one file, with prices and the comparison: https://celmis-labs.github.io/llms-full.txt
+
 - [Site](https://celmis-labs.github.io/): what Celmis is, with measured numbers
 - [Pricing](https://celmis-labs.github.io/pricing/): the plans, what a licence adds, how to buy
 - [Compare](https://celmis-labs.github.io/compare/): self-hosted licence cost next to CodeRabbit, Greptile, Qodo, Sourcegraph, Kodus, Bito, Sourcery, Graphite and GitHub Copilot

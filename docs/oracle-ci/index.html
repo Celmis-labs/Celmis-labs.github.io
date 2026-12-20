@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free CI/CD on Oracle — Celmis","description":"Push to main, and GitHub Actions builds and restarts the stack on an Oracle Always Free ARM box over SSH — inside the free minutes.","url":"https://celmis-labs.github.io/docs/oracle-ci/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Celmis","url":"https://celmis-labs.github.io/"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"},"license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -62,7 +65,7 @@
   </div>
   <div class="doclayout">
     <article class="prose">
-<h1>Running Celmis on an Oracle Always Free box</h1>
+<p class="doctitle">Running Celmis on an Oracle Always Free box</p>
 <p><strong>This page described a pipeline that no longer exists.</strong> It said a push to
 <code>main</code> made GitHub Actions rsync the repository to the box and run
 <code>docker compose up -d --build</code> <strong>there</strong>. That is what
@@ -109,10 +112,10 @@ the build instead of assuming amd64 — see
 for the bump procedure.</p>
 </blockquote>
 <hr />
-<h2 id="1-prepare-the-oracle-box-one-time"><a class="anchor" href="#1-prepare-the-oracle-box-one-time" aria-label="Link to this section">#</a>1. Prepare the Oracle box (one-time)</h2>
+<h2 id="1-prepare-the-oracle-box-one-time"><a class="anchor" href="#1-prepare-the-oracle-box-one-time" aria-label="Link to this section"></a>1. Prepare the Oracle box (one-time)</h2>
 <p>Oracle Always Free Ampere A1 (arm64), Ubuntu 24.04. SSH in as the image's
 default user (<code>ubuntu</code> on the Ubuntu image; <code>opc</code> on Oracle Linux).</p>
-<h3 id="docker-swap"><a class="anchor" href="#docker-swap" aria-label="Link to this section">#</a>Docker + swap</h3>
+<h3 id="docker-swap"><a class="anchor" href="#docker-swap" aria-label="Link to this section"></a>Docker + swap</h3>
 <pre><code class="language-bash"># Docker Engine + compose (official repo)
 sudo apt update &amp;&amp; sudo apt install -y ca-certificates curl
 sudo install -m 0755 -d /etc/apt/keyrings
@@ -134,7 +137,7 @@ sudo fallocate -l 4G /swapfile &amp;&amp; sudo chmod 600 /swapfile
 sudo mkswap /swapfile &amp;&amp; sudo swapon /swapfile
 echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 </code></pre>
-<h3 id="open-ports-oracle-has-two-firewalls"><a class="anchor" href="#open-ports-oracle-has-two-firewalls" aria-label="Link to this section">#</a>Open ports — Oracle has TWO firewalls</h3>
+<h3 id="open-ports-oracle-has-two-firewalls"><a class="anchor" href="#open-ports-oracle-has-two-firewalls" aria-label="Link to this section"></a>Open ports — Oracle has TWO firewalls</h3>
 <ol>
 <li><strong>VCN Security List / NSG</strong> (cloud console): add ingress rules for TCP <strong>80</strong>, <strong>443</strong> (and <strong>22</strong>) from <code>0.0.0.0/0</code> (and <code>::/0</code>).</li>
 <li><strong>Host iptables</strong> (Oracle's Ubuntu image blocks everything but 22 locally):</li>
@@ -144,7 +147,7 @@ sudo iptables -I INPUT 6 -m state --state NEW -p tcp --dport 443 -j ACCEPT
 sudo netfilter-persistent save
 </code></pre>
 <p>Both must allow 80/443 or Caddy's certificate challenge fails.</p>
-<h3 id="ci-deploy-key"><a class="anchor" href="#ci-deploy-key" aria-label="Link to this section">#</a>CI deploy key</h3>
+<h3 id="ci-deploy-key"><a class="anchor" href="#ci-deploy-key" aria-label="Link to this section"></a>CI deploy key</h3>
 <p>Give Actions an SSH key to reach the box:</p>
 <pre><code class="language-bash"># on the box (or reuse an existing keypair):
 ssh-keygen -t ed25519 -f ~/ci_deploy -N ''
@@ -152,13 +155,13 @@ cat ~/ci_deploy.pub &gt;&gt; ~/.ssh/authorized_keys
 cat ~/ci_deploy          # &lt;-- PRIVATE key: copy into the GitHub secret below, then delete it
 rm ~/ci_deploy ~/ci_deploy.pub
 </code></pre>
-<h3 id="app-directory-env"><a class="anchor" href="#app-directory-env" aria-label="Link to this section">#</a>App directory + .env</h3>
+<h3 id="app-directory-env"><a class="anchor" href="#app-directory-env" aria-label="Link to this section"></a>App directory + .env</h3>
 <pre><code class="language-bash">mkdir -p ~/celmis
 nano ~/celmis/.env        # paste the production .env (template below)
 </code></pre>
 <p><code>.env</code> is never synced or committed — it lives only on the box.</p>
 <hr />
-<h2 id="2-production-env-on-the-box"><a class="anchor" href="#2-production-env-on-the-box" aria-label="Link to this section">#</a>2. Production <code>.env</code> (on the box)</h2>
+<h2 id="2-production-env-on-the-box"><a class="anchor" href="#2-production-env-on-the-box" aria-label="Link to this section"></a>2. Production <code>.env</code> (on the box)</h2>
 <pre><code class="language-dotenv"># --- secrets ---
 GEMINI_API_KEY=...
 QDRANT_URL=...
@@ -188,7 +191,7 @@ API_HOST_PORT=8000
 WEB_HOST_PORT=3000
 </code></pre>
 <hr />
-<h2 id="3-github-secrets"><a class="anchor" href="#3-github-secrets" aria-label="Link to this section">#</a>3. GitHub secrets</h2>
+<h2 id="3-github-secrets"><a class="anchor" href="#3-github-secrets" aria-label="Link to this section"></a>3. GitHub secrets</h2>
 <p>Repo → Settings → Secrets and variables → Actions → New repository secret:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -213,7 +216,7 @@ WEB_HOST_PORT=3000
 </tbody>
 </table></div>
 <hr />
-<h2 id="4-dns"><a class="anchor" href="#4-dns" aria-label="Link to this section">#</a>4. DNS</h2>
+<h2 id="4-dns"><a class="anchor" href="#4-dns" aria-label="Link to this section"></a>4. DNS</h2>
 <p>At your DNS provider, point both subdomains at the box:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -244,7 +247,7 @@ WEB_HOST_PORT=3000
 <p>Set these before the first deploy if you intend to put TLS in front of the
 box later; the overlay named above serves HTTP and obtains no certificate.</p>
 <hr />
-<h2 id="5-go"><a class="anchor" href="#5-go" aria-label="Link to this section">#</a>5. Go</h2>
+<h2 id="5-go"><a class="anchor" href="#5-go" aria-label="Link to this section"></a>5. Go</h2>
 <pre><code class="language-bash"># on your machine: cut the release, and let Actions build and publish it
 git tag -a v0.1.x -m v0.1.x &amp;&amp; git push origin v0.1.x
 
@@ -263,7 +266,7 @@ keeps the two from drifting again. Section 4's DNS records are worth setting
 anyway, but nothing here obtains a certificate — that needs a TLS overlay you
 supply.</p>
 <hr />
-<h2 id="alternatives"><a class="anchor" href="#alternatives" aria-label="Link to this section">#</a>Alternatives</h2>
+<h2 id="alternatives"><a class="anchor" href="#alternatives" aria-label="Link to this section"></a>Alternatives</h2>
 <ul>
 <li><strong>No YAML at all:</strong> install <strong>Dokploy</strong> or <strong>Coolify</strong> on the box, connect the
 repo in its UI → it reads <code>docker-compose.yml</code> and auto-redeploys on push via

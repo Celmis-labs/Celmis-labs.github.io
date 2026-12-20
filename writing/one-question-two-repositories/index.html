@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Introducing Celmis","description":"Self-hosted code intelligence over a symbol graph: what it does, what it refuses to claim, and how to run it on one machine.","url":"https://celmis-labs.github.io/writing/one-question-two-repositories/","datePublished":"2026-08-27","dateModified":"2026-08-27","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -71,7 +74,7 @@ already pay for behind it.</p>
 <p>This is the introduction — what it does, what it refuses to do, and how to run it. The
 quickest way to say why it exists is to show the thing a diff-only tool structurally
 cannot do.</p>
-<h2 id="one-question-two-repositories"><a class="anchor" href="#one-question-two-repositories" aria-label="Link to this section">#</a>One question, two repositories</h2>
+<h2 id="one-question-two-repositories"><a class="anchor" href="#one-question-two-repositories" aria-label="Link to this section"></a>One question, two repositories</h2>
 <p>I asked a question that spanned two repositories, and the answer quoted both.</p>
 <p>The question was ordinary: <em>&quot;How does the gateway talk to the payments service? Name the
 function on each side.&quot;</em></p>
@@ -102,7 +105,7 @@ repository without updating the other will silently break the integration.</p>
 <p><strong>A reviewer that reads only the diff cannot say that.</strong> It never had the other repository
 open. That is not a model-quality problem — no amount of reasoning recovers a file that
 was never in the context.</p>
-<h2 id="the-shape-of-the-idea"><a class="anchor" href="#the-shape-of-the-idea" aria-label="Link to this section">#</a>The shape of the idea</h2>
+<h2 id="the-shape-of-the-idea"><a class="anchor" href="#the-shape-of-the-idea" aria-label="Link to this section"></a>The shape of the idea</h2>
 <p>Read the repositories <strong>once</strong>. Build a symbol graph — deterministically, with tree-sitter,
 no model involved. Then everything else is a different way of reading that one index
 rather than a separate product with its own copy of your code:</p>
@@ -121,7 +124,7 @@ already knows which repository the failing service is, and who owns it.</li>
 access rules.</li>
 </ul>
 <p>The index is the product. The rest are surfaces.</p>
-<h2 id="what-the-review-actually-catches"><a class="anchor" href="#what-the-review-actually-catches" aria-label="Link to this section">#</a>What the review actually catches</h2>
+<h2 id="what-the-review-actually-catches"><a class="anchor" href="#what-the-review-actually-catches" aria-label="Link to this section"></a>What the review actually catches</h2>
 <p>On a real pull request in a demo repository, three findings, all on real lines:</p>
 <pre><code class="language-js">6:  const first = vals[0];              // vals is {} — undefined, not a TypeError
 7:  for (let i = 0; i &lt;= vals.length; i++)   // off by one
@@ -130,7 +133,7 @@ access rules.</li>
 <p>Three inline comments with <code>suggestion</code> blocks, one summary comment, <strong>zero false
 positives on that run</strong>. I verified all three against the file in the PR branch by hand,
 because a review tool that is right four times out of five is a tool you stop reading.</p>
-<h2 id="the-mcp-server"><a class="anchor" href="#the-mcp-server" aria-label="Link to this section">#</a>The MCP server</h2>
+<h2 id="the-mcp-server"><a class="anchor" href="#the-mcp-server" aria-label="Link to this section"></a>The MCP server</h2>
 <p>Eighteen tools over the same index. Here is a real session, trimmed:</p>
 <pre><code>--&gt; initialize
 &lt;-- 200   serverInfo: { &quot;name&quot;: &quot;celmis&quot;, &quot;version&quot;: &quot;1.29.1&quot; }
@@ -160,7 +163,7 @@ because a review tool that is right four times out of five is a tool you stop re
 <p>One query. Two repositories, two languages, the same contract symbol — from a client that
 has never checked either of them out. <code>find_consumers</code> is the one I use most: it answers
 &quot;what breaks if I change this&quot; across the whole set.</p>
-<h2 id="alerts-and-why-they-belong-on-the-same-index"><a class="anchor" href="#alerts-and-why-they-belong-on-the-same-index" aria-label="Link to this section">#</a>Alerts, and why they belong on the same index</h2>
+<h2 id="alerts-and-why-they-belong-on-the-same-index"><a class="anchor" href="#alerts-and-why-they-belong-on-the-same-index" aria-label="Link to this section"></a>Alerts, and why they belong on the same index</h2>
 <p>This is the surface I nearly left out of this article, which was a mistake, because it is
 the one that closes the loop.</p>
 <p>Your services are already producing alerts. They land in a channel where somebody has to
@@ -187,7 +190,7 @@ credentials in the query string, so an error message that quotes the request URL
 error message that quotes a secret. Failures on that path report the status and nothing
 else. If you are building anything that tests a user-supplied webhook, go and check what
 your own error text contains.</p>
-<h2 id="fixing-on-your-subscription-and-your-machine"><a class="anchor" href="#fixing-on-your-subscription-and-your-machine" aria-label="Link to this section">#</a>Fixing, on your subscription and your machine</h2>
+<h2 id="fixing-on-your-subscription-and-your-machine"><a class="anchor" href="#fixing-on-your-subscription-and-your-machine" aria-label="Link to this section"></a>Fixing, on your subscription and your machine</h2>
 <p>Finding something is half a loop. The other half is an embedded Claude Code session that
 runs <strong>inside the installation</strong>, edits the checkout, and lets the runner push a branch
 and open a pull request.</p>
@@ -208,7 +211,7 @@ seconds</strong> from <em>Start session</em> to an open pull request, and change
 flagged in the same audit, all untouched: the task said manifests only, and an agent that
 tidied three more on the way past would have been a worse thing to review, not a better
 one.</p>
-<h2 id="the-surface-that-quietly-became-urgent"><a class="anchor" href="#the-surface-that-quietly-became-urgent" aria-label="Link to this section">#</a>The surface that quietly became urgent</h2>
+<h2 id="the-surface-that-quietly-became-urgent"><a class="anchor" href="#the-surface-that-quietly-became-urgent" aria-label="Link to this section"></a>The surface that quietly became urgent</h2>
 <p>The dependency audit is the one part that is <strong>deterministic end to end</strong> — native
 auditors and OSV.dev, no LLM in the loop. It produces two things.</p>
 <p>A CycloneDX SBOM, and an evidence pack:</p>
@@ -242,7 +245,7 @@ must report an actively exploited vulnerability to ENISA and their national CSIR
 because on a 24-hour clock the first question is not how to word the notification. It is
 whether you ship the component at all, in which service, at which version.</p>
 <p>The document is due in 2027. The visibility it describes is needed fifteen months earlier.</p>
-<h3 id="the-part-i-am-most-attached-to"><a class="anchor" href="#the-part-i-am-most-attached-to" aria-label="Link to this section">#</a>The part I am most attached to</h3>
+<h3 id="the-part-i-am-most-attached-to"><a class="anchor" href="#the-part-i-am-most-attached-to" aria-label="Link to this section"></a>The part I am most attached to</h3>
 <p>The audit reports <strong>what it could not check</strong>, as prominently as what it found:</p>
 <pre><code>Not fully checked (4). Treat a zero here as unknown, not as safe.
 
@@ -255,7 +258,7 @@ whether you ship the component at all, in which service, at which version.</p>
 <p><strong>An unchecked ecosystem reports zero vulnerabilities exactly like a clean one.</strong> If your
 tooling cannot tell you which of the two you are looking at, that gap <em>is</em> the finding.
 Steal this behaviour regardless of what you use.</p>
-<h2 id="running-it"><a class="anchor" href="#running-it" aria-label="Link to this section">#</a>Running it</h2>
+<h2 id="running-it"><a class="anchor" href="#running-it" aria-label="Link to this section"></a>Running it</h2>
 <p>One machine. Postgres and Qdrant bundled — no external cluster to provision.</p>
 <pre><code class="language-bash">git clone https://github.com/Celmis-labs/Celmis.git celmis
 cd celmis
@@ -268,7 +271,7 @@ measured, not estimated. About 1.1 GB of RAM at peak during indexing, 565 MB at 
 <p>Bring your own model key: Gemini, Anthropic, OpenAI, OpenRouter, Groq or Mistral. A free
 Gemini key is enough to evaluate it. <strong>No telemetry, no licence check</strong> — the only
 outbound calls are the ones you configure. AGPLv3, the whole thing, not open core.</p>
-<h2 id="the-number-i-am-not-hiding"><a class="anchor" href="#the-number-i-am-not-hiding" aria-label="Link to this section">#</a>The number I am not hiding</h2>
+<h2 id="the-number-i-am-not-hiding"><a class="anchor" href="#the-number-i-am-not-hiding" aria-label="Link to this section"></a>The number I am not hiding</h2>
 <p><strong>17th of 50</strong> on the Martian Code Review Bench offline set, stable under all three
 judges.</p>
 <p>It measures one of the surfaces above — pull-request review on isolated
@@ -280,7 +283,7 @@ real defects the reference set was silent about.</strong> That audit is publishe
 the code for each one — partly because it is the honest thing to do, and partly because
 &quot;our precision is actually higher&quot; is a claim nobody should accept without the evidence
 attached.</p>
-<h2 id="known-rough-edges"><a class="anchor" href="#known-rough-edges" aria-label="Link to this section">#</a>Known rough edges</h2>
+<h2 id="known-rough-edges"><a class="anchor" href="#known-rough-edges" aria-label="Link to this section"></a>Known rough edges</h2>
 <ul>
 <li>Semantic search needs a generated vault. Until you make one, the UI says so in an
 orange banner rather than quietly returning worse answers.</li>

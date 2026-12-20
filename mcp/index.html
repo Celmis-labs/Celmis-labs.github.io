@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MCP server","description":"One endpoint, 64 tools and a browser sign-in over the same index and the same access rules, with plugins for Claude Code, Codex and Cursor.","url":"https://celmis-labs.github.io/mcp/","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -68,7 +71,7 @@ Code, Codex, Cursor or claude.ai can find a symbol, read its body and see who ca
 across every repository it is allowed to read, without a checkout of any of them.</p>
 <p>It is the same index the web interface reads, under the same access rules. A person who may
 not read a repository cannot read it over MCP either, and every call is audited.</p>
-<h2 id="connect-a-client"><a class="anchor" href="#connect-a-client" aria-label="Link to this section">#</a>Connect a client</h2>
+<h2 id="connect-a-client"><a class="anchor" href="#connect-a-client" aria-label="Link to this section"></a>Connect a client</h2>
 <p>The address is your server's, ending in <code>/mcp/</code>. The web app shows it under <strong>Settings,
 MCP</strong>, with the steps for each client.</p>
 <div class="tablewrap"><table>
@@ -110,7 +113,7 @@ access token that lasts an hour and a refresh token that rotates on every use. N
 copied by hand.</p>
 <p>A workspace administrator decides who may connect this way. If the browser says the
 connection is not allowed, that is the setting to ask about.</p>
-<h2 id="plugins-for-claude-code-codex-and-cursor"><a class="anchor" href="#plugins-for-claude-code-codex-and-cursor" aria-label="Link to this section">#</a>Plugins for Claude Code, Codex and Cursor</h2>
+<h2 id="plugins-for-claude-code-codex-and-cursor"><a class="anchor" href="#plugins-for-claude-code-codex-and-cursor" aria-label="Link to this section"></a>Plugins for Claude Code, Codex and Cursor</h2>
 <p>A plugin adds what the bare connection lacks: two skills that teach the agent the order of
 work, and hooks that keep it honest about your local checkout.</p>
 <div class="tablewrap"><table>
@@ -166,7 +169,7 @@ each client, and what does not port between them, are in
 <p>A client without a plugin still gets the skills: they are the built-in pack <code>celmis</code> of the
 <code>skills</code> tool and two MCP prompts, so an agent in Gemini CLI or any other client can open
 them by name.</p>
-<h2 id="a-token-where-there-is-no-browser"><a class="anchor" href="#a-token-where-there-is-no-browser" aria-label="Link to this section">#</a>A token, where there is no browser</h2>
+<h2 id="a-token-where-there-is-no-browser"><a class="anchor" href="#a-token-where-there-is-no-browser" aria-label="Link to this section"></a>A token, where there is no browser</h2>
 <p>A token belongs to one person and names the repositories it may read. A superadmin issues
 it under <strong>Administration, MCP tokens</strong>, or on the server:</p>
 <pre><code class="language-bash">docker compose exec api analyzer mcp issue-token \
@@ -186,7 +189,7 @@ it under <strong>Administration, MCP tokens</strong>, or on the server:</p>
 <p>For an outside client that should see one project only, a project token reaches that
 project's repositories through two tools, <code>search_project</code> and <code>ask_project</code>, for one hour
 to ninety days.</p>
-<h2 id="what-an-agent-can-ask"><a class="anchor" href="#what-an-agent-can-ask" aria-label="Link to this section">#</a>What an agent can ask</h2>
+<h2 id="what-an-agent-can-ask"><a class="anchor" href="#what-an-agent-can-ask" aria-label="Link to this section"></a>What an agent can ask</h2>
 <p><strong>Reading code.</strong> Short, budgeted plain-text answers, in the order an agent works:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -286,7 +289,7 @@ who calls what:</p>
 ones the client never cloned. It is a name match across repositories, not a resolved
 cross-repository call graph. The links through contracts, routes and packages, are what
 pull-request review uses when it names the consumers a change breaks.</p>
-<h2 id="tools-you-cannot-see"><a class="anchor" href="#tools-you-cannot-see" aria-label="Link to this section">#</a>Tools you cannot see</h2>
+<h2 id="tools-you-cannot-see"><a class="anchor" href="#tools-you-cannot-see" aria-label="Link to this section"></a>Tools you cannot see</h2>
 <p>Sixty-four tools are registered on <code>/mcp/</code>. Forty-seven are read-only.</p>
 <p>The seventeen that write, such as <code>add_repo</code>, <code>review_pr</code>, <code>index_repo</code>, <code>generate_docs</code> and
 <code>set_budget</code>, require a write scope that a default token does not carry. They are <strong>absent
@@ -300,7 +303,7 @@ than refusing, and it costs the model nothing to respect.</p>
 share an integration without either being able to read the other's secrets, and the MCP
 surface inherits that instead of reimplementing it. A repository another workspace shares
 with yours is readable and never writable.</p>
-<h2 id="a-real-session"><a class="anchor" href="#a-real-session" aria-label="Link to this section">#</a>A real session</h2>
+<h2 id="a-real-session"><a class="anchor" href="#a-real-session" aria-label="Link to this section"></a>A real session</h2>
 <p>One query, resolved across two repositories and two languages, from a client that has
 never checked either of them out. It was recorded on an earlier release with a token scoped
 to one project, so <code>tools/list</code> shows fewer tools than a personal token sees today:</p>
@@ -325,7 +328,7 @@ to one project, so <code>tools/list</code> shows fewer tools than a personal tok
           }
 </code></pre>
 <p><img src="/img/mcp-cross-repo.svg" alt="An MCP client listing the tools and resolving one symbol across two repositories" /></p>
-<h2 id="the-stdio-transport"><a class="anchor" href="#the-stdio-transport" aria-label="Link to this section">#</a>The stdio transport</h2>
+<h2 id="the-stdio-transport"><a class="anchor" href="#the-stdio-transport" aria-label="Link to this section"></a>The stdio transport</h2>
 <p>There is also a stdio transport, without the HTTP hop:</p>
 <pre><code class="language-jsonc">{
   &quot;mcpServers&quot;: {
@@ -339,7 +342,7 @@ to one project, so <code>tools/list</code> shows fewer tools than a personal tok
 <p><strong>The two transports are not the same set.</strong> stdio serves thirteen older, graph-shaped
 tools such as <code>find_symbol</code>, <code>find_callers</code> and <code>query_graph</code>. Neither set is a subset of
 the other, so pick the transport for the tools you want.</p>
-<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section">#</a>What it does not do</h2>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
 <p>It does not send your code anywhere. The index stays on your machine, the MCP endpoint is
 yours, and the only outbound calls are the ones you configure for your model provider.</p>
 <p>It does not keep a second copy of your repositories for the agent to read. There is one

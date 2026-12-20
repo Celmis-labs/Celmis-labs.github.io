@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"JWT key rotation — Celmis","description":"Rotate the session and MCP signing secrets with no downtime, using a dual-secret window.","url":"https://celmis-labs.github.io/docs/key-rotation/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Celmis","url":"https://celmis-labs.github.io/"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"},"license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -62,10 +65,10 @@
   </div>
   <div class="doclayout">
     <article class="prose">
-<h1>JWT Key Rotation (Stage 21)</h1>
+<p class="doctitle">JWT Key Rotation (Stage 21)</p>
 <p>Both the API session tokens and MCP tokens are HS256 JWTs. Rotation is
 zero-downtime via a dual-secret window.</p>
-<h2 id="procedure"><a class="anchor" href="#procedure" aria-label="Link to this section">#</a>Procedure</h2>
+<h2 id="procedure"><a class="anchor" href="#procedure" aria-label="Link to this section"></a>Procedure</h2>
 <ol>
 <li>Generate a new secret:
 <code>python -c 'import secrets; print(secrets.token_urlsafe(48))'</code></li>
@@ -82,7 +85,7 @@ signed with the previous secret still verify.</li>
 <li>After the longest token TTL passes (session tokens live 30 days),
 remove <code>CELMIS_JWT_SECRET_PREVIOUS</code> and restart.</li>
 </ol>
-<h2 id="forced-revocation-compromise"><a class="anchor" href="#forced-revocation-compromise" aria-label="Link to this section">#</a>Forced revocation (compromise)</h2>
+<h2 id="forced-revocation-compromise"><a class="anchor" href="#forced-revocation-compromise" aria-label="Link to this section"></a>Forced revocation (compromise)</h2>
 <p>Skip step 3's grace: set only the new <code>CELMIS_JWT_SECRET</code> and do NOT
 set <code>_PREVIOUS</code>. All outstanding tokens become invalid immediately —
 every user re-logs in, MCP clients re-run the OAuth flow.</p>

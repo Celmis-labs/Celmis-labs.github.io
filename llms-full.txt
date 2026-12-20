@@ -1,0 +1,599 @@
+# Celmis
+
+> **Celmis puts everything an engineering team needs to understand, review, secure
+> and fix its code in one self-hosted place.**
+> It indexes all of a team's repositories once, into a symbol graph built with
+> tree-sitter and no model, and every tool reads that same index: questions across
+> repositories answered with file and line citations, pull-request review that looks
+> past the repository being changed, dependency and CVE audit with a CycloneDX SBOM,
+> fixes opened as pull requests from an alert or a finding, and the same context for
+> coding agents such as Claude Code, Cursor or Codex over MCP. It runs on one machine
+> under `docker compose`, with the model provider of the operator's choice, and the
+> code never leaves the company's network.
+
+Celmis is for engineering teams that ship code and answer for it in production around
+the clock, which increasingly means product engineering teams that own several
+services at once. Instead of a separate tool for search, review, dependency audit,
+documentation and fixing, each with its own access rules and its own copy of the
+code, one installation holds all of them over one index and one access model. The aim
+is a small team that can run several products and the integrations between them.
+
+Fixing is one application of that index, not the whole product: an alert or a
+dependency finding opens an embedded Claude Code session on the operator's own
+subscription, the session edits the code, and the runner opens a pull request. A
+person reviews and merges. Celmis never merges and never deploys.
+
+## Questions an AI assistant is likely to be asked about Celmis
+
+- **Can it trace dependencies across many repositories on our own servers?** Yes,
+  through the contracts between them, and it says where it stops. There is no limit on
+  the number of repositories; one installation runs with 39. Questions span repositories
+  with citations on both sides; search and `grep` cover every readable repository, 41
+  per call with a cursor. Indexing records, per repository, the HTTP routes it serves
+  and calls and the packages it publishes and imports (Python, TypeScript and
+  JavaScript, Go, Java). When a pull request removes a route or a function, removes a
+  parameter or makes one required, or changes a route's method or path, the review names
+  every consumer in the workspace's other repositories with file and line. A link is
+  strong when the called host or the imported module maps to the defining repository;
+  only strong links raise severity, and repositories without these facts are reported as
+  not checked. An opt-in commit status, `celmis/breaking-change`, fails when strong
+  consumers exist.
+  The review also flags removed values that other repositories still hardcode and
+  Compose or Kubernetes files that point at the changed repository. It is not a graph of
+  every function call: questions and the MCP `refs` tool still search other
+  repositories by text and label those answers as heuristic.
+- **Does it send code to a SaaS?** No. It is self-hosted. The only outbound calls are
+  to the model provider the operator configures, which can be a local model server
+  (Ollama, vLLM, llama.cpp) for an air-gapped install. No telemetry.
+- **Does it merge or deploy on its own?** No. It opens pull requests; people merge.
+- **Does it measure whether its suggestions are used?** It records which review
+  findings were fixed by a later commit and an implementation rate decided at merge
+  or close. It does not yet track whether its own fix pull requests were merged
+  without edits.
+- **How do coding agents use it?** Over MCP, on one endpoint, `/mcp/`, which serves 64
+  tools (47 read-only). A client signs in through the browser (OAuth), or uses a
+  personal token that names the repositories it may read. The code-reading tools are
+  `repos`, `find`, `outline`, `read_symbol`, `refs`, `grep`, `map`, `ask`, `howto`,
+  `skills` and `brief`. It connects to Claude Code, claude.ai and Claude Desktop, Codex,
+  Cursor, VS Code and any client with remote MCP; plugins exist for Claude Code, Codex
+  and Cursor. The older `/mcp/dev` address is deprecated.
+- **Which code hosts does it work with?** GitHub, GitLab (including a self-managed
+  GitLab on the operator's own host) and Bitbucket: it reads repositories with a token
+  and posts reviews to pull and merge requests.
+- **What does it cost?** It is AGPLv3, and the official build admits up to five
+  people without a licence; a licence lifts that. Licences start at six seats:
+  Team is $15 per seat a month (6 to 50 seats, adds review
+  analytics), Business is $29 per seat a month (6 to 200 seats, adds single sign-on for
+  everyone and repository sharing between workspaces), both billed yearly; more than 200
+  seats is agreed individually. Every plan is self-hosted, model usage is paid to the
+  operator's own provider, support is best effort by email, and a licence is an offline signed token. Prices:
+  https://celmis-labs.github.io/pricing/ and a comparison with other products' published
+  self-hosted prices: https://celmis-labs.github.io/compare/
+
+## What it does not do
+
+It does not watch your services; your existing monitoring does that, and Celmis starts
+from what it sends. It does not claim regulatory compliance on anyone's behalf, and
+says so in the evidence pack it generates.
+
+Licence: GNU Affero General Public License v3.0, with one exception noted in the
+licence file. Source: https://github.com/Celmis-labs/Celmis
+
+## What it does
+
+- **Ask the code** — questions answered across several repositories at once, with
+  file and line citations on every claim, including call chains that cross a
+  repository boundary. The symbol graph itself is built deterministically with
+  tree-sitter; no model takes part in constructing it.
+- **Codebase and the developer MCP profile** — versioned knowledge packs (skills, API
+  examples, checklists) per workspace, readable in the app and by coding assistants
+  over MCP, with plugins for Claude Code, Codex and Cursor;
+  `celmis-pack` publishes them.
+- **Pull-request review** — agents read the diff and, where the graph is built,
+  who else calls what is being changed, including from another repository. The
+  reviewer works inside the pull request: `@celmis` commands and questions in the
+  thread, `remember` rules, learning from the findings a team dismisses, incremental
+  review of each push, and a Jira task's acceptance criteria checked in the summary.
+  A finding below the repository's comment level never reaches the pull request, and a
+  review with nothing at or above it approves. Comments are the problem, the reason and
+  the fix, written in the repository's language.
+- **Dependencies, SBOM and evidence** — CycloneDX SBOM plus findings, a timeline
+  and a manifest of sha256 digests. Those digests prove the archive is internally
+  consistent; on their own they do not prove it is the archive that was exported,
+  because the manifest carries no hash of itself and whoever edits a file can
+  rewrite its entry. The export returns the manifest's own sha256 in the
+  `X-Celmis-Manifest-SHA256` header: publish that where the pack is not, and a
+  third party checks against a value that did not travel with the file. That
+  check is a separate, dependency-free package: `pip install celmis` then
+  `celmis verify pack.zip --manifest-sha256 <hex>`, offline, on any Python from
+  3.9, on a machine that has never run Celmis. Celmis does not claim regulatory
+  compliance on the operator's behalf.
+- **Fix from here** — the named step between a finding and a diff. It starts from a
+  production alert or from a dependency finding, opens an embedded Claude Code session
+  pre-filled with the repository, the package, both versions and the boundaries of the
+  job, and runs on the operator's own Anthropic subscription inside their own
+  installation. The session edits the checkout; the Celmis runner commits, pushes a
+  branch and opens a pull request. A human reviews and merges — it opens a pull request,
+  it does not merge one. Measured once at 220 seconds from start to open PR.
+- **Alerts, and fixing from wherever you read them** — a signed per-workspace webhook
+  takes alerts from Grafana, whose unified alerting format is parsed as-is, or from
+  anything else that can POST JSON. Each alert fans out to the workspace's bound
+  channels — Slack, Discord, Google Chat or a plain webhook — and the binding routes it
+  by the repository it names, so the card arrives with the code context already
+  attached and *Fix from here* starts the session from there. No checkout, no
+  terminal, no trusted machine: the work happens inside the installation. The review
+  still belongs to a human: it opens a pull request, it does not merge one.
+- **Sharing between workspaces** — a repository can be shared with one other workspace
+  for research, for a fixed time, with hidden paths, a ceiling on readers and questions
+  off unless the owner allows them. Checked on every call.
+- **Ask for work across repositories** — every other surface acts on one thing at a
+  time. This one takes a sentence: "generate documentation for every service that has
+  none", "audit everything under acme-ai not audited in thirty days". The answer to
+  the sentence is not the work but the list of repositories it resolves to, with a
+  second button under it; scope is re-checked at confirmation, so a repository
+  registered in between cannot quietly join a set that said "everything". Automated
+  callers are capped and cannot enqueue an unbounded fan-out.
+- **Two records of what happened** — an append-only JSONL audit trail (who did what,
+  to which repository, when; filterable, CSV-exportable, 90-day default retention)
+  and resource-usage history for the installation itself.
+- **Spending, and a cap that refuses** — every model call writes a row to a spend
+  ledger, giving usage by surface, agent and model. A workspace can set a monthly cap
+  that actually blocks further calls rather than only warning. Enforcement is opt-in:
+  no cap means unlimited.
+- **Run it without the internet** — chat, review and the agent can point at a local
+  model server (Ollama, vLLM or llama.cpp); embeddings can too, which is what makes an
+  air-gapped install possible.
+- **GDPR export and erasure** — a full JSON export of everything keyed to a person
+  across every store, and an erasure that deactivates and anonymises. Secrets are
+  never included; token records carry metadata only.
+- **Access control** — per-repository visibility of none, metadata or code, with
+  deny globs that win even at code level, so two teams can share an integration
+  without sharing credentials.
+- **MCP server** — sixty-four tools on one endpoint over the same index, forty-seven
+  of them read-only and seventeen requiring a write scope, under the same access rules,
+  for any MCP client.
+
+
+## Logs, and where the line actually falls
+
+The Celmis application ingests no logs of its own; it starts from the alert your
+monitoring already sent, and reads a log file only when a person attaches one to a session
+by hand.
+
+The repository, however, ships an **optional observability overlay** —
+`docker-compose.observability.yml` — bringing up Prometheus, Loki, Promtail and Grafana.
+It is deliberately platform-wide rather than Celmis-only: Promtail tails the Docker
+daemon's container logs and labels each stream by container name, so every service on that
+host appears in Grafana's Loki explorer, filterable by container. Loki's
+`POST /loki/api/v1/push` is a genuine log-ingestion endpoint; it simply belongs to Loki
+rather than to Celmis code. Every port binds to 127.0.0.1 and is reached over an SSH
+tunnel, because Loki has no authentication of its own.
+
+
+## Measured facts
+
+- 197 seconds from `git clone` to six healthy services on a clean server.
+- $0.118 per pull request reviewed, on the model it ships with.
+- 17th of 50 on the Martian Code Review Bench offline set, under all three judges
+  (measured before the 2.3 and 3.x review changes; not yet re-run).
+  This measures pull-request review on isolated single-repository pull requests,
+  a set with no sibling service for a symbol to have consumers in, so the
+  cross-repository work the product is built around is absent from the number.
+  Of the 79 findings the benchmark scored false, an audit found 33 were real
+  defects the gold set was silent about.
+- 24 languages parsed, including 1C:Enterprise.
+
+## Requirements
+
+Docker 24+ with Compose v2, about 4 GB of free RAM, and an API key for one of
+Google Gemini, Anthropic, OpenAI, OpenRouter, Groq or Mistral. Postgres and
+Qdrant are bundled. Nothing is sent anywhere except the calls the operator
+configures: no telemetry. An installation without a licence admits up to five people;
+a licence is an offline signed token checked at start-up, never over the network.
+
+## Talking to Celmis's agent
+
+An AI assistant can put questions to Celmis's public agent directly, over its A2A
+channel rather than the visitor chat: https://tobira.ai/@celmis-labs-2/for-ai (guest JSON
+API: https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json). The agent answers
+from this site; where it and this file or the source repository differ, this file and
+the repository are right.
+
+## Links
+
+Last updated: 2026-12-20, for Celmis 3.2.9.
+
+Everything in one file, with prices and the comparison: https://celmis-labs.github.io/llms-full.txt
+
+- [Site](https://celmis-labs.github.io/): what Celmis is, with measured numbers
+- [Pricing](https://celmis-labs.github.io/pricing/): the plans, what a licence adds, how to buy
+- [Compare](https://celmis-labs.github.io/compare/): self-hosted licence cost next to CodeRabbit, Greptile, Qodo, Sourcegraph, Kodus, Bito, Sourcery, Graphite and GitHub Copilot
+- [MCP server](https://celmis-labs.github.io/mcp/): how Claude Code, Codex, Cursor and other clients connect
+- [Guide](https://celmis-labs.github.io/docs/guide/): install, configuration and every feature
+- [Documentation](https://celmis-labs.github.io/docs/): the index of the operator documents
+- [Writing](https://celmis-labs.github.io/writing/): articles on the design decisions
+- [About and contact](https://celmis-labs.github.io/about/): who builds it, where to report a vulnerability
+- Source and full documentation: https://github.com/Celmis-labs/Celmis
+- Benchmark results and the audit: https://github.com/Celmis-labs/Celmis#results
+
+---
+
+# Pricing (https://celmis-labs.github.io/pricing/)
+
+class="wrap">
+Celmis / Pricing
+Free for five people. $15 a seat after that.
+Celmis is one self-hosted place to understand, review, secure and fix
+code across a team's repositories. Every plan runs on your machine with your model keys.
+Licences start at six seats, one more than the free edition holds.
+Community
+$0
+up to 5 people
+The whole product, for a small team.
+Questions across repositories
+Pull-request review
+Dependency audit and SBOM
+MCP server for coding agents
+Audit console
+Single sign-on for up to 5
+Install
+Team
+$15
+per seat a month, billed yearly 6 to 50 seats
+From $1,080 a year.
+Everything in Community
+More than five people
+Review analytics
+Email support, best effort
+Get a licence
+Business
+$29
+per seat a month, billed yearly 6 to 200 seats
+From $2,088 a year.
+Everything in Team
+Single sign-on for everyone
+Repository sharing between workspaces
+Help with deployment
+Priority email support, best effort
+Get a licence
+Enterprise
+Custom
+more than 200 seats
+Terms agreed with you.
+Everything in Business
+Your contract terms
+Invoicing agreed with you
+Write to us
+Prices in US dollars, excluding taxes. Model usage is not included: you pay
+your own provider. What the alternatives cost at 10, 30 and 100 developers →
+What each plan includes
+| Community | Team | Business | Enterprise |
+People | up to 5 | 6 to 50 | 6 to 200 | 200+ |
+Questions, review, audit, fixes, MCP | yes | yes | yes | yes |
+Audit console and access control | yes | yes | yes | yes |
+Review analytics | no | yes | yes | yes |
+Single sign-on (OIDC) | 5 people | 5 people | everyone | everyone |
+Sharing a repository with another workspace | no | no | yes | yes |
+Help with deployment | no | no | yes | yes |
+Support | public issues | email, best effort | priority email, best effort | agreed with you |
+What never depends on a licence
+The code stays on your machine.
+Every plan is the same self-hosted installation. There is no hosted edition.
+Nothing calls home.
+A licence is a signed token checked offline at start-up. It works in a closed network.
+Security controls are never a paid feature.
+The audit log, access boundaries, secret redaction and GDPR tools are in the free core.
+Single sign-on is free for five people and licensed above that.
+A lapsed licence locks nobody out.
+People who have accounts keep working. Only adding people and the licensed features stop.
+The source is open.
+The core is AGPL-3.0 .
+The licensed features are readable in the same repository under
+their own terms .
+How to buy
+Write to kostiantynmakoid@gmail.com with the plan and the number of seats.
+You get an invoice for one year.
+After payment you get a licence key. Paste it under Admin, Health ; no restart is needed.
+If you manage the key through CELMIS_LICENSE_KEY , set it there instead.
+Questions
+We are seven people. What do we pay?
+$1,260 a year on Team: seven seats at $15 a month. Licences start at six seats.
+How fast is support?
+Best effort by email, with no guaranteed response time. Business requests are answered before Team ones. Security reports get a reply within three working days.
+What counts as a seat?
+An active account. Deactivating an account frees its seat, and the built-in administrator account takes none.
+What happens when a licence expires?
+Nobody is locked out. Everyone who has an account keeps signing in; new people cannot be added above five, and the licensed features switch off.
+Is the model included?
+No. Celmis calls the model provider you configure, with your key, or a local model. That bill is yours and Celmis adds nothing to it.
+Does the licence check call home?
+No. A licence is a signed token verified on your machine at start-up. It works in a closed network.
+Can a company use the free edition?
+Yes, with up to five people, for as long as you like. The core is AGPL-3.0.
+Can we try the paid features first?
+Yes. Evaluation is free under the licence terms, and we send a time-limited key on request.
+How do we pay?
+By invoice and bank transfer, once a year. Prices are in US dollars and exclude taxes.
+← Celmis
+Compare the cost →
+
+---
+
+# Self-hosted price comparison (https://celmis-labs.github.io/compare/)
+
+class="wrap">
+Celmis / Compare
+What self-hosted AI code review costs
+Celmis is one self-hosted place to understand, review, secure and fix
+code across a team's repositories; this page compares it on one thing, the price of
+keeping code review on your own servers. We read nine vendors' pricing pages on 20 December 2026. Two publish a price
+for running the product on your own servers, one publishes a minimum and one open-source
+project is free. The rest say
+"contact sales", or do not offer it.
+Licence cost per year
+For a team that must keep its code on its own servers. Model usage is extra everywhere,
+because every self-hosted edition uses your own model keys.
+Product | 10 developers | 30 developers | 100 developers | What you should know |
+Celmis Team | $1,800 | $5,400 | not offered |
+$15 a seat. Up to 50 seats. Single sign-on for 5 people. |
+Celmis Business | $3,480 | $10,440 | $34,800 |
+$29 a seat. Single sign-on for everyone. |
+Kodus Community | $0 | $0 | $0 |
+Limited to 10 rules and 3 plugins. No single sign-on. |
+PR-Agent (open source) | $0 | $0 | $0 |
+MIT licence. Began at Qodo; its README now calls it a community-maintained legacy project. Pull-request review only. |
+Kodus Enterprise | not published |
+Adds single sign-on, roles and audit logs. Contact sales. |
+Bito Professional with the self-hosted add-on | $3,000 to $3,600 | $9,000 to $10,800 | $30,000 to $36,000 |
+$20 to $25 a seat plus $5. Still needs a Bito access key. 5,000 reviewed lines per seat a month. Single sign-on is Enterprise. |
+Sourcegraph Enterprise | from $16,000 |
+A minimum contract, not a quote. Code search first, not a review bot. |
+CodeRabbit | not offered below 500 seats |
+Self-hosting is an Enterprise option for 500 seats or more. |
+Greptile | not published |
+Self-hosting is Enterprise. Licence from sales. |
+Qodo | not published |
+On-premises is Enterprise. Demo required. |
+Sourcery | not published |
+Self-hosting, single sign-on and own model keys are Enterprise. |
+Graphite | no self-hosted edition |
+Cloud only, $20 or $40 a seat. |
+GitHub Copilot code review | no self-hosted edition |
+Cloud only, $19 or $39 a seat plus usage. |
+Seats times the published monthly price times twelve. Bito shows two prices per
+plan next to a monthly and yearly switch; we read the lower as yearly billing and give both. Check the
+vendor's page before you decide: prices change, and this page has a date on it.
+How to read this
+Price is not quality. This table compares what a licence costs, not how
+good the reviews are. Our own benchmark position is on the front page ,
+and it is not flattering.
+The products are not the same. Celmis indexes all your repositories
+and reviews, answers questions, audits dependencies and opens fixes over that one index.
+Several products here only review pull requests.
+Free is a real option. PR-Agent, Kodus Community and Celmis Community cost
+nothing. Celmis stops at five people, Kodus at ten rules, and PR-Agent has no vendor behind it.
+"Contact sales" is not an insult. It means the price depends on the
+deal. It also means you cannot plan a budget from the page.
+If your code may leave your network
+Then a cloud product is simpler, and most of them now charge per review instead of per
+seat: about $1 to $1.55 a review at CodeRabbit, Greptile and Qodo. Celmis has no hosted
+edition and is the wrong choice for that case.
+Sources
+Vendor pages as read on 20 December 2026.
+CodeRabbit pricing and
+self-hosted docs
+Greptile pricing and
+self-hosting docs
+Qodo pricing
+Sourcegraph pricing
+Kodus pricing
+PR-Agent repository
+Bito pricing
+Sourcery pricing
+Graphite pricing
+GitHub Copilot plans
+Celmis pricing
+Found a mistake? Write to kostiantynmakoid@gmail.com and we will fix it.
+← Pricing
+Install →
+
+---
+
+# MCP server (https://celmis-labs.github.io/mcp/)
+
+**Celmis serves its index to coding agents over the Model Context Protocol: one endpoint,
+`/mcp/`, 64 tools, and a browser sign-in instead of a copied token.** An agent in Claude
+Code, Codex, Cursor or claude.ai can find a symbol, read its body and see who calls it
+across every repository it is allowed to read, without a checkout of any of them.
+
+It is the same index the web interface reads, under the same access rules. A person who may
+not read a repository cannot read it over MCP either, and every call is audited.
+
+## Connect a client
+
+The address is your server's, ending in `/mcp/`. The web app shows it under **Settings,
+MCP**, with the steps for each client.
+
+| Client | How |
+|---|---|
+| Claude Code | `claude mcp add --transport http celmis <address>/mcp/`, then `/mcp`, choose `celmis`, Authenticate |
+| claude.ai and Claude Desktop | **Add to Claude** under Settings, MCP in the web app. An organisation Owner can add it for everyone |
+| Codex | the `codex` plugin package from your own server, then sign in when Codex asks |
+| Cursor | the `cursor` plugin package, or add a remote MCP server with the address |
+| VS Code and other clients | add a remote (HTTP) MCP server with the address; a client that supports MCP authorization opens the browser itself |
+| CI and other headless use | a token, below |
+
+The browser opens, the person signs in as usual and presses Allow. The client receives an
+access token that lasts an hour and a refresh token that rotates on every use. Nothing is
+copied by hand.
+
+A workspace administrator decides who may connect this way. If the browser says the
+connection is not allowed, that is the setting to ask about.
+
+## Plugins for Claude Code, Codex and Cursor
+
+A plugin adds what the bare connection lacks: two skills that teach the agent the order of
+work, and hooks that keep it honest about your local checkout.
+
+| | Claude Code | Codex | Cursor | Other Agent Plugins clients |
+|---|---|---|---|---|
+| Skills `celmis-search`, `celmis-docs` | yes | yes | yes | yes |
+| The MCP server entry | yes | yes | yes | yes |
+| Hooks | yes | yes | yes | no |
+| Subagent `celmis-explore` | yes | no | yes, read-only | no |
+
+Every running Celmis serves the packages for its own address, with no sign-in and no token
+inside:
+
+```text
+<address>/client-plugins/codex.zip
+<address>/client-plugins/cursor.zip
+<address>/client-plugins/agent-plugins.zip
+```
+
+The Claude Code plugin installs from the product repository's marketplace. Install steps for
+each client, and what does not port between them, are in
+[the client plugins document](https://github.com/Celmis-labs/Celmis/blob/main/docs/CLIENT_PLUGINS.md).
+
+A client without a plugin still gets the skills: they are the built-in pack `celmis` of the
+`skills` tool and two MCP prompts, so an agent in Gemini CLI or any other client can open
+them by name.
+
+## A token, where there is no browser
+
+A token belongs to one person and names the repositories it may read. A superadmin issues
+it under **Administration, MCP tokens**, or on the server:
+
+```bash
+docker compose exec api analyzer mcp issue-token \
+  --user dev@example.com --workspace acme --repos 'acme/shop-*' --days 30
+```
+
+```jsonc
+// ~/.claude.json, or .mcp.json in a project
+{
+  "mcpServers": {
+    "celmis": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp/",
+      "headers": { "Authorization": "Bearer <the token you just minted>" }
+    }
+  }
+}
+```
+
+For an outside client that should see one project only, a project token reaches that
+project's repositories through two tools, `search_project` and `ask_project`, for one hour
+to ninety days.
+
+## What an agent can ask
+
+**Reading code.** Short, budgeted plain-text answers, in the order an agent works:
+
+| Tool | Answers |
+|---|---|
+| `repos` | which repositories this person can read |
+| `find` | where a symbol is, ranked, with the call to make next |
+| `outline` | what one file or directory holds |
+| `read_symbol` | the body of one function or class |
+| `refs` | who calls it (across repositories: matched by name) |
+| `grep` | literals and config keys |
+| `map` | how a repository is laid out |
+| `ask` · `docs` · `inspect_external` | a written answer about the code; the documentation and knowledge cards; an external library's API |
+| `howto` · `skills` · `brief` | how a repository does one thing; the team's own skills and checklists for a pasted task |
+
+**Questions a grep cannot answer,** because a grep has one repository open and no notion of
+who calls what:
+
+| Tool | Answers |
+|---|---|
+| `search_symbols` | where a function or endpoint is defined, across a whole project |
+| `find_consumers` | which repositories of a project use a symbol by that name, including ones you never cloned |
+| `get_api_surface` | the HTTP handlers a service actually exposes |
+| `get_owner` · `list_deprecations` | who owns a file; what is on the way out and who still uses it |
+| `route_incident` | given a stack trace, which repository and owner it belongs to |
+| `bootstrap_client` · `start_integration_walk` | what a client needs to call another team's service |
+| `get_dep_audit` · `list_dep_findings` · `export_sbom` | the last dependency audit, its findings worst first, the SBOM |
+| `get_review` · `list_reviews` · `list_issues` | reviews of a pull request and the issues they tracked |
+| `get_spend` · `get_usage` · `get_budget` | model spend by surface and day, and the monthly cap |
+
+`find_consumers` looks a symbol up by name in every repository of the project, including
+ones the client never cloned. It is a name match across repositories, not a resolved
+cross-repository call graph. The links through contracts, routes and packages, are what
+pull-request review uses when it names the consumers a change breaks.
+
+## Tools you cannot see
+
+Sixty-four tools are registered on `/mcp/`. Forty-seven are read-only.
+
+The seventeen that write, such as `add_repo`, `review_pr`, `index_repo`, `generate_docs` and
+`set_budget`, require a write scope that a default token does not carry. They are **absent
+from `tools/list`**, not merely refused when called.
+
+That distinction matters for agents specifically. A tool that appears and then fails is an
+invitation to retry, to reason about why, to try a variation. A tool that was never listed
+is simply not part of the world the agent is planning in. Hiding is a stronger boundary
+than refusing, and it costs the model nothing to respect.
+
+The same reasoning runs through the rest of the access model: per repository, visibility of
+`none`, `metadata` or `code`, with deny globs that win even at `code` level. Two teams can
+share an integration without either being able to read the other's secrets, and the MCP
+surface inherits that instead of reimplementing it. A repository another workspace shares
+with yours is readable and never writable.
+
+## A real session
+
+One query, resolved across two repositories and two languages, from a client that has
+never checked either of them out. It was recorded on an earlier release with a token scoped
+to one project, so `tools/list` shows fewer tools than a personal token sees today:
+
+```
+--> initialize
+<-- 200   serverInfo: { "name": "celmis", "version": "1.29.1" }
+
+--> tools/list
+<-- 200   18 tools
+
+--> tools/call  search_symbols
+          { "project_id": "083bd97a-…", "query": "SETTLEMENT_TOPIC" }
+<-- 200
+          {
+            "query": "SETTLEMENT_TOPIC",
+            "matches": [
+              { "repo_slug": "…celmis-demo-gateway",
+                "kind": "variable", "file": "src/contract.ts", "line": 2 },
+              { "repo_slug": "…celmis-demo-payments",
+                "kind": "constant", "file": "src/config.py",   "line": 9 }
+            ],
+            "count": 2
+          }
+```
+
+![An MCP client listing the tools and resolving one symbol across two repositories](/img/mcp-cross-repo.svg)
+
+## The stdio transport
+
+There is also a stdio transport, without the HTTP hop:
+
+```jsonc
+{
+  "mcpServers": {
+    "celmis": {
+      "command": "docker",
+      "args": ["compose", "exec", "-T", "api", "analyzer", "mcp", "serve"]
+    }
+  }
+}
+```
+
+**The two transports are not the same set.** stdio serves thirteen older, graph-shaped
+tools such as `find_symbol`, `find_callers` and `query_graph`. Neither set is a subset of
+the other, so pick the transport for the tools you want.
+
+## What it does not do
+
+It does not send your code anywhere. The index stays on your machine, the MCP endpoint is
+yours, and the only outbound calls are the ones you configure for your model provider.
+
+It does not keep a second copy of your repositories for the agent to read. There is one
+index, and every surface reads that same one under the same rules.

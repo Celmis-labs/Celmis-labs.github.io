@@ -20,6 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Celmis, a self-hosted place to understand, review, secure and fix code across repositories">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,10 +40,12 @@
    "applicationSubCategory": "Code intelligence, code review, software composition analysis",
    "operatingSystem": "Linux, macOS, Windows (via Docker)",
    "url": "https://celmis-labs.github.io/",
-   "codeRepository": "https://github.com/Celmis-labs/Celmis",
    "license": "https://www.gnu.org/licenses/agpl-3.0.html",
    "description": "Celmis puts everything an engineering team needs to understand, review, secure and fix its code in one self-hosted place. It indexes all of a team's repositories once into a symbol graph, and every tool reads that index: questions across repositories with file and line citations, pull-request review that looks past the changed repository, dependency and CVE audit with a CycloneDX SBOM, fixes opened as pull requests from an alert or a finding, and the same context for coding agents over MCP. It runs on a single machine under docker compose with the model provider of your choice, and the code never leaves your network.",
-   "audience": {"@type": "Audience", "audienceType": "Engineering teams that ship code and own it in production"},
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Engineering teams that ship code and own it in production"
+   },
    "featureList": [
     "Ask questions across several repositories at once, answered with file and line citations",
     "Knowledge packs of a team's skills, checklists and API examples, served to coding agents through MCP",
@@ -101,7 +105,13 @@
    ],
    "publisher": {
     "@id": "https://celmis-labs.github.io/#org"
-   }
+   },
+   "softwareVersion": "3.2.9",
+   "dateModified": "2026-12-20",
+   "sameAs": [
+    "https://github.com/Celmis-labs/Celmis",
+    "https://gitlab.com/celmis-labs-group/celmis-labs-project"
+   ]
   },
   {
    "@type": "Organization",
@@ -110,7 +120,8 @@
    "url": "https://celmis-labs.github.io/",
    "sameAs": [
     "https://github.com/Celmis-labs"
-   ]
+   ],
+   "logo": "https://celmis-labs.github.io/favicon.svg"
   },
   {
    "@type": "WebSite",
@@ -219,6 +230,7 @@
  ]
 }
 </script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">

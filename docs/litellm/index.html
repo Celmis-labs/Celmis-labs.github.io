@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"LiteLLM gateway — Celmis","description":"Put a single exit door in front of every model provider, so the application never holds a tenant's real provider key on the call path.","url":"https://celmis-labs.github.io/docs/litellm/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Celmis","url":"https://celmis-labs.github.io/"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"},"license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -62,7 +65,7 @@
   </div>
   <div class="doclayout">
     <article class="prose">
-<h1>LiteLLM gateway — operator runbook</h1>
+<p class="doctitle">LiteLLM gateway — operator runbook</p>
 <p>The gateway is a LiteLLM proxy container that becomes the single exit door to
 every LLM provider. With it on, the app process no longer holds tenants' real
 provider keys on the call path: each workspace gets a <em>virtual</em> key that can
@@ -71,7 +74,7 @@ only reach that workspace's own deployments.</p>
 document is the whole procedure: what to set, in what order, how to prove it
 works, how to go back, and the one thing you can never undo.</p>
 <hr />
-<h2 id="verifying-without-ssh"><a class="anchor" href="#verifying-without-ssh" aria-label="Link to this section">#</a>Verifying without SSH</h2>
+<h2 id="verifying-without-ssh"><a class="anchor" href="#verifying-without-ssh" aria-label="Link to this section"></a>Verifying without SSH</h2>
 <p><code>scripts/verify_gateway.sh</code> needs a shell on the box. When you do not have
 one, the same checks run as an API call, from the same vantage point — the
 API container is inside the compose network, which is the only place
@@ -99,7 +102,7 @@ means the teardown did not finish and something was left on the proxy.</p>
 an environment variable, because that is where keys live: an env-level key
 would be a cross-tenant fallback that every workspace without its own key
 would silently spend on.</p>
-<h2 id="1-the-two-switches"><a class="anchor" href="#1-the-two-switches" aria-label="Link to this section">#</a>1. The two switches</h2>
+<h2 id="1-the-two-switches"><a class="anchor" href="#1-the-two-switches" aria-label="Link to this section"></a>1. The two switches</h2>
 <p>They are independent on purpose, and both must be on:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -131,7 +134,7 @@ is rebuilt and no deployment machinery is touched.</p>
 provider calls: a safe way to bring the proxy up and verify it before any real
 traffic depends on it. That is the recommended order.</p>
 <hr />
-<h2 id="2-variables-to-add-to-the-servers-env"><a class="anchor" href="#2-variables-to-add-to-the-servers-env" aria-label="Link to this section">#</a>2. Variables to add to the server's <code>.env</code></h2>
+<h2 id="2-variables-to-add-to-the-servers-env"><a class="anchor" href="#2-variables-to-add-to-the-servers-env" aria-label="Link to this section"></a>2. Variables to add to the server's <code>.env</code></h2>
 <p>Append this block to <code>.env</code> on the server, beside the values
 <code>scripts/init-env.sh</code> generated. Keep everything already in the file — compose
 resolves interpolation for the whole document before starting anything, so one
@@ -166,7 +169,7 @@ a profile named <code>gateway\r</code>, which matches nothing — the deploy's g
 check catches this, but it is a confusing hour if you skip the check.</li>
 </ul>
 <hr />
-<h2 id="3-turning-it-on-order-matters"><a class="anchor" href="#3-turning-it-on-order-matters" aria-label="Link to this section">#</a>3. Turning it on — order matters</h2>
+<h2 id="3-turning-it-on-order-matters"><a class="anchor" href="#3-turning-it-on-order-matters" aria-label="Link to this section"></a>3. Turning it on — order matters</h2>
 <p><strong>Step 1 — bring the proxy up, with the app still on direct keys.</strong></p>
 <p>Add everything from section 2 <em>except</em> <code>LITELLM_PROXY_URL</code>, then push to <code>main</code>
 (or run the Deploy workflow). On the server this happens:</p>
@@ -201,7 +204,7 @@ later call reads the cached route.</p>
 <pre><code class="language-bash">docker compose logs --tail=100 api | grep litellm_workspace_provisioned
 </code></pre>
 <hr />
-<h2 id="4-what-the-app-does-when-the-proxy-misbehaves"><a class="anchor" href="#4-what-the-app-does-when-the-proxy-misbehaves" aria-label="Link to this section">#</a>4. What the app does when the proxy misbehaves</h2>
+<h2 id="4-what-the-app-does-when-the-proxy-misbehaves"><a class="anchor" href="#4-what-the-app-does-when-the-proxy-misbehaves" aria-label="Link to this section"></a>4. What the app does when the proxy misbehaves</h2>
 <p>Fail-soft, everywhere. Any refusal from the proxy is logged (never with a
 secret in the message) and reported as &quot;no route&quot;, so the caller falls back to
 the tenant's direct provider key. Specifically:</p>
@@ -220,7 +223,7 @@ whose model or width no longer matches the vectors already in Qdrant raises
 <code>EmbeddingConfigMismatch</code>. Silently embedding with the wrong model just makes
 search quietly worse, which is far more expensive than an error.</p>
 <hr />
-<h2 id="5-rolling-back"><a class="anchor" href="#5-rolling-back" aria-label="Link to this section">#</a>5. Rolling back</h2>
+<h2 id="5-rolling-back"><a class="anchor" href="#5-rolling-back" aria-label="Link to this section"></a>5. Rolling back</h2>
 <p><strong>Stop routing through the proxy</strong> (instant, reversible, no data touched):</p>
 <p>remove <code>LITELLM_PROXY_URL</code> from the server's <code>.env</code> and re-deploy. <code>src/llm/gateway.py</code>
 requires both <code>LITELLM_PROXY_URL</code> and <code>LITELLM_MASTER_KEY</code>; with either missing
@@ -237,7 +240,7 @@ docker compose --profile gateway rm -f litellm
 above. Turning the gateway back on picks up where it left off — <strong>as long as
 <code>LITELLM_SALT_KEY</code> is unchanged</strong>.</p>
 <hr />
-<h2 id="6-the-one-irreversible-thing-litellm-salt-key"><a class="anchor" href="#6-the-one-irreversible-thing-litellm-salt-key" aria-label="Link to this section">#</a>6. The one irreversible thing: <code>LITELLM_SALT_KEY</code></h2>
+<h2 id="6-the-one-irreversible-thing-litellm-salt-key"><a class="anchor" href="#6-the-one-irreversible-thing-litellm-salt-key" aria-label="Link to this section"></a>6. The one irreversible thing: <code>LITELLM_SALT_KEY</code></h2>
 <p><code>LITELLM_SALT_KEY</code> encrypts every provider credential the proxy stores in its
 database. It is not a session secret and it is not rotatable:</p>
 <blockquote>
@@ -260,7 +263,7 @@ workspace re-provisions from scratch.</li>
 the server's <code>.env</code> and redeploy; already-minted virtual keys keep working, and the
 next provisioning cycle uses the new master key.</p>
 <hr />
-<h2 id="7-troubleshooting"><a class="anchor" href="#7-troubleshooting" aria-label="Link to this section">#</a>7. Troubleshooting</h2>
+<h2 id="7-troubleshooting"><a class="anchor" href="#7-troubleshooting" aria-label="Link to this section"></a>7. Troubleshooting</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -319,7 +322,7 @@ docker compose exec postgres psql -U analyzer -l # is the litellm database there
 ./scripts/verify_gateway.sh                     # full end-to-end proof
 </code></pre>
 <hr />
-<h2 id="8-what-the-proxy-is-pinned-to"><a class="anchor" href="#8-what-the-proxy-is-pinned-to" aria-label="Link to this section">#</a>8. What the proxy is pinned to</h2>
+<h2 id="8-what-the-proxy-is-pinned-to"><a class="anchor" href="#8-what-the-proxy-is-pinned-to" aria-label="Link to this section"></a>8. What the proxy is pinned to</h2>
 <p><code>ghcr.io/berriai/litellm-database:v1.96.0</code> — pinned, never <code>:latest</code>. The admin
 calls <code>src/llm/gateway.py</code> makes (<code>/team/new</code>, <code>/team/info</code>, <code>/model/info</code>,
 <code>/model/new</code>, <code>/model/delete</code>, <code>/key/generate</code>, <code>/key/delete</code>) were verified

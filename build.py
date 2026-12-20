@@ -124,10 +124,12 @@ def decorate(body: str):
         hid = base if seen[base] == 1 else "%s-%d" % (base, seen[base] - 1)
         if level in ("2", "3"):
             toc.append((level, hid, re.sub(r"<[^>]+>", "", text)))
-        anchor = '<a class="anchor" href="#%s" aria-label="Link to this section">#</a>' % hid
+        anchor = '<a class="anchor" href="#%s" aria-label="Link to this section"></a>' % hid
         return '<h%s id="%s"%s>%s%s</h%s>' % (level, hid, attrs, anchor, text, level)
 
     body = re.sub(r"<h([2-4])([^>]*)>(.*?)</h\1>", heading, body, flags=re.S)
+    # the page template supplies the one h1; a document's own title would be a second
+    body = re.sub(r"<h1([^>]*)>(.*?)</h1>", r'<p class="doctitle"\1>\2</p>', body, flags=re.S)
     body = body.replace("<table>", '<div class="tablewrap"><table>')
     body = body.replace("</table>", "</table></div>")
     return body, toc
@@ -244,12 +246,15 @@ def shell(title, desc, canonical, head_extra, body):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {head_extra}
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">

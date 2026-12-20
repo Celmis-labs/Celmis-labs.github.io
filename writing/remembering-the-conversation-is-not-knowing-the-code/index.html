@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A memory server remembers your conversation. That is not the same as knowing your code.","description":"MCP has no memory primitive, and the July 2026 revision deprecated two of its three client features. Conversation is personal, stated and durable; code knowledge is shared, derived and perishable. Same word, opposite requirements.","url":"https://celmis-labs.github.io/writing/remembering-the-conversation-is-not-knowing-the-code/","datePublished":"2026-09-01","dateModified":"2026-09-01","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -73,7 +76,7 @@ has to interrupt someone who knows. The knowledge exists; it has nowhere to live
 and chat logs.</p>
 <p>The reflex is to reach for memory. That reflex is worth interrogating, because there are two
 different problems hiding under one word, and only one of them is what memory servers are for.</p>
-<h2 id="what-mcp-actually-specifies"><a class="anchor" href="#what-mcp-actually-specifies" aria-label="Link to this section">#</a>What MCP actually specifies</h2>
+<h2 id="what-mcp-actually-specifies"><a class="anchor" href="#what-mcp-actually-specifies" aria-label="Link to this section"></a>What MCP actually specifies</h2>
 <p>It helps to be exact, because &quot;MCP memory&quot; gets said as though it were a feature of the
 protocol. It is not — and the current revision makes that harder to miss rather than easier.</p>
 <p>Read the base protocol's own three-line summary in revision <code>2026-07-28</code>: JSON-RPC message
@@ -94,7 +97,7 @@ servers do the same job over different storage. Claude Code, separately from MCP
 ships Auto Memory — a <code>MEMORY.md</code> per project, on by default since 2.1.59.</p>
 <p>This is a compliment to those projects, not a criticism. They took a gap the protocol
 deliberately left open and filled it with plain tools — exactly what the tool primitive is for.</p>
-<h2 id="what-they-remember-and-why-that-is-the-right-thing-for-them-to-remember"><a class="anchor" href="#what-they-remember-and-why-that-is-the-right-thing-for-them-to-remember" aria-label="Link to this section">#</a>What they remember, and why that is the right thing for them to remember</h2>
+<h2 id="what-they-remember-and-why-that-is-the-right-thing-for-them-to-remember"><a class="anchor" href="#what-they-remember-and-why-that-is-the-right-thing-for-them-to-remember" aria-label="Link to this section"></a>What they remember, and why that is the right thing for them to remember</h2>
 <p>A memory server stores what was said. Your preferences. The decision you made on Tuesday and
 the reason you gave. The fact that you want British spelling and no bullet lists. Entities,
 relations and observations, accumulated from conversation.</p>
@@ -106,7 +109,7 @@ an unimplemented feature; it is a category error. The value is that it is <em>mi
 contradict it, because it was never derived from the repository in the first place.</p>
 <p>For remembering a conversation, both properties are correct. Now hold them against the other
 problem.</p>
-<h2 id="knowing-the-code-has-the-opposite-shape"><a class="anchor" href="#knowing-the-code-has-the-opposite-shape" aria-label="Link to this section">#</a>Knowing the code has the opposite shape</h2>
+<h2 id="knowing-the-code-has-the-opposite-shape"><a class="anchor" href="#knowing-the-code-has-the-opposite-shape" aria-label="Link to this section"></a>Knowing the code has the opposite shape</h2>
 <p>&quot;Where is this symbol used, in every repository, with file and line&quot; is not personal. There is
 exactly one right answer and everybody who has read access to those repositories is entitled
 to the same one. Storing it per person means storing the same fact many times and being wrong
@@ -123,7 +126,7 @@ confident wrong answer, indistinguishable in tone from a right one.</p>
 perishable. Same word, opposite requirements. The fix for the second is not a better memory —
 it is not memory at all. It is an index that is rebuilt from the code, that many callers read,
 and that has a stated relationship to a commit.</p>
-<h2 id="one-implementation-which-you-can-read"><a class="anchor" href="#one-implementation-which-you-can-read" aria-label="Link to this section">#</a>One implementation, which you can read</h2>
+<h2 id="one-implementation-which-you-can-read"><a class="anchor" href="#one-implementation-which-you-can-read" aria-label="Link to this section"></a>One implementation, which you can read</h2>
 <p>Celmis is mine, so treat what follows as a worked example rather than a recommendation. It is a self-hosted platform for most of a
 development cycle — the alert that arrives, the fix that goes out, the dependency and SBOM
 evidence underneath — and what this article is about is one layer of it: the index. It is
@@ -182,7 +185,7 @@ re-extracts them, rather than re-parsing the whole repository because one file m
 <p>The stdio server carries a raw-Cypher escape hatch too: it tokenises the query and rejects any
 of eleven write keywords before running it — a denylist, not a parser, as its own docstring says.
 It is not one of the HTTP mount's 23.</p>
-<h2 id="what-this-does-not-do"><a class="anchor" href="#what-this-does-not-do" aria-label="Link to this section">#</a>What this does not do</h2>
+<h2 id="what-this-does-not-do"><a class="anchor" href="#what-this-does-not-do" aria-label="Link to this section"></a>What this does not do</h2>
 <p>Celmis's MCP server has no memory. Zero hits for memory, persist, recall or remember across
 <code>src/mcp_server/</code>. It will not remember that you decided to deprecate the old endpoint, or why.
 That is conversational, it is yours, and a memory server is the right tool for it — run one

@@ -17,12 +17,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Guide — Celmis","description":"What Celmis is, what it does, and how to run it — the complete documentation, from a first install to the architecture.","url":"https://celmis-labs.github.io/docs/guide/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Celmis","url":"https://celmis-labs.github.io/"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis-labs.github.io/"},"license":"https://www.gnu.org/licenses/agpl-3.0.html"}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
@@ -63,7 +66,7 @@
   <div class="doclayout">
     <article class="prose">
 <div align="center">
-<h1>Celmis</h1>
+<p class="doctitle">Celmis</p>
 <p><strong>Understand, review, secure and fix your code, in one self-hosted place.</strong>
 One machine. Your model, your network. The code never leaves the company.
 Free for up to five people; <a href="https://celmis-labs.github.io/pricing/">published prices</a> above that.</p>
@@ -101,7 +104,7 @@ values the change removes that other repositories still hardcode, and deploy fil
 point at the changed repository. These are links through contracts, not every function
 call: questions and the MCP <code>refs</code> tool still search other repositories by text, and say
 so.</p>
-<h2 id="what-it-does"><a class="anchor" href="#what-it-does" aria-label="Link to this section">#</a>What it does</h2>
+<h2 id="what-it-does"><a class="anchor" href="#what-it-does" aria-label="Link to this section"></a>What it does</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -136,7 +139,7 @@ so.</p>
 </tr>
 </tbody>
 </table></div>
-<h2 id="install"><a class="anchor" href="#install" aria-label="Link to this section">#</a>Install</h2>
+<h2 id="install"><a class="anchor" href="#install" aria-label="Link to this section"></a>Install</h2>
 <pre><code class="language-bash">git clone https://github.com/Celmis-labs/Celmis.git celmis &amp;&amp; cd celmis
 ./scripts/init-env.sh              # writes .env and fills every secret
 docker compose --env-file .env up -d
@@ -151,7 +154,7 @@ licence is an offline key.
 <a href="https://celmis-labs.github.io/pricing/">Pricing</a> ·
 <a href="https://celmis-labs.github.io/compare/">how it compares</a> ·
 <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSING.md">what is licensed</a></p>
-<h2 id="whats-new-in-v3"><a class="anchor" href="#whats-new-in-v3" aria-label="Link to this section">#</a>What's new in v3</h2>
+<h2 id="whats-new-in-v3"><a class="anchor" href="#whats-new-in-v3" aria-label="Link to this section"></a>What's new in v3</h2>
 <ul>
 <li><strong>Review that earns its comments.</strong> Findings below your comment level never reach the pull request; a review with nothing to say approves. Comments are the problem, the reason and the fix, in the repository's language (3.1).</li>
 <li><strong>A reviewer you can talk to.</strong> <code>@celmis</code> commands and questions in the thread, <code>remember</code> rules, learning from what the team dismisses, incremental review of each push, Jira acceptance criteria checked in the summary (2.3).</li>
@@ -161,7 +164,7 @@ licence is an offline key.
 <li><strong>A developer MCP profile and a Claude Code plugin</strong> sized for an editor (2.3.7).</li>
 </ul>
 <p>Every release is in the <a href="https://github.com/Celmis-labs/Celmis/blob/main/CHANGELOG.md">changelog</a>.</p>
-<h2 id="logs-and-where-the-line-falls"><a class="anchor" href="#logs-and-where-the-line-falls" aria-label="Link to this section">#</a>Logs, and where the line falls</h2>
+<h2 id="logs-and-where-the-line-falls"><a class="anchor" href="#logs-and-where-the-line-falls" aria-label="Link to this section"></a>Logs, and where the line falls</h2>
 <p>Celmis does not watch your services; Grafana or whatever you already run does that.
 The application ingests no logs of its own and starts from the alert. The repository
 ships an <strong>optional observability overlay</strong> (Prometheus, Loki, Promtail, Grafana) that
@@ -170,7 +173,7 @@ does collect them, platform-wide rather than Celmis-only:</p>
 </code></pre>
 <p>Every port binds to <code>127.0.0.1</code> and is reached over an SSH tunnel, because Loki has no
 authentication. <code>GRAFANA_ADMIN_PASSWORD</code> is required.</p>
-<h2 id="what-that-buys-you-that-a-diff-only-tool-cannot"><a class="anchor" href="#what-that-buys-you-that-a-diff-only-tool-cannot" aria-label="Link to this section">#</a>What that buys you that a diff-only tool cannot</h2>
+<h2 id="what-that-buys-you-that-a-diff-only-tool-cannot"><a class="anchor" href="#what-that-buys-you-that-a-diff-only-tool-cannot" aria-label="Link to this section"></a>What that buys you that a diff-only tool cannot</h2>
 <p>Ask a question that spans two repositories, and the answer quotes both, as in the
 screenshot at the top of this page. That is not a search result. The gateway and the payments service are separate
 repositories with no shared code, and the answer traces the call chain between
@@ -179,7 +182,7 @@ and that changing one silently breaks the other.</p>
 <p>A reviewer that reads only the diff structurally cannot say that. It never had
 the other repository open.</p>
 <hr />
-<h2 id="nine-things-people-do-with-it"><a class="anchor" href="#nine-things-people-do-with-it" aria-label="Link to this section">#</a>Nine things people do with it</h2>
+<h2 id="nine-things-people-do-with-it"><a class="anchor" href="#nine-things-people-do-with-it" aria-label="Link to this section"></a>Nine things people do with it</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -229,7 +232,7 @@ the other repository open.</p>
 <p>The first three are the ones a code-review tool does not do at all, and they are
 the reason this is a platform rather than a reviewer: index once, then read that
 index from whichever side of the work you are standing on.</p>
-<h2 id="three-numbers"><a class="anchor" href="#three-numbers" aria-label="Link to this section">#</a>Three numbers</h2>
+<h2 id="three-numbers"><a class="anchor" href="#three-numbers" aria-label="Link to this section"></a>Three numbers</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -258,8 +261,8 @@ that set has no sibling service for a symbol to have consumers in, so the thing
 this product is built around is not in the number at all. The table, the audit
 of every finding it scored false, and the command that reproduces both are in
 <a href="#results">Results</a>.</p>
-<h2 id="quick-start"><a class="anchor" href="#quick-start" aria-label="Link to this section">#</a>Quick start</h2>
-<h3 id="what-you-need"><a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a>What you need</h3>
+<h2 id="quick-start"><a class="anchor" href="#quick-start" aria-label="Link to this section"></a>Quick start</h2>
+<h3 id="what-you-need"><a class="anchor" href="#what-you-need" aria-label="Link to this section"></a>What you need</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -288,7 +291,7 @@ of every finding it scored false, and the command that reproduces both are in
 </table></div>
 <p>Postgres and Qdrant are <strong>bundled</strong> — no external cluster to provision. No
 Python or Node.js install is needed for the Docker flow.</p>
-<h3 id="start-it"><a class="anchor" href="#start-it" aria-label="Link to this section">#</a>Start it</h3>
+<h3 id="start-it"><a class="anchor" href="#start-it" aria-label="Link to this section"></a>Start it</h3>
 <pre><code class="language-bash">git clone https://github.com/Celmis-labs/Celmis.git celmis
 cd celmis
 
@@ -323,12 +326,12 @@ figures in it are the ones the run produced on 26 August 2026, and the compose
 output is verbatim from <code>logs/03-up.log</code> in the install report. It is drawn
 rather than photographed because a second stack cannot be brought up beside a
 running one: <code>docker-compose.yml</code> fixes <code>container_name</code>, so the names collide.</p>
-<h3 id="stop"><a class="anchor" href="#stop" aria-label="Link to this section">#</a>Stop</h3>
+<h3 id="stop"><a class="anchor" href="#stop" aria-label="Link to this section"></a>Stop</h3>
 <pre><code class="language-bash">docker compose down       # stop, keep your data
 docker compose down -v    # stop and DELETE every volume
 </code></pre>
 <hr />
-<h2 id="first-user-and-admin"><a class="anchor" href="#first-user-and-admin" aria-label="Link to this section">#</a>First user and admin</h2>
+<h2 id="first-user-and-admin"><a class="anchor" href="#first-user-and-admin" aria-label="Link to this section"></a>First user and admin</h2>
 <p>The sign-up form on <code>/login</code> works as soon as the stack is healthy. That
 account is a <strong>normal user</strong> — signing up grants no admin rights, not even to
 the first person through the door.</p>
@@ -345,7 +348,7 @@ audit log.</p>
 admin</strong>: system status, ops, compliance, every workspace visible. It is not
 the <strong>superadmin</strong> — that is the master account alone, and it is the only one
 that can hand out the roles below that carry power.</p>
-<h3 id="workspace-roles"><a class="anchor" href="#workspace-roles" aria-label="Link to this section">#</a>Workspace roles</h3>
+<h3 id="workspace-roles"><a class="anchor" href="#workspace-roles" aria-label="Link to this section"></a>Workspace roles</h3>
 <p>Every workspace is a tenant, and a person can hold a different role in each
 — admin of one, editor of two others.</p>
 <div class="tablewrap"><table>
@@ -399,7 +402,7 @@ Users</strong> (<code>/admin/users</code>); every membership change, from any pa
 to the audit log with the actor, the person, the workspace and the old and
 new role. Its <strong>No team access</strong> filter lists the accounts whose only
 workspace is their personal one — whatever way they sign in — newest first.</p>
-<h3 id="getting-in-invites-and-access-requests"><a class="anchor" href="#getting-in-invites-and-access-requests" aria-label="Link to this section">#</a>Getting in: invites and access requests</h3>
+<h3 id="getting-in-invites-and-access-requests"><a class="anchor" href="#getting-in-invites-and-access-requests" aria-label="Link to this section"></a>Getting in: invites and access requests</h3>
 <p><strong>An invite for somebody without an account.</strong> Inviting an email address
 that has no account creates an email-bound, single-use link. The inviter sees
 it (copy it from the Team page); when SMTP is configured it is also emailed.
@@ -480,7 +483,7 @@ a new request; there is no other notification channel.</p>
 </table></div>
 <p>Deciding a request that is no longer pending answers 409.</p>
 <hr />
-<h2 id="connect-a-repository"><a class="anchor" href="#connect-a-repository" aria-label="Link to this section">#</a>Connect a repository</h2>
+<h2 id="connect-a-repository"><a class="anchor" href="#connect-a-repository" aria-label="Link to this section"></a>Connect a repository</h2>
 <ol>
 <li><strong>Settings → LLM Setup</strong> — paste a provider key. It is encrypted with
 <code>CREDENTIAL_MASTER_KEY</code> before it touches the database, and the UI only
@@ -499,7 +502,7 @@ cores.</p>
 parser is said so out loud rather than silently skipped — <code>analyzer graph-stats</code>
 lists what was and was not read.</p>
 <hr />
-<h2 id="ask-the-code"><a class="anchor" href="#ask-the-code" aria-label="Link to this section">#</a>Ask the code</h2>
+<h2 id="ask-the-code"><a class="anchor" href="#ask-the-code" aria-label="Link to this section"></a>Ask the code</h2>
 <p>A question in a chat, answered with <strong>file:line citations</strong> from as many
 repositories as you point it at. Answers stream as they are written.</p>
 <p>Group repositories into a project, and the question is asked of the group:</p>
@@ -507,7 +510,7 @@ repositories as you point it at. Answers stream as they are written.</p>
 <p>Answers quote real code, and only the code the asker is allowed to see — which
 is what makes it safe to hand the question to someone outside the team that
 owns the repository. See <a href="#who-can-see-what">Who can see what</a>.</p>
-<h2 id="pull-request-review"><a class="anchor" href="#pull-request-review" aria-label="Link to this section">#</a>Pull-request review</h2>
+<h2 id="pull-request-review"><a class="anchor" href="#pull-request-review" aria-label="Link to this section"></a>Pull-request review</h2>
 <p>Agents read the diff and post findings to GitHub, GitLab or Bitbucket. Rather
 than show that in a screenshot of this interface, the reviews are left where
 they were posted — fifty pull requests on real projects, with the comments still
@@ -518,7 +521,7 @@ including the findings the audit below marks wrong.</p>
 who else calls the symbol being changed, including from another repository.
 Where it is not built, the review still runs — it just answers the narrower
 question, which is what the benchmark measured.</p>
-<h3 id="talking-to-the-reviewer-and-what-it-learns"><a class="anchor" href="#talking-to-the-reviewer-and-what-it-learns" aria-label="Link to this section">#</a>Talking to the reviewer, and what it learns</h3>
+<h3 id="talking-to-the-reviewer-and-what-it-learns"><a class="anchor" href="#talking-to-the-reviewer-and-what-it-learns" aria-label="Link to this section"></a>Talking to the reviewer, and what it learns</h3>
 <p>Beyond the first review, the reviewer works inside the pull request:</p>
 <ul>
 <li><strong>Comment commands.</strong> <code>@celmis help</code>, <code>start-review</code>, <code>review --force</code>,
@@ -560,7 +563,7 @@ with a verdict. Thirty-three of seventy-nine turned out to be real defects the
 gold set does not contain. That work is in
 <a href="#audit-of-the-false-positives">Audit of the false positives</a>, with the code and
 a permalink for each, so you can disagree with any of them.</p>
-<h2 id="dependencies-sbom-and-the-evidence-pack"><a class="anchor" href="#dependencies-sbom-and-the-evidence-pack" aria-label="Link to this section">#</a>Dependencies, SBOM and the evidence pack</h2>
+<h2 id="dependencies-sbom-and-the-evidence-pack"><a class="anchor" href="#dependencies-sbom-and-the-evidence-pack" aria-label="Link to this section"></a>Dependencies, SBOM and the evidence pack</h2>
 <p>The dependency audit is <strong>deterministic</strong>: native auditors where the tool is
 installed, OSV everywhere else, no model involved. A language model, if you give
 it a key, writes the summary — it does not decide what is vulnerable.</p>
@@ -613,11 +616,11 @@ that implies otherwise is selling a false sense of safety.</p>
 looks for: <strong>an ecosystem nobody scanned reports zero vulnerabilities exactly
 like a clean one.</strong> Coverage is shown next to the findings — which auditor
 produced each result, and, more usefully, what went unchecked and why.</p>
-<h2 id="fix-from-here"><a class="anchor" href="#fix-from-here" aria-label="Link to this section">#</a>Fix from here</h2>
+<h2 id="fix-from-here"><a class="anchor" href="#fix-from-here" aria-label="Link to this section"></a>Fix from here</h2>
 <p>Finding something is half a loop. An embedded Claude Code session runs <strong>inside</strong>
 the installation, edits the checkout, and the runner commits, pushes a branch and
 opens a pull request.</p>
-<h3 id="it-runs-on-your-subscription-on-your-machine"><a class="anchor" href="#it-runs-on-your-subscription-on-your-machine" aria-label="Link to this section">#</a>It runs on your subscription, on your machine</h3>
+<h3 id="it-runs-on-your-subscription-on-your-machine"><a class="anchor" href="#it-runs-on-your-subscription-on-your-machine" aria-label="Link to this section"></a>It runs on your subscription, on your machine</h3>
 <p>There is no key to buy from us and no model bundled. You connect <strong>your own Claude
 subscription</strong>, the way Cursor does it: run <code>claude setup-token</code> once on your own
 laptop and paste the token into Settings. It is stored encrypted in the credential
@@ -680,7 +683,7 @@ to review, not a better one.</p>
 <em>assume</em> there were no other manifests — it ran a command in the sandbox to
 check. And the task said &quot;manifests only, do not touch unrelated dependencies&quot;,
 so the change is exactly one line.</p>
-<h3 id="what-the-runner-allows-and-what-it-does-not"><a class="anchor" href="#what-the-runner-allows-and-what-it-does-not" aria-label="Link to this section">#</a>What the runner allows, and what it does not</h3>
+<h3 id="what-the-runner-allows-and-what-it-does-not"><a class="anchor" href="#what-the-runner-allows-and-what-it-does-not" aria-label="Link to this section"></a>What the runner allows, and what it does not</h3>
 <p>This is decided by the runner, not by the prompt — which is the part worth
 reading before you grant an agent anything:</p>
 <ul>
@@ -699,7 +702,7 @@ reconnect picks up where it left off instead of starting blank.</li>
 </ul>
 <p>Connection is a setup token, held per user or per workspace. The API never
 returns it once saved — only whether it is there and whether it still works.</p>
-<h2 id="alerts-and-fixing-from-a-phone"><a class="anchor" href="#alerts-and-fixing-from-a-phone" aria-label="Link to this section">#</a>Alerts, and fixing from a phone</h2>
+<h2 id="alerts-and-fixing-from-a-phone"><a class="anchor" href="#alerts-and-fixing-from-a-phone" aria-label="Link to this section"></a>Alerts, and fixing from a phone</h2>
 <p>The loop above starts from a dependency finding. It also starts from production.</p>
 <p>Point any monitoring system at the workspace's ingest URL and its alerts land in
 Celmis:</p>
@@ -739,7 +742,7 @@ exportable as CSV for a sizing sheet. It answers <em>what did this cost to run</
 </ul>
 <p>An agent session that edits a repository at two in the morning from somebody's phone
 is exactly the kind of event that has to be reconstructable afterwards. It is.</p>
-<h2 id="ask-for-work-across-repositories"><a class="anchor" href="#ask-for-work-across-repositories" aria-label="Link to this section">#</a>Ask for work across repositories</h2>
+<h2 id="ask-for-work-across-repositories"><a class="anchor" href="#ask-for-work-across-repositories" aria-label="Link to this section"></a>Ask for work across repositories</h2>
 <p>Every surface above acts on one thing at a time: this repository, this pull
 request, this finding. That is the right shape for a button, and the wrong shape
 for a set defined by a condition.</p>
@@ -769,7 +772,7 @@ embedded agent, and a ticket connector that turns <em>audit these four services<
 work and posts the result back. They share one implementation on purpose: a second
 &quot;start an audit&quot; is a second set of rules about live runs, deduplication and forced
 restarts, and the copy nobody maintains is the one that corrupts the queue.</p>
-<h2 id="who-can-see-what"><a class="anchor" href="#who-can-see-what" aria-label="Link to this section">#</a>Who can see what</h2>
+<h2 id="who-can-see-what"><a class="anchor" href="#who-can-see-what" aria-label="Link to this section"></a>Who can see what</h2>
 <p>Access is resolved per repository, per team, and it governs every surface at
 once — Q&amp;A, graph, code search, generated documentation, MCP:</p>
 <div class="tablewrap"><table>
@@ -806,7 +809,7 @@ once — Q&amp;A, graph, code search, generated documentation, MCP:</p>
 load the repository, grant the other team the right to ask, and deny the paths
 that must not be read. They get answers; those files are refused at the source,
 not filtered out of a response that already contained them.</p>
-<h2 id="languages-and-formats"><a class="anchor" href="#languages-and-formats" aria-label="Link to this section">#</a>Languages and formats</h2>
+<h2 id="languages-and-formats"><a class="anchor" href="#languages-and-formats" aria-label="Link to this section"></a>Languages and formats</h2>
 <p>Eighteen graph modules, plus a generic path through tree-sitter tag queries for
 languages without one:</p>
 <p><strong>Code</strong> — Python, TypeScript, JavaScript, Go, Java, C#, C++, PHP, Vue, 1C:Enterprise (BSL), and more
@@ -815,7 +818,7 @@ through the generic path.</p>
 Terraform and CI workflows. This is the part most code-intelligence tools skip,
 and it is why a question can cross from a function to the service definition
 that runs it.</p>
-<h2 id="deterministic-checks-no-model-no-false-positives"><a class="anchor" href="#deterministic-checks-no-model-no-false-positives" aria-label="Link to this section">#</a>Deterministic checks — no model, no false positives</h2>
+<h2 id="deterministic-checks-no-model-no-false-positives"><a class="anchor" href="#deterministic-checks-no-model-no-false-positives" aria-label="Link to this section"></a>Deterministic checks — no model, no false positives</h2>
 <p>Every check below is decided by reading files. No language model takes part in
 deciding that something is wrong, so the false-positive rate is zero by
 construction rather than by tuning.</p>
@@ -880,7 +883,7 @@ adequate</strong>, and no tool honestly can: what an auditor accepts depends on 
 sector, your jurisdiction and your own controls. Produce the artefacts; let
 the people whose job it is assess them.</p>
 <hr />
-<h2 id="connect-claude-code-and-other-mcp-clients"><a class="anchor" href="#connect-claude-code-and-other-mcp-clients" aria-label="Link to this section">#</a>Connect Claude Code and other MCP clients</h2>
+<h2 id="connect-claude-code-and-other-mcp-clients"><a class="anchor" href="#connect-claude-code-and-other-mcp-clients" aria-label="Link to this section"></a>Connect Claude Code and other MCP clients</h2>
 <p>Celmis exposes its index over MCP, so an agent can search symbols, read API
 surfaces and find consumers instead of grepping a checkout it does not have.</p>
 <p><strong>With a browser sign-in</strong> (no token). In Claude Code, run
@@ -925,7 +928,7 @@ scope, through two tools, <code>search_project</code> and <code>ask_project</cod
   }
 }
 </code></pre>
-<h3 id="what-an-agent-can-ask"><a class="anchor" href="#what-an-agent-can-ask" aria-label="Link to this section">#</a>What an agent can ask</h3>
+<h3 id="what-an-agent-can-ask"><a class="anchor" href="#what-an-agent-can-ask" aria-label="Link to this section"></a>What an agent can ask</h3>
 <p>The HTTP mount serves <strong>64 tools</strong>, and a client does not necessarily see all of
 them. Forty-seven are read-only; the seventeen that write — <code>add_repo</code>,
 <code>start_dep_audit</code>, <code>cancel_dep_audit</code>, <code>generate_docs</code>, <code>import_repo_docs</code>, <code>set_auto_review</code>,
@@ -1012,7 +1015,7 @@ other — pick the transport for the tools you want.</p>
 is in <a href="https://github.com/Celmis-labs/Celmis/blob/main/claude/skills/celmis-mcp/SKILL.md"><code>.claude/skills/celmis-mcp/SKILL.md</code></a>.
 Claude Code picks it up automatically when this repository is open.</p>
 <hr />
-<h3 id="what-the-agent-can-ask-for"><a class="anchor" href="#what-the-agent-can-ask-for" aria-label="Link to this section">#</a>What the agent can ask for</h3>
+<h3 id="what-the-agent-can-ask-for"><a class="anchor" href="#what-the-agent-can-ask-for" aria-label="Link to this section"></a>What the agent can ask for</h3>
 <p><img src="/img/mcp-cross-repo.svg" alt="An MCP client querying two repositories in one call" /></p>
 <p>One <code>search_symbols</code> call, one contract symbol, and it comes back from two
 repositories in two languages — to a client that has checked out neither. The
@@ -1077,7 +1080,7 @@ describing it: the benchmark set is isolated single-repository pull requests, so
 there is no sibling repository for an edge to cross. The capability is real and
 the benchmark cannot see it — which is a statement about the benchmark, not a
 claim you should take on faith. Point an MCP client at your own group and check.</p>
-<h2 id="results"><a class="anchor" href="#results" aria-label="Link to this section">#</a>Results</h2>
+<h2 id="results"><a class="anchor" href="#results" aria-label="Link to this section"></a>Results</h2>
 <p>Celmis was run on the <a href="https://github.com/withmartian/code-review-benchmark">Martian Code Review Bench</a>
 offline set: 50 curated pull requests, 173 human-written golden comments, scored
 against the gold set by an LLM judge. Measured on <code>e0db376</code> with
@@ -1139,7 +1142,7 @@ symbol to have consumers in. Cross-repository drift, the thing this product
 carries a symbol graph for, contributed exactly nothing to the score above. It
 is not measurable here, and we are not claiming it from this table. See
 <a href="#test-repositories">Test repositories</a> to watch it work on real code instead.</p>
-<h2 id="audit-of-the-false-positives"><a class="anchor" href="#audit-of-the-false-positives" aria-label="Link to this section">#</a>Audit of the false positives</h2>
+<h2 id="audit-of-the-false-positives"><a class="anchor" href="#audit-of-the-false-positives" aria-label="Link to this section"></a>Audit of the false positives</h2>
 <p>Benchmark scoring has a structural floor: the judge matches our comment against
 a finite list of human-written goldens, so a correct finding the annotator never
 wrote down is counted false <strong>by construction</strong>. We opened all 79 of ours in the
@@ -1161,7 +1164,7 @@ the agent received: a method parameter 26 lines up, an import on line 3, an
 gives the claim, the code at that commit, the verdict, the reasoning and a
 permalink for each of the 79, so any verdict can be disputed with the same
 evidence in front of you.</p>
-<h2 id="test-repositories"><a class="anchor" href="#test-repositories" aria-label="Link to this section">#</a>Test repositories</h2>
+<h2 id="test-repositories"><a class="anchor" href="#test-repositories" aria-label="Link to this section"></a>Test repositories</h2>
 <p>Every review in the run above is still live and public. These are real pull
 requests from real projects, forked with their history, carrying the inline
 comments Celmis wrote:</p>
@@ -1215,7 +1218,7 @@ comments on one Kafka consumer PR</li>
 </ul>
 <p>You are reading unedited output, including the findings the audit above marks
 wrong. Nothing was removed after scoring.</p>
-<h2 id="configuration"><a class="anchor" href="#configuration" aria-label="Link to this section">#</a>Configuration</h2>
+<h2 id="configuration"><a class="anchor" href="#configuration" aria-label="Link to this section"></a>Configuration</h2>
 <p><code>./scripts/init-env.sh</code> writes <code>.env</code> from <a href="https://github.com/Celmis-labs/Celmis/blob/main/env.example"><code>.env.example</code></a> and
 generates every secret. The example ships each secret <strong>empty</strong> on purpose: a
 previous version put the generating command beside the variable, dotenv files
@@ -1288,7 +1291,7 @@ binds them:</p>
 </tbody>
 </table></div>
 <hr />
-<h2 id="operations"><a class="anchor" href="#operations" aria-label="Link to this section">#</a>Operations</h2>
+<h2 id="operations"><a class="anchor" href="#operations" aria-label="Link to this section"></a>Operations</h2>
 <pre><code class="language-bash">docker compose logs -f api            # follow the API
 docker compose exec api analyzer graph-stats &lt;repo&gt;   # what parsed, what did not
 ./scripts/backup.sh                   # Postgres + volumes
@@ -1304,7 +1307,7 @@ credential for it. See
 <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/ORACLE_CICD.md">docs/ORACLE_CICD.md</a>, or
 <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/HETZNER.md">docs/HETZNER.md</a> for a plain VM.</p>
 <hr />
-<h2 id="local-development"><a class="anchor" href="#local-development" aria-label="Link to this section">#</a>Local development</h2>
+<h2 id="local-development"><a class="anchor" href="#local-development" aria-label="Link to this section"></a>Local development</h2>
 <pre><code class="language-bash"># Postgres and Qdrant from compose, everything else on the host
 docker compose up -d postgres qdrant
 
@@ -1321,7 +1324,7 @@ ruff check .             # lint, ratcheted at zero
 cd web &amp;&amp; npx tsc --noEmit
 </code></pre>
 <hr />
-<h2 id="cli-reference"><a class="anchor" href="#cli-reference" aria-label="Link to this section">#</a>CLI reference</h2>
+<h2 id="cli-reference"><a class="anchor" href="#cli-reference" aria-label="Link to this section"></a>CLI reference</h2>
 <p><code>analyzer</code> is installed by <code>pip install -e .</code>; inside Docker use
 <code>docker compose exec api analyzer …</code>. Every command takes <code>--help</code>.</p>
 <div class="tablewrap"><table>
@@ -1377,7 +1380,7 @@ cd web &amp;&amp; npx tsc --noEmit
 <p>Grouped subcommands: <code>analyzer repo</code>, <code>analyzer group</code>, <code>analyzer auth</code>,
 <code>analyzer mcp</code>, <code>analyzer scip</code>.</p>
 <hr />
-<h2 id="architecture"><a class="anchor" href="#architecture" aria-label="Link to this section">#</a>Architecture</h2>
+<h2 id="architecture"><a class="anchor" href="#architecture" aria-label="Link to this section"></a>Architecture</h2>
 <pre><code>                      ┌──────────────┐
    GitHub / GitLab ──▶│   webhook    │──┐
    Bitbucket          └──────────────┘  │
@@ -1403,7 +1406,7 @@ together and every call routes through the gateway; leave either empty and
 provider keys are used directly.</li>
 </ul>
 <hr />
-<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-label="Link to this section">#</a>Troubleshooting</h2>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-label="Link to this section"></a>Troubleshooting</h2>
 <p><strong>A channel webhook or an MCP source URL is refused.</strong> Addresses typed in by
 workspace members must be <code>https</code> and resolve to public addresses (no compose
 service names, loopback, private ranges or the cloud metadata address), and
@@ -1427,7 +1430,7 @@ without embeddings. <strong>Repositories</strong> shows the state of each; <code
 and is the knob that costs memory. <code>SANDBOX_SLOT_WAIT</code> is how long a caller
 queues before being told to come back.</p>
 <hr />
-<h2 id="project-layout"><a class="anchor" href="#project-layout" aria-label="Link to this section">#</a>Project layout</h2>
+<h2 id="project-layout"><a class="anchor" href="#project-layout" aria-label="Link to this section"></a>Project layout</h2>
 <pre><code>src/
   api/          FastAPI app, routers, schemas
   review/       PR review — agents, orchestrator, providers, policies
@@ -1446,7 +1449,7 @@ docs/           deploy guides and the end-to-end walk-through
 bench/          benchmark harness and results
 </code></pre>
 <hr />
-<h2 id="provenance-and-rights"><a class="anchor" href="#provenance-and-rights" aria-label="Link to this section">#</a>Provenance and rights</h2>
+<h2 id="provenance-and-rights"><a class="anchor" href="#provenance-and-rights" aria-label="Link to this section"></a>Provenance and rights</h2>
 <p>This repository has a single root commit over about a hundred thousand lines —
 the shape a code drop of unclear origin has to a provenance scanner, and one
 that needs an explanation rather than a shrug. It has one:
