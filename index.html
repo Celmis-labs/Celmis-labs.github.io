@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Celmis">
 <meta property="og:title" content="Celmis · self-hosted code intelligence for your repositories">
-<meta property="og:description" content="One self-hosted place for the code a team ships and answers for: ask across repositories, review beyond the changed repository, audit dependencies, and fix from an alert as a pull request. The code never leaves your network. AGPLv3.">
+<meta property="og:description" content="Celmis is one self-hosted place to understand, review, secure and fix code across a team's repositories, for people and for coding agents over MCP. Free for five people, AGPL-3.0.">
 <meta property="og:url" content="https://celmis-labs.github.io/">
 <meta property="og:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
 <meta property="og:image:width" content="1200">
@@ -312,9 +312,10 @@ main > section h2{max-width:26ch}
       <h1>Understand, review, secure and fix your code. <em>In one place.</em></h1>
       <p class="sub">Celmis indexes all of your team's repositories once. Questions, pull-request
         review, dependency audit, fixes and your coding agents all read that one index, on
-        your own machine.</p>
+        your own machine. For the engineering team that ships the code and answers for it
+        in production.</p>
       <div class="cta">
-        <a class="btn primary" href="#start">Install in 197 seconds <span class="arw">→</span></a>
+        <a class="btn primary" href="#start">Install: 197 s on a clean server <span class="arw">→</span></a>
         <a class="btn" href="/pricing/">See pricing</a>
       </div>
       <p class="micro">Free for five people · your machine, your model keys · AGPL-3.0</p>
@@ -333,7 +334,8 @@ main > section h2{max-width:26ch}
     <div class="col">
       <h2 class="rv">Three commands and a model key</h2>
       <p class="h2sub rv">Docker and about four gigabytes of RAM. Postgres and Qdrant are
-        bundled, and a free Gemini key is enough to evaluate.</p>
+        bundled, and a free Gemini key is enough to evaluate. It connects to GitHub, GitLab
+        (self-managed too) and Bitbucket.</p>
     </div>
 <pre class="rv">git clone <span class="s">https://github.com/Celmis-labs/Celmis.git</span> celmis <span class="k">&amp;&amp;</span> <span class="k">cd</span> celmis
 ./scripts/init-env.sh              <span class="c"># writes .env and fills every secret</span>
@@ -341,8 +343,8 @@ docker compose --env-file .env up -d</pre>
     <ul class="tiles">
         <li class="rv">
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0z"/><path d="M12 17v4"/></svg></span>
-          <b>Bring your own model</b>Google Gemini, Anthropic, OpenAI, OpenRouter, Groq
-          or Mistral.
+          <b>Bring your own model</b>Gemini, Anthropic, OpenAI, OpenRouter, Groq or
+          Mistral, or a local server (Ollama, vLLM, llama.cpp) for an air-gapped install.
         </li>
         <li class="rv">
           <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="3.5"/><path d="M12 12h9M17.5 12v3.5M20 12v2.5"/></svg></span>
@@ -383,8 +385,8 @@ docker compose --env-file .env up -d</pre>
         <p class="k">Review</p>
         <h3>Pull-request review that looks past the diff</h3>
         <p>When a change breaks a route or a package another repository uses, the review
-          names every consumer with file and line. With nothing to say, it approves and
-          stays quiet.</p>
+          names every consumer with file and line. With nothing to say, it stays quiet:
+          no comments, and an approval only if the repository opts in.</p>
         <a class="to" href="/docs/guide/#pull-request-review">pull-request review</a>
         <div class="stat"><div class="v">$0.118</div><div class="l">per pull request
           reviewed, on the model this ships with</div></div>
@@ -421,8 +423,8 @@ docker compose --env-file .env up -d</pre>
     <div class="nums rv">
       <div><div class="v">197 s</div><div class="l">from <code>git clone</code> to six
         healthy services, measured on a clean server</div></div>
-      <div><div class="v">220 s</div><div class="l">from one measured finding to an
-        opened pull request</div></div>
+      <div><div class="v">220 s</div><div class="l">from Start session to an open pull
+        request, on one measured dependency finding</div></div>
       <div><div class="v brass">17<span class="ord">th</span> of 50</div>
         <div class="l">on the Martian Code Review Bench offline set, under all three
         judges</div></div>
@@ -462,7 +464,7 @@ docker compose --env-file .env up -d</pre>
     <div class="price rv">
       <div><div class="n">Community</div><div class="v">$0</div><div class="l">up to 5 people, the whole core</div></div>
       <div><div class="n">Team</div><div class="v">$15</div><div class="l">per seat a month, billed yearly, from 6 seats</div></div>
-      <div><div class="n">Business</div><div class="v">$29</div><div class="l">adds single sign-on for everyone and repository sharing</div></div>
+      <div><div class="n">Business</div><div class="v">$29</div><div class="l">per seat a month; adds single sign-on for everyone and repository sharing</div></div>
     </div>
     <p class="rv"><a class="btn" href="/pricing/">All plans <span class="arw">→</span></a>
       &nbsp; <a href="/compare/">What the alternatives cost</a></p>

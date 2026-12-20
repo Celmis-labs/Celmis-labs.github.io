@@ -93,7 +93,7 @@ to ninety days.
 | `find` | where a symbol is, ranked, with the call to make next |
 | `outline` | what one file or directory holds |
 | `read_symbol` | the body of one function or class |
-| `refs` | who calls it |
+| `refs` | who calls it (across repositories: matched by name) |
 | `grep` | literals and config keys |
 | `map` | how a repository is laid out |
 | `ask` · `docs` · `inspect_external` | a written answer about the code; the documentation and knowledge cards; an external library's API |
@@ -105,7 +105,7 @@ who calls what:
 | Tool | Answers |
 |---|---|
 | `search_symbols` | where a function or endpoint is defined, across a whole project |
-| `find_consumers` | which repositories call a symbol, including ones you never cloned |
+| `find_consumers` | which repositories of a project use a symbol by that name, including ones you never cloned |
 | `get_api_surface` | the HTTP handlers a service actually exposes |
 | `get_owner` · `list_deprecations` | who owns a file; what is on the way out and who still uses it |
 | `route_incident` | given a stack trace, which repository and owner it belongs to |
@@ -114,9 +114,10 @@ who calls what:
 | `get_review` · `list_reviews` · `list_issues` | reviews of a pull request and the issues they tracked |
 | `get_spend` · `get_usage` · `get_budget` | model spend by surface and day, and the monthly cap |
 
-`find_consumers` is the one that justifies the whole design. *What breaks if I change
-this* is a question about a graph, not about text, and no amount of searching answers it
-from inside a single repository.
+`find_consumers` looks a symbol up by name in every repository of the project, including
+ones the client never cloned. It is a name match across repositories, not a resolved
+cross-repository call graph. The links through contracts, routes and packages, are what
+pull-request review uses when it names the consumers a change breaks.
 
 ## Tools you cannot see
 

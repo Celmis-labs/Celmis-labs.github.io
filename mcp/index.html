@@ -214,7 +214,7 @@ to ninety days.</p>
 </tr>
 <tr>
 <td><code>refs</code></td>
-<td>who calls it</td>
+<td>who calls it (across repositories: matched by name)</td>
 </tr>
 <tr>
 <td><code>grep</code></td>
@@ -250,7 +250,7 @@ who calls what:</p>
 </tr>
 <tr>
 <td><code>find_consumers</code></td>
-<td>which repositories call a symbol, including ones you never cloned</td>
+<td>which repositories of a project use a symbol by that name, including ones you never cloned</td>
 </tr>
 <tr>
 <td><code>get_api_surface</code></td>
@@ -282,9 +282,10 @@ who calls what:</p>
 </tr>
 </tbody>
 </table></div>
-<p><code>find_consumers</code> is the one that justifies the whole design. <em>What breaks if I change
-this</em> is a question about a graph, not about text, and no amount of searching answers it
-from inside a single repository.</p>
+<p><code>find_consumers</code> looks a symbol up by name in every repository of the project, including
+ones the client never cloned. It is a name match across repositories, not a resolved
+cross-repository call graph. The links through contracts, routes and packages, are what
+pull-request review uses when it names the consumers a change breaks.</p>
 <h2 id="tools-you-cannot-see"><a class="anchor" href="#tools-you-cannot-see" aria-label="Link to this section">#</a>Tools you cannot see</h2>
 <p>Sixty-four tools are registered on <code>/mcp/</code>. Forty-seven are read-only.</p>
 <p>The seventeen that write, such as <code>add_repo</code>, <code>review_pr</code>, <code>index_repo</code>, <code>generate_docs</code> and

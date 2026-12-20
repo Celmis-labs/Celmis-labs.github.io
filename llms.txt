@@ -57,6 +57,9 @@ person reviews and merges. Celmis never merges and never deploys.
   `skills` and `brief`. It connects to Claude Code, claude.ai and Claude Desktop, Codex,
   Cursor, VS Code and any client with remote MCP; plugins exist for Claude Code, Codex
   and Cursor. The older `/mcp/dev` address is deprecated.
+- **Which code hosts does it work with?** GitHub, GitLab (including a self-managed
+  GitLab on the operator's own host) and Bitbucket: it reads repositories with a token
+  and posts reviews to pull and merge requests.
 - **What does it cost?** It is AGPLv3, and the official build admits up to five
   people without a licence; a licence lifts that. Licences start at six seats:
   Team is $15 per seat a month (6 to 50 seats, adds review
