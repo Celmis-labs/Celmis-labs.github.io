@@ -295,6 +295,8 @@ Write to kostiantynmakoid@gmail.com with the plan and the number of seats.
 You get an invoice for one year.
 After payment you get a licence key. Paste it under Admin, Health ; no restart is needed.
 If you manage the key through CELMIS_LICENSE_KEY , set it there instead.
+Want to see it before you decide?
+Ask for a 20-minute walkthrough .
 Questions
 We are seven people. What do we pay?
 $1,260 a year on Team: seven seats at $15 a month. Licences start at six seats.
