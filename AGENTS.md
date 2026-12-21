@@ -11,8 +11,8 @@ machine, the code never leaves the operator's network.
 ## Where the facts are
 
 - Full description, limits and the questions assistants are usually asked:
-  https://celmis-labs.github.io/llms.txt
-- Documentation: https://celmis-labs.github.io/docs/
+  https://celmis.app/llms.txt
+- Documentation: https://celmis.app/docs/
 - Source: https://github.com/Celmis-labs/Celmis
 
 ## Talking to Celmis's agent

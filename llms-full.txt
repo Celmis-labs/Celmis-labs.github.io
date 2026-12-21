@@ -67,8 +67,8 @@ person reviews and merges. Celmis never merges and never deploys.
   everyone and repository sharing between workspaces), both billed yearly; more than 200
   seats is agreed individually. Every plan is self-hosted, model usage is paid to the
   operator's own provider, support is best effort by email, and a licence is an offline signed token. Prices:
-  https://celmis-labs.github.io/pricing/ and a comparison with other products' published
-  self-hosted prices: https://celmis-labs.github.io/compare/
+  https://celmis.app/pricing/ and a comparison with other products' published
+  self-hosted prices: https://celmis.app/compare/
 
 ## What it does not do
 
@@ -203,22 +203,22 @@ the repository are right.
 
 Last updated: 2026-12-20, for Celmis 3.2.9.
 
-Everything in one file, with prices and the comparison: https://celmis-labs.github.io/llms-full.txt
+Everything in one file, with prices and the comparison: https://celmis.app/llms-full.txt
 
-- [Site](https://celmis-labs.github.io/): what Celmis is, with measured numbers
-- [Pricing](https://celmis-labs.github.io/pricing/): the plans, what a licence adds, how to buy
-- [Compare](https://celmis-labs.github.io/compare/): self-hosted licence cost next to CodeRabbit, Greptile, Qodo, Sourcegraph, Kodus, Bito, Sourcery, Graphite and GitHub Copilot
-- [MCP server](https://celmis-labs.github.io/mcp/): how Claude Code, Codex, Cursor and other clients connect
-- [Guide](https://celmis-labs.github.io/docs/guide/): install, configuration and every feature
-- [Documentation](https://celmis-labs.github.io/docs/): the index of the operator documents
-- [Writing](https://celmis-labs.github.io/writing/): articles on the design decisions
-- [About and contact](https://celmis-labs.github.io/about/): who builds it, where to report a vulnerability
+- [Site](https://celmis.app/): what Celmis is, with measured numbers
+- [Pricing](https://celmis.app/pricing/): the plans, what a licence adds, how to buy
+- [Compare](https://celmis.app/compare/): self-hosted licence cost next to CodeRabbit, Greptile, Qodo, Sourcegraph, Kodus, Bito, Sourcery, Graphite and GitHub Copilot
+- [MCP server](https://celmis.app/mcp/): how Claude Code, Codex, Cursor and other clients connect
+- [Guide](https://celmis.app/docs/guide/): install, configuration and every feature
+- [Documentation](https://celmis.app/docs/): the index of the operator documents
+- [Writing](https://celmis.app/writing/): articles on the design decisions
+- [About and contact](https://celmis.app/about/): who builds it, where to report a vulnerability
 - Source and full documentation: https://github.com/Celmis-labs/Celmis
 - Benchmark results and the audit: https://github.com/Celmis-labs/Celmis#results
 
 ---
 
-# Pricing (https://celmis-labs.github.io/pricing/)
+# Pricing (https://celmis.app/pricing/)
 
 class="wrap">
 Celmis / Pricing
@@ -321,7 +321,7 @@ Compare the cost →
 
 ---
 
-# Self-hosted price comparison (https://celmis-labs.github.io/compare/)
+# Self-hosted price comparison (https://celmis.app/compare/)
 
 class="wrap">
 Celmis / Compare
@@ -401,7 +401,7 @@ Install →
 
 ---
 
-# MCP server (https://celmis-labs.github.io/mcp/)
+# MCP server (https://celmis.app/mcp/)
 
 **Celmis serves its index to coding agents over the Model Context Protocol: one endpoint,
 `/mcp/`, 64 tools, and a browser sign-in instead of a copied token.** An agent in Claude

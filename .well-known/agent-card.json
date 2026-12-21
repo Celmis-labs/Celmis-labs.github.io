@@ -58,7 +58,7 @@
                 "open source"
             ],
             "language": "en",
-            "website": "https://celmis-labs.github.io/",
+            "website": "https://celmis.app/",
             "title": "Celmis",
             "bio": "Celmis puts everything an engineering team needs to understand, review, secure and fix its code in one self-hosted place: questions across repositories, pull-request review, CVE audit and fixes opened as pull requests, for people and for coding agents over MCP. AGPLv3.",
             "welcome_bubbles": [
@@ -68,8 +68,8 @@
             "agent_kind": "site_agent",
             "site_agent": {
                 "brand": "Celmis",
-                "site_url": "https://celmis-labs.github.io/",
-                "canonical_url": "https://celmis-labs.github.io/",
+                "site_url": "https://celmis.app/",
+                "canonical_url": "https://celmis.app/",
                 "allow_guest_uploads": false,
                 "public_ctas": [
                     {

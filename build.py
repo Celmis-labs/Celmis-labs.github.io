@@ -20,7 +20,7 @@ except ImportError:
     sys.exit("markdown-it-py is required:  pip3 install markdown-it-py")
 
 REPO = "https://github.com/Celmis-labs/Celmis"
-SITE = "https://celmis-labs.github.io"
+SITE = "https://celmis.app"
 
 # Only English sources are published: the site is English for now, and three of the
 # operational runbooks (deployment, Hetzner, Railway) are written in Ukrainian.
@@ -241,18 +241,18 @@ def shell(title, desc, canonical, head_extra, body):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://celmis-labs.github.io/img/og-celmis-2.png">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 {head_extra}
-<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis-labs.github.io/llms.txt">
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
 <link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">

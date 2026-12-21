@@ -9,10 +9,10 @@ no verification beyond the key file being reachable:
 curl -X POST https://api.indexnow.org/indexnow \
   -H "Content-Type: application/json" \
   -d '{
-    "host": "celmis-labs.github.io",
+    "host": "celmis.app",
     "key": "f3e129c27703a3acebecaee606403a73629b5cf27199a3ef",
-    "keyLocation": "https://celmis-labs.github.io/f3e129c27703a3acebecaee606403a73629b5cf27199a3ef.txt",
-    "urlList": ["https://celmis-labs.github.io/"]
+    "keyLocation": "https://celmis.app/f3e129c27703a3acebecaee606403a73629b5cf27199a3ef.txt",
+    "urlList": ["https://celmis.app/"]
   }'
 ```
 

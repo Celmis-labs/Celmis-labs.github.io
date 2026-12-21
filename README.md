@@ -1,4 +1,4 @@
-# celmis-labs.github.io
+# celmis.app
 
 Project site for [Celmis](https://github.com/Celmis-labs/Celmis) — self-hosted
 code intelligence.
