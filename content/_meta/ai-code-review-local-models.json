@@ -1,0 +1,8 @@
+{
+ "slug": "ai-code-review-local-models",
+ "path": "ai-code-review-local-models",
+ "title": "AI code review with local models: Ollama, vLLM, llama.cpp",
+ "blurb": "Run AI code review on a model you host. How Celmis connects to Ollama, vLLM or llama.cpp, local embeddings, the egress switch and the honest limits.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

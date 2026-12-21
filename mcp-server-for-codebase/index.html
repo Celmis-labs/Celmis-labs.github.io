@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An MCP server for your codebase: context for coding agents — Celmis</title>
+<meta name="description" content="What Claude Code, Cursor or Codex get from a self-hosted codebase MCP server: 64 tools, 47 read-only, browser sign-in, and how it differs from memory.">
+<link rel="canonical" href="https://celmis.app/mcp-server-for-codebase/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An MCP server for your codebase: context for coding agents — Celmis">
+<meta property="og:description" content="What Claude Code, Cursor or Codex get from a self-hosted codebase MCP server: 64 tools, 47 read-only, browser sign-in, and how it differs from memory.">
+<meta property="og:url" content="https://celmis.app/mcp-server-for-codebase/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An MCP server for your codebase: context for coding agents","description":"What Claude Code, Cursor or Codex get from a self-hosted codebase MCP server: 64 tools, 47 read-only, browser sign-in, and how it differs from memory.","url":"https://celmis.app/mcp-server-for-codebase/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">An MCP server for your codebase: context for coding agents</h1>
+    <p class="docsub">What Claude Code, Cursor or Codex get from a self-hosted codebase MCP server: 64 tools, 47 read-only, browser sign-in, and how it differs from memory.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>An MCP server for your codebase gives a coding agent such as Claude Code, Cursor or Codex answers about every repository your team has, not only the one checked out on the laptop. The agent asks where a symbol is, reads its body and sees who calls it, and gets back short text with a file and a line. Celmis serves this from your own server: one endpoint, 64 tools, 47 of them read-only, and a browser sign-in.</p>
+<h2 id="what-an-agent-is-missing-without-one"><a class="anchor" href="#what-an-agent-is-missing-without-one" aria-label="Link to this section"></a>What an agent is missing without one</h2>
+<p>A coding agent works in one checkout. It can grep that checkout well. It cannot see the service next door, the shared library in another repository, or the client that still calls the endpoint it is about to change.</p>
+<p>People solve this by asking a colleague. An agent guesses. A codebase MCP server replaces both with a lookup.</p>
+<p>What the agent gets, in the order it usually works:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Tool</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What can I read?</td>
+<td><code>repos</code></td>
+<td>repositories, access level, how fresh each index is</td>
+</tr>
+<tr>
+<td>Where is it?</td>
+<td><code>find</code></td>
+<td>ranked symbols across repositories</td>
+</tr>
+<tr>
+<td>What is in this file?</td>
+<td><code>outline</code></td>
+<td>symbols of a file or a directory</td>
+</tr>
+<tr>
+<td>Show me the code</td>
+<td><code>read_symbol</code></td>
+<td>one function or class body</td>
+</tr>
+<tr>
+<td>Who uses it?</td>
+<td><code>refs</code></td>
+<td>callers, callees or importers</td>
+</tr>
+<tr>
+<td>Where is this literal?</td>
+<td><code>grep</code></td>
+<td>literals and config keys in committed text</td>
+</tr>
+<tr>
+<td>How is this laid out?</td>
+<td><code>map</code></td>
+<td>directories by how much code they hold</td>
+</tr>
+</tbody>
+</table></div>
+<p>Beside these sit <code>ask</code> for a written answer, <code>howto</code> for &quot;how does this service do auth&quot;, and <code>brief</code> and <code>skills</code> for the team's own checklists and examples. The full list is on the <a href="/mcp/">MCP reference page</a>.</p>
+<h2 id="a-worked-example"><a class="anchor" href="#a-worked-example" aria-label="Link to this section"></a>A worked example</h2>
+<p>Connect Claude Code with one command. The address is your own server's:</p>
+<pre><code class="language-bash">claude mcp add --transport http celmis &lt;address&gt;/mcp/
+</code></pre>
+<p>Then type <code>/mcp</code>, choose <code>celmis</code> and press Authenticate. The browser opens, you sign in as usual and press Allow.</p>
+<p>Now the agent can follow a symbol without a checkout. Every answer starts with a line that says which commit it describes:</p>
+<pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
+</code></pre>
+<p>An answer from <code>find</code>, <code>outline</code> or <code>read_symbol</code> that has hits ends with the call to make next, with the arguments filled in:</p>
+<pre><code class="language-text">next: read_symbol repo=&lt;slug&gt; name=&lt;name&gt; path=&lt;path&gt; (body)
+</code></pre>
+<p>After <code>find</code> the next call is <code>read_symbol</code> for the best hit. After <code>read_symbol</code> it is <code>refs</code> for the callers. The agent does not have to plan the chain. It reads the last line and makes the call.</p>
+<p>The <code>idx:</code> line matters for a different reason. Line numbers belong to the indexed commit, which can differ from the local checkout. When the remote has moved on, the line says <code>STALE</code>. For files being edited, the agent should use local search. The Claude Code plugin checks this in a hook and marks such files <code>[stale-locally]</code>.</p>
+<h2 id="read-only-tools-and-write-tools"><a class="anchor" href="#read-only-tools-and-write-tools" aria-label="Link to this section"></a>Read-only tools and write tools</h2>
+<p>Of the 64 tools, 47 only read. The other 17 change something: <code>add_repo</code>, <code>review_pr</code>, <code>index_repo</code>, <code>generate_docs</code> and <code>set_budget</code> are examples.</p>
+<p>Write tools need a write scope that a default token does not carry. A read client does not see them in its tool list at all, and a call by name is refused.</p>
+<p>For most agent work the read set is the right set. Give a write scope only to a client that has a reason to start reviews or audits.</p>
+<h2 id="sign-in-and-access"><a class="anchor" href="#sign-in-and-access" aria-label="Link to this section"></a>Sign-in and access</h2>
+<p>There are two ways in.</p>
+<ul>
+<li><strong>Browser sign-in.</strong> The client opens the browser, the person signs in and allows the connection. The client receives an access token that lasts an hour and a refresh token that rotates on every use. Nothing is copied by hand. A workspace administrator decides who may connect this way.</li>
+<li><strong>A personal token</strong>, for CI and other places without a browser. A superadmin issues it for one person, with an explicit list of repositories and an expiry.</li>
+</ul>
+<p>In both cases the agent has the rights of a person, not of the server. A repository that person may not read does not exist for the agent: naming it answers like a name that is not there. Paths denied by an access rule never appear in any tool. Secret files such as <code>.env</code> and keys are never searched. Every call is audited.</p>
+<p>It works with Claude Code, claude.ai and Claude Desktop, Codex, Cursor, VS Code and any client with remote MCP. Plugins for Claude Code, Codex and Cursor add two skills and hooks.</p>
+<h2 id="how-it-differs-from-a-memory-server"><a class="anchor" href="#how-it-differs-from-a-memory-server" aria-label="Link to this section"></a>How it differs from a memory server</h2>
+<p>A memory server stores what was said in a conversation: preferences and decisions. A codebase server stores nothing of the kind. It answers from an index that is rebuilt when the code changes.</p>
+<p>The practical difference is who is right after a merge. A note that a function has three callers can be wrong the next day, and nothing tells the note. An index answer carries its commit on the first line and says when it is stale.</p>
+<p>The two are not rivals. Run a memory server for the decisions and a codebase server for the code. The full argument is in <a href="/writing/remembering-the-conversation-is-not-knowing-the-code/">the essay on memory and code knowledge</a>.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not remember conversations. There is no memory tool in it.</li>
+<li>It does not give the agent a second copy of your repositories. There is one index, and the web app, the reviewer and the agent all read it.</li>
+<li>It does not resolve calls between repositories. Across repositories, <code>refs</code> and <code>find_consumers</code> match the name in each repository. That is a heuristic, and the answer says so. The contract links, routes and packages, are used by pull-request review.</li>
+<li>It does not run in a vendor's cloud. There is no hosted edition. You run it under <code>docker compose</code> on one machine, and the endpoint is yours.</li>
+<li>It does not see uncommitted work. It reads the indexed commit.</li>
+<li>It does not merge anything. Even with a write scope, the fix flow ends at an open pull request.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="does-my-code-leave-the-network-when-an-agent-uses-it"><a class="anchor" href="#does-my-code-leave-the-network-when-an-agent-uses-it" aria-label="Link to this section"></a>Does my code leave the network when an agent uses it?</h3>
+<p>The index and the endpoint are on your server. The only outbound calls are to the model provider you configure, for tools such as <code>ask</code> that write an answer with a model.</p>
+<h3 id="do-i-need-a-token-to-connect-claude-code-or-cursor"><a class="anchor" href="#do-i-need-a-token-to-connect-claude-code-or-cursor" aria-label="Link to this section"></a>Do I need a token to connect Claude Code or Cursor?</h3>
+<p>No. A browser sign-in is enough, and a token is for CI and other headless use.</p>
+<h3 id="can-i-limit-an-agent-to-some-repositories"><a class="anchor" href="#can-i-limit-an-agent-to-some-repositories" aria-label="Link to this section"></a>Can I limit an agent to some repositories?</h3>
+<p>Yes. A personal token names the repositories it may read, exactly or by pattern such as <code>acme/shop-*</code>. A browser sign-in follows the person's own access rules.</p>
+<h3 id="what-does-it-cost"><a class="anchor" href="#what-does-it-cost" aria-label="Link to this section"></a>What does it cost?</h3>
+<p>The MCP server is in the free edition, which admits five people. Above that, licences are $15 or $29 per seat a month, billed yearly, on the <a href="/pricing/">pricing page</a>.</p>
+<p>Setup for each client is in the <a href="/docs/guide/">guide</a> and on the <a href="/mcp/">MCP page</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-an-agent-is-missing-without-one">What an agent is missing without one</a></li><li><a class="lvl2" href="#a-worked-example">A worked example</a></li><li><a class="lvl2" href="#read-only-tools-and-write-tools">Read-only tools and write tools</a></li><li><a class="lvl2" href="#sign-in-and-access">Sign-in and access</a></li><li><a class="lvl2" href="#how-it-differs-from-a-memory-server">How it differs from a memory server</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-my-code-leave-the-network-when-an-agent-uses-it">Does my code leave the network when an agent uses it?</a></li><li><a class="lvl3" href="#do-i-need-a-token-to-connect-claude-code-or-cursor">Do I need a token to connect Claude Code or Cursor?</a></li><li><a class="lvl3" href="#can-i-limit-an-agent-to-some-repositories">Can I limit an agent to some repositories?</a></li><li><a class="lvl3" href="#what-does-it-cost">What does it cost?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

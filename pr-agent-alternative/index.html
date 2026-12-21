@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A self-hosted PR-Agent and Qodo Merge alternative — Celmis</title>
+<meta name="description" content="PR-Agent is now a community project and Qodo Merge became Qodo. How self-hosted Celmis differs: one index for review, questions and dependency audit.">
+<link rel="canonical" href="https://celmis.app/pr-agent-alternative/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A self-hosted PR-Agent and Qodo Merge alternative — Celmis">
+<meta property="og:description" content="PR-Agent is now a community project and Qodo Merge became Qodo. How self-hosted Celmis differs: one index for review, questions and dependency audit.">
+<meta property="og:url" content="https://celmis.app/pr-agent-alternative/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A self-hosted PR-Agent and Qodo Merge alternative","description":"PR-Agent is now a community project and Qodo Merge became Qodo. How self-hosted Celmis differs: one index for review, questions and dependency audit.","url":"https://celmis.app/pr-agent-alternative/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Compare</a></p>
+    <h1 class="docttl">A self-hosted PR-Agent and Qodo Merge alternative</h1>
+    <p class="docsub">PR-Agent is now a community project and Qodo Merge became Qodo. How self-hosted Celmis differs: one index for review, questions and dependency audit.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>PR-Agent is still free, MIT-licensed and self-hostable, but it is no longer Qodo's product: its README calls it a community-maintained legacy project that Qodo donated. Qodo Merge, its commercial sibling, has been folded into Qodo, where on-premises deployment is an Enterprise feature. Celmis is a self-hosted alternative for teams that want more than a stateless reviewer: an index of all their repositories that review, questions, a dependency audit and coding agents share.</p>
+<p>The statements about PR-Agent and Qodo are paraphrased from the project's repository and Qodo's pricing page as read on 21 December 2026.</p>
+<h2 id="where-pr-agent-and-qodo-merge-stand"><a class="anchor" href="#where-pr-agent-and-qodo-merge-stand" aria-label="Link to this section"></a>Where PR-Agent and Qodo Merge stand</h2>
+<p>The repository now lives at <code>The-PR-Agent/pr-agent</code> on GitHub, and the old <code>qodo-ai/pr-agent</code> address redirects there. The README says Qodo has donated the project to the open-source community, that it is fully community-owned, and that it is distinct from Qodo's main code review product. It also says Qodo Merge, the former enterprise version, was rebranded and evolved into Qodo.</p>
+<p>The project is active. The latest release is v0.51.0, published on 30 November 2026. It supports GitHub, GitLab, Bitbucket, Azure DevOps and Gitea. It runs as a CLI, a GitHub Action, a Docker image or behind webhooks, and it reaches models through LiteLLM. The commands shown are <code>/describe</code>, <code>/review</code> and <code>/ask</code>. The README notes that <code>/improve</code> was folded into <code>/review</code> after v0.50.0.</p>
+<p>Qodo's pricing page has a 14-day trial and no permanent free tier. Pro Team is $30 a month for 2,000 pooled credits, with no seat price, and the page puts an average review at about $1.55. Enterprise is priced on request and is the only plan with on-premises or air-gapped deployment, single-tenant hosting and your own model keys.</p>
+<h2 id="three-options-in-one-table"><a class="anchor" href="#three-options-in-one-table" aria-label="Link to this section"></a>Three options in one table</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>PR-Agent</th>
+<th>Qodo</th>
+<th>Celmis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who maintains it</td>
+<td>Community</td>
+<td>Qodo</td>
+<td>Celmis Labs</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>MIT</td>
+<td>Sold as paid plans</td>
+<td>AGPL-3.0 core</td>
+</tr>
+<tr>
+<td>Self-hosted</td>
+<td>Yes. CLI, GitHub Action, Docker, webhooks</td>
+<td>Enterprise plan only</td>
+<td>Yes, the only mode. <code>docker compose</code></td>
+</tr>
+<tr>
+<td>Price to self-host</td>
+<td>$0</td>
+<td>Not published</td>
+<td>$0 up to 5 people, then $15 or $29 a seat a month, billed yearly</td>
+</tr>
+<tr>
+<td>Forges</td>
+<td>GitHub, GitLab, Bitbucket, Azure DevOps, Gitea</td>
+<td>GitHub, GitLab, Bitbucket, Azure DevOps. Gerrit on Enterprise</td>
+<td>GitHub, GitLab, Bitbucket</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Any model reachable through LiteLLM</td>
+<td>Vendor's. Your own keys on Enterprise</td>
+<td>Your own provider and key, or a local server</td>
+</tr>
+<tr>
+<td>Keeps an index of your code</td>
+<td>Not described in the README</td>
+<td>Context Engine and a cross-repository map on Pro Team</td>
+<td>Yes. One symbol graph over all repositories</td>
+</tr>
+<tr>
+<td>Besides PR review</td>
+<td>PR descriptions and questions about a PR</td>
+<td>Pre-PR review skills, rules, analytics</td>
+<td>Questions across repositories, dependency audit and SBOM, fix pull requests, MCP server</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-changes-when-there-is-an-index"><a class="anchor" href="#what-changes-when-there-is-an-index" aria-label="Link to this section"></a>What changes when there is an index</h2>
+<p>PR-Agent starts from a pull request each time. It can be a single step in a CI job with nothing kept between runs. That is its strength: no server, no database, no state.</p>
+<p>Celmis is the opposite trade. It runs six services, with Postgres and Qdrant bundled, and it reads your repositories once into a symbol graph built with tree-sitter. That costs a machine and upkeep. It buys the following.</p>
+<ul>
+<li><strong>Review that looks outside the diff.</strong> Celmis records the HTTP routes each repository serves and calls and the packages it publishes and imports, for Python, TypeScript and JavaScript, Go and Java. When a pull request removes a route or a function, or changes a route's method or path, the review names the consumers in other repositories with file and line. This is built from contracts and is not a graph of every function call.</li>
+<li><strong>Questions with citations</strong> across repositories, outside any pull request.</li>
+<li><strong>A dependency and CVE audit</strong> that runs without a model and produces a CycloneDX SBOM.</li>
+<li><strong>An <a href="/mcp/">MCP endpoint</a></strong> that lets Claude Code, Cursor or Codex read the same index.</li>
+<li><strong>Access control and an audit trail</strong> per repository.</li>
+</ul>
+<p>The reviewer also keeps memory between pull requests: <code>remember</code> rules, learning from findings a team dismisses, and incremental review of each push. A review approves only when the repository turns on <code>approve_when_clean</code>, and Celmis never merges.</p>
+<h2 id="where-pr-agent-or-qodo-is-the-better-choice"><a class="anchor" href="#where-pr-agent-or-qodo-is-the-better-choice" aria-label="Link to this section"></a>Where PR-Agent or Qodo is the better choice</h2>
+<ul>
+<li><strong>You want review in CI with no server.</strong> PR-Agent as a GitHub Action is a workflow file and a model key. Nothing in Celmis is that light.</li>
+<li><strong>You have more than five people and no budget.</strong> PR-Agent has no seat limit. The free Celmis build admits five people.</li>
+<li><strong>You prefer a permissive licence.</strong> MIT lets you embed and modify PR-Agent with few conditions. The AGPL asks more of anyone who offers a modified Celmis over a network.</li>
+<li><strong>You use Azure DevOps or Gitea.</strong> PR-Agent supports both. Celmis does not.</li>
+<li><strong>You want a hosted product or the stronger benchmark result.</strong> Qodo is a cloud service. Martian's published offline evaluations include several Qodo rows. Celmis is 17th of 50 there, which our site calls not flattering. PR-Agent has no row of its own in that set.</li>
+</ul>
+<h2 id="when-celmis-is-the-wrong-choice"><a class="anchor" href="#when-celmis-is-the-wrong-choice" aria-label="Link to this section"></a>When Celmis is the wrong choice</h2>
+<ul>
+<li>All you need is a comment on each pull request. PR-Agent does that for free with far less to operate.</li>
+<li>You cannot dedicate a machine with Docker and about 4 GB of free RAM.</li>
+<li>You want a vendor-run cloud service. Celmis has no hosted edition.</li>
+<li>You need Azure DevOps, Gitea or Gerrit.</li>
+<li>You need a support contract with response times.</li>
+</ul>
+<h2 id="cost"><a class="anchor" href="#cost" aria-label="Link to this section"></a>Cost</h2>
+<p>PR-Agent costs nothing but model usage. Celmis costs nothing for five people. A team of ten pays $1,800 a year on the Team plan, and model usage goes to its own provider in both cases. The <a href="/pricing/">pricing page</a> has the plans, and the <a href="/compare/">comparison page</a> sets PR-Agent, Qodo and Celmis next to other self-hosted products.</p>
+<h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
+<p>If you run PR-Agent today, you can keep it while you evaluate. Install Celmis from the <a href="/docs/guide/">guide</a>, index two repositories that call each other, and compare the two reviews on the same pull request.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 21 December 2026.</p>
+<ul>
+<li>PR-Agent repository and README: https://github.com/The-PR-Agent/pr-agent</li>
+<li>PR-Agent releases: https://github.com/The-PR-Agent/pr-agent/releases</li>
+<li>Qodo pricing: https://www.qodo.ai/pricing/</li>
+<li>Martian Code Review Bench, offline results: https://github.com/withmartian/code-review-benchmark</li>
+<li>Celmis source: https://github.com/Celmis-labs/Celmis</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#where-pr-agent-and-qodo-merge-stand">Where PR-Agent and Qodo Merge stand</a></li><li><a class="lvl2" href="#three-options-in-one-table">Three options in one table</a></li><li><a class="lvl2" href="#what-changes-when-there-is-an-index">What changes when there is an index</a></li><li><a class="lvl2" href="#where-pr-agent-or-qodo-is-the-better-choice">Where PR-Agent or Qodo is the better choice</a></li><li><a class="lvl2" href="#when-celmis-is-the-wrong-choice">When Celmis is the wrong choice</a></li><li><a class="lvl2" href="#cost">Cost</a></li><li><a class="lvl2" href="#try-it">Try it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

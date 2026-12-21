@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Search and ask questions across multiple repositories — Celmis</title>
+<meta name="description" content="How one self-hosted index answers questions across many repositories with file and line citations, and where contract links end and name matching begins.">
+<link rel="canonical" href="https://celmis.app/cross-repository-code-search/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Search and ask questions across multiple repositories — Celmis">
+<meta property="og:description" content="How one self-hosted index answers questions across many repositories with file and line citations, and where contract links end and name matching begins.">
+<meta property="og:url" content="https://celmis.app/cross-repository-code-search/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Search and ask questions across multiple repositories","description":"How one self-hosted index answers questions across many repositories with file and line citations, and where contract links end and name matching begins.","url":"https://celmis.app/cross-repository-code-search/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Search and ask questions across multiple repositories</h1>
+    <p class="docsub">How one self-hosted index answers questions across many repositories with file and line citations, and where contract links end and name matching begins.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>To search and ask questions across multiple repositories, index all of them into one place and query that index, not each checkout in turn. Celmis does this on your own server: a question is answered from several repositories at once, and every claim in the answer carries a file and a line. Between repositories it follows contracts in pull-request review and matches names in questions, and it says which of the two it used.</p>
+<h2 id="why-one-index-and-not-many-checkouts"><a class="anchor" href="#why-one-index-and-not-many-checkouts" aria-label="Link to this section"></a>Why one index and not many checkouts</h2>
+<p>A grep has one repository open. A question about a system rarely stays in one. &quot;Who calls this endpoint&quot;, &quot;where is this topic name set&quot;, &quot;which service owns this table&quot; all cross a boundary.</p>
+<p>Celmis reads every connected repository once. Indexing builds two things from the same checkout:</p>
+<ul>
+<li>a symbol graph of definitions, calls and imports, built with tree-sitter and no model;</li>
+<li>embeddings in Qdrant, which are what question answering retrieves.</li>
+</ul>
+<p>Repositories come from GitHub, GitLab or Bitbucket through a token. A repository of 120,000 symbols takes about a minute to index on four cores. There is no limit on the number of repositories. One installation runs with 39.</p>
+<h2 id="how-a-question-is-answered"><a class="anchor" href="#how-a-question-is-answered" aria-label="Link to this section"></a>How a question is answered</h2>
+<p>You group repositories into a project and ask the project. The answer streams as it is written and quotes code from as many repositories as the project holds, with <code>file:line</code> citations.</p>
+<p>Two rules apply to every answer:</p>
+<ul>
+<li><strong>Access.</strong> An answer quotes only code the asker may read. A repository the asker cannot see is absent, and denied paths inside a visible repository are refused at the source.</li>
+<li><strong>Secrets.</strong> Secret files such as <code>.env</code>, keys and <code>secrets/</code> are hidden from every tool, whatever the access rules say.</li>
+</ul>
+<p>The same question can be asked from three places: the chat in the web app, the command line, and a coding agent over <a href="/mcp/">MCP</a>.</p>
+<h2 id="a-worked-example"><a class="anchor" href="#a-worked-example" aria-label="Link to this section"></a>A worked example</h2>
+<p>From the server, one question with a cited answer:</p>
+<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot;
+</code></pre>
+<p>From a coding agent, the search tools are <code>find</code> for symbols and <code>grep</code> for literals and config keys. Both cover every repository the caller can read, 41 repositories per call, and page with a cursor. Every answer from these tools has the same documented shape. The first line says which revision the line numbers belong to:</p>
+<pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
+</code></pre>
+<p>A list that was cut ends with a line that says how much is left and how to get it:</p>
+<pre><code class="language-text">… +N more · cursor=&lt;token&gt; · narrow with &lt;hint&gt;
+</code></pre>
+<p><code>STALE</code> means the remote has moved on since the index was built. The answer tells you that before you act on a line number. Pass the cursor back and you get the next page.</p>
+<p>To ask who uses a symbol outside its own repository, an agent calls <code>refs</code>. Inside one repository it returns callers, callees or importers from the graph. In sibling repositories it returns text mentions and says so.</p>
+<h2 id="what-contract-links-add-in-review"><a class="anchor" href="#what-contract-links-add-in-review" aria-label="Link to this section"></a>What contract links add in review</h2>
+<p>Search answers &quot;where is this name&quot;. Review needs a harder answer: &quot;what breaks if this changes&quot;. For that, Celmis records facts about each repository at indexing time:</p>
+<ul>
+<li>the HTTP routes it serves and the routes it calls;</li>
+<li>the packages it publishes and the packages it imports.</li>
+</ul>
+<p>These are recorded for Python, TypeScript and JavaScript, Go and Java. They are the contracts between repositories.</p>
+<p>When a pull request removes a route or a function, removes a parameter or makes one required, or changes a route's method or path, the review names every consumer in the workspace's other repositories, with file and line. This step makes no model call, and it does not match on a bare function name.</p>
+<p>A link is <strong>strong</strong> when the called host or the imported module maps to the repository that defines it. Only strong links raise severity. A repository without these facts is reported as not checked, never as safe. An opt-in commit status, <code>celmis/breaking-change</code>, fails when strong consumers exist.</p>
+<p>The review also flags two more things: values the change removes that other repositories still hardcode, and Compose or Kubernetes files that point at the changed repository.</p>
+<h2 id="the-boundary"><a class="anchor" href="#the-boundary" aria-label="Link to this section"></a>The boundary</h2>
+<p>There are two mechanisms here, and they are not equally exact.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>How it crosses a repository boundary</th>
+<th>How exact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pull-request review</td>
+<td>contracts: routes and packages</td>
+<td>resolved, with strong and weak links</td>
+</tr>
+<tr>
+<td>Questions, <code>refs</code>, <code>find_consumers</code></td>
+<td>the name, looked up in each repository</td>
+<td>heuristic, labelled as such</td>
+</tr>
+</tbody>
+</table></div>
+<p>So a question about another repository is a name match per repository. It finds the function with that name. It does not prove that this call reaches that definition. The <code>refs</code> tool searches at most 20 repositories for mentions and says how many it looked in.</p>
+<p>This is the reason the two are kept apart. A name match is good enough to read code and find your way. It is not good enough to block a merge, so the merge gate uses contracts only.</p>
+<p>The longer story of one question that spanned a gateway and a payments service is in <a href="/writing/one-question-two-repositories/">the introduction to Celmis</a>.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not build a call graph between repositories. Contracts are resolved. Function calls across a boundary are not.</li>
+<li>It does not record contract facts for every language. Routes and packages are read for Python, TypeScript and JavaScript, Go and Java. The symbol graph itself parses 24 languages.</li>
+<li>It does not search a repository nobody connected. Unconnected code does not exist for it.</li>
+<li>It does not answer from a hosted service. There is no cloud edition. The index and the answers stay on the machine you run, and the only outbound calls go to the model provider you configure.</li>
+<li>It does not read your local, uncommitted changes. Line numbers refer to the indexed commit.</li>
+<li>It does not hide what it skipped. A file in a language without a parser is reported by <code>analyzer graph-stats</code>.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="how-many-repositories-can-i-search-at-once"><a class="anchor" href="#how-many-repositories-can-i-search-at-once" aria-label="Link to this section"></a>How many repositories can I search at once?</h3>
+<p>There is no limit on connected repositories. Search and <code>grep</code> over MCP cover every readable repository, 41 per call, and a cursor pages through the rest.</p>
+<h3 id="are-the-citations-checked"><a class="anchor" href="#are-the-citations-checked" aria-label="Link to this section"></a>Are the citations checked?</h3>
+<p>Yes. Citations rendered as links are re-checked against the files on disk: the file must exist, the line must be inside it and quoted code must appear there. Failures are reported beside the answer.</p>
+<h3 id="can-another-team-ask-questions-about-our-repository-without-reading-all-of-it"><a class="anchor" href="#can-another-team-ask-questions-about-our-repository-without-reading-all-of-it" aria-label="Link to this section"></a>Can another team ask questions about our repository without reading all of it?</h3>
+<p>Yes. Access is set per repository as none, metadata or code, and deny globs win even at code level. The other team gets answers, and the denied files are refused at the source.</p>
+<h3 id="does-it-need-a-model-to-index"><a class="anchor" href="#does-it-need-a-model-to-index" aria-label="Link to this section"></a>Does it need a model to index?</h3>
+<p>No. The symbol graph is built with tree-sitter. A model is used to write the answer, and it can be a local one.</p>
+<p>Install steps and the full feature list are in the <a href="/docs/guide/">guide</a>. Prices are on the <a href="/pricing/">pricing page</a>: free for five people, then $15 or $29 per seat a month.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#why-one-index-and-not-many-checkouts">Why one index and not many checkouts</a></li><li><a class="lvl2" href="#how-a-question-is-answered">How a question is answered</a></li><li><a class="lvl2" href="#a-worked-example">A worked example</a></li><li><a class="lvl2" href="#what-contract-links-add-in-review">What contract links add in review</a></li><li><a class="lvl2" href="#the-boundary">The boundary</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#how-many-repositories-can-i-search-at-once">How many repositories can I search at once?</a></li><li><a class="lvl3" href="#are-the-citations-checked">Are the citations checked?</a></li><li><a class="lvl3" href="#can-another-team-ask-questions-about-our-repository-without-reading-all-of-it">Can another team ask questions about our repository without reading all of it?</a></li><li><a class="lvl3" href="#does-it-need-a-model-to-index">Does it need a model to index?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+ "slug": "air-gapped-ai-code-review",
+ "path": "air-gapped-ai-code-review",
+ "title": "Air-gapped AI code review: what stays inside the network",
+ "blurb": "What an air-gapped Celmis install needs: mirrored images, a local model and embedding server, the egress policy, and what does not work offline.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

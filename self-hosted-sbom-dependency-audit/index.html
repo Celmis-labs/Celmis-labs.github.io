@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-hosted SBOM generation and dependency audit (CycloneDX) — Celmis</title>
+<meta name="description" content="Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.">
+<link rel="canonical" href="https://celmis.app/self-hosted-sbom-dependency-audit/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-hosted SBOM generation and dependency audit (CycloneDX) — Celmis">
+<meta property="og:description" content="Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.">
+<meta property="og:url" content="https://celmis.app/self-hosted-sbom-dependency-audit/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted SBOM generation and dependency audit (CycloneDX)","description":"Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.","url":"https://celmis.app/self-hosted-sbom-dependency-audit/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Self-hosted SBOM generation and dependency audit (CycloneDX)</h1>
+    <p class="docsub">Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Celmis generates a software bill of materials and runs a dependency and CVE audit across all connected repositories on your own server. The SBOM is CycloneDX 1.5 JSON, one document per repository, with a package URL for every component and the known vulnerabilities in the same file. The audit is deterministic: it uses each ecosystem's own auditor and OSV, and no language model decides what is vulnerable.</p>
+<h2 id="what-is-exported"><a class="anchor" href="#what-is-exported" aria-label="Link to this section"></a>What is exported</h2>
+<p>Two artefacts come out of every audit run. Neither needs a model key.</p>
+<p><strong>The SBOM.</strong> One CycloneDX document per repository. In it:</p>
+<ul>
+<li><code>specVersion</code> is <code>1.5</code>, and the format is JSON;</li>
+<li>each component has a name, a version, a <code>purl</code>, and a scope of <code>required</code> or <code>optional</code> for development dependencies;</li>
+<li>each component records the manifest it came from and how the version was known: <code>lock</code>, <code>pin</code>, <code>resolved</code> or <code>range</code>. <code>range</code> means the version is the floor of a range, not what is installed;</li>
+<li>vulnerabilities sit in the same document, each with an id, a severity, a pointer to the affected component and, where one exists, a recommended version;</li>
+<li>the root component is the repository at its indexed commit, and the serial number is derived from the repository and the commit. Two exports of the same commit are the same document.</li>
+</ul>
+<p>A scan that found nothing still writes an empty <code>vulnerabilities</code> list and the property <code>celmis:vulnerability-scan</code> with the value <code>performed</code>. Without a scan the property says <code>not-performed</code>. A reader can tell &quot;checked and clean&quot; from &quot;not checked&quot;.</p>
+<p><strong>The evidence pack.</strong> One archive per audit run:</p>
+<pre><code class="language-text">sbom/&lt;repo&gt;.cdx.json      CycloneDX, one per repository
+findings.json             every vulnerability, with its severity and fix
+timeline.jsonl            when each run happened and what it found
+summary.md                a cover sheet for a human reader
+MANIFEST.json             sha256 of every file above
+</code></pre>
+<h2 id="how-the-audit-is-run"><a class="anchor" href="#how-the-audit-is-run" aria-label="Link to this section"></a>How the audit is run</h2>
+<p>Celmis reads manifests and lock files, so transitive dependencies are covered where a lock file exists. It then runs the native auditor where the tool is installed (<code>pip-audit</code>, <code>npm audit</code>, <code>govulncheck</code>, <code>cargo audit</code>) and OSV-Scanner everywhere else.</p>
+<p>You can start a run in four ways:</p>
+<ul>
+<li>from the web app;</li>
+<li>a sentence in the box for work across repositories, such as &quot;audit everything under acme-ai not audited in thirty days&quot;. Celmis lists the repositories this resolves to and waits for a second press;</li>
+<li>the MCP tool <code>start_dep_audit</code>, which needs a write scope;</li>
+<li>the HTTP API, <code>POST /api/deps/audit</code>.</li>
+</ul>
+<p>When the run is done, the SBOM is one request. With <code>?repo=</code> you get one repository as a file. Without it you get every repository in the run as a zip:</p>
+<pre><code class="language-text">GET /api/deps/{run_id}/sbom?repo=&lt;slug&gt;
+GET /api/deps/{run_id}/evidence
+</code></pre>
+<p>Over MCP the read tools are <code>get_dep_audit</code>, <code>list_dep_findings</code>, which lists the worst first, <code>audit_delta</code> for what changed since the previous audit, and <code>export_sbom</code>.</p>
+<p>A finding has a <strong>Fix from here</strong> button. It opens a session that already holds the repository, the package and both versions, and the result is a pull request. The page on <a href="/alert-to-pull-request/">turning an alert into a pull request</a> describes that flow.</p>
+<h2 id="a-worked-example-check-a-pack-you-did-not-produce"><a class="anchor" href="#a-worked-example-check-a-pack-you-did-not-produce" aria-label="Link to this section"></a>A worked example: check a pack you did not produce</h2>
+<p>The evidence pack has a verifier that is a separate package, with no dependencies and no network calls. It runs on any Python from 3.9, on a machine that has never run Celmis:</p>
+<pre><code class="language-bash">pip install celmis
+celmis verify evidence-pack.zip --manifest-sha256 &lt;hex&gt;
+</code></pre>
+<p>It recomputes every sha256 the manifest lists and reports three kinds of problem: listed but absent, mismatched, and present but unlisted. Exit code 0 means clean, 1 means problems were found.</p>
+<p>The <code>--manifest-sha256</code> value needs a sentence. The digests in <code>MANIFEST.json</code> prove the archive is internally consistent. On their own they do not prove it is the archive that was exported, because the manifest holds no hash of itself, and whoever edits a file can rewrite its entry. So the export returns the manifest's own sha256 in a response header, <code>X-Celmis-Manifest-SHA256</code>. Publish that value somewhere the pack is not, such as the audit ticket. The recipient then checks against a number that did not travel with the file.</p>
+<h2 id="what-the-audit-says-it-could-not-check"><a class="anchor" href="#what-the-audit-says-it-could-not-check" aria-label="Link to this section"></a>What the audit says it could not check</h2>
+<p>An ecosystem nobody scanned reports zero vulnerabilities exactly like a clean one. So coverage is shown next to the findings: which auditor produced each result, and what went unchecked and why. A missing lock file is a typical reason, because the tree cannot be resolved without it.</p>
+<p>The audit also has caps on lock files, manifests and entries, so that it ends. When a cap cuts a list, the run summary records <code>truncated</code> for that repository, and the SBOM and the pack can say the list was short.</p>
+<p>Beside CVE scanning there are deterministic checks that read files and use no model, among them <code>install_script</code> for packages that run code at install time, <code>non_registry</code> for dependencies pulled from a git URL or a tarball, <code>suspect_name</code> for typosquats and <code>lock_drift</code> for a lock file that no longer matches its manifest.</p>
+<h2 id="the-eu-cyber-resilience-act"><a class="anchor" href="#the-eu-cyber-resilience-act" aria-label="Link to this section"></a>The EU Cyber Resilience Act</h2>
+<p>Our <a href="/cra/">page on the Cyber Resilience Act</a> describes two dates in Regulation (EU) 2024/2847. Reporting of actively exploited vulnerabilities began on 11 September 2026, on a 24-hour clock for the early warning. The essential requirements apply from 11 December 2027, among them a machine-readable SBOM covering at least the top-level dependencies.</p>
+<p>The point that page makes is practical. To report within 24 hours you must first know whether the component is in your product, in which service and at which version. An inventory and a timeline answer that question.</p>
+<p>Celmis does not claim regulatory compliance on anyone's behalf, and the pack it generates says so. It produces artefacts. Whether a filing is adequate is a judgement about an organisation. That page is a description, not legal advice.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not export SPDX. The format is CycloneDX 1.5 JSON.</li>
+<li>It does not sign the pack. Authenticity rests on publishing the manifest hash by a separate route.</li>
+<li>It does not decide exploitability with a model. A model, if you give it a key, writes the summary only.</li>
+<li>It does not notify a regulator or file anything for you.</li>
+<li>It does not merge the fix. A person reviews and merges the pull request.</li>
+<li>It does not run as a hosted service. There is no cloud edition. The audit runs inside your own installation.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="which-sbom-format-and-version-does-celmis-produce"><a class="anchor" href="#which-sbom-format-and-version-does-celmis-produce" aria-label="Link to this section"></a>Which SBOM format and version does Celmis produce?</h3>
+<p>CycloneDX, spec version 1.5, as JSON, one document per repository. Every component carries a package URL.</p>
+<h3 id="does-the-audit-need-a-language-model-or-an-api-key"><a class="anchor" href="#does-the-audit-need-a-language-model-or-an-api-key" aria-label="Link to this section"></a>Does the audit need a language model or an API key?</h3>
+<p>No. The SBOM and the evidence pack are produced without a model key. A model is optional and only writes the summary.</p>
+<h3 id="can-someone-outside-our-company-verify-the-pack"><a class="anchor" href="#can-someone-outside-our-company-verify-the-pack" aria-label="Link to this section"></a>Can someone outside our company verify the pack?</h3>
+<p>Yes, offline, with <code>pip install celmis</code> and <code>celmis verify</code>. For proof that the pack is the one you exported, give them the manifest hash by a separate route.</p>
+<h3 id="is-the-audit-part-of-the-free-edition"><a class="anchor" href="#is-the-audit-part-of-the-free-edition" aria-label="Link to this section"></a>Is the audit part of the free edition?</h3>
+<p>Yes. Dependency audit and SBOM are in the free edition for up to five people, and the <a href="/pricing/">pricing page</a> lists what a licence adds.</p>
+<p>Full details are in the <a href="/docs/guide/">guide</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-is-exported">What is exported</a></li><li><a class="lvl2" href="#how-the-audit-is-run">How the audit is run</a></li><li><a class="lvl2" href="#a-worked-example-check-a-pack-you-did-not-produce">A worked example: check a pack you did not produce</a></li><li><a class="lvl2" href="#what-the-audit-says-it-could-not-check">What the audit says it could not check</a></li><li><a class="lvl2" href="#the-eu-cyber-resilience-act">The EU Cyber Resilience Act</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#which-sbom-format-and-version-does-celmis-produce">Which SBOM format and version does Celmis produce?</a></li><li><a class="lvl3" href="#does-the-audit-need-a-language-model-or-an-api-key">Does the audit need a language model or an API key?</a></li><li><a class="lvl3" href="#can-someone-outside-our-company-verify-the-pack">Can someone outside our company verify the pack?</a></li><li><a class="lvl3" href="#is-the-audit-part-of-the-free-edition">Is the audit part of the free edition?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

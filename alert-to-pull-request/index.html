@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turn a monitoring alert into a fix pull request — Celmis</title>
+<meta name="description" content="How a Grafana or JSON alert becomes a fix pull request in self-hosted Celmis: webhook, chat routing, an embedded session, and a person who merges.">
+<link rel="canonical" href="https://celmis.app/alert-to-pull-request/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Turn a monitoring alert into a fix pull request — Celmis">
+<meta property="og:description" content="How a Grafana or JSON alert becomes a fix pull request in self-hosted Celmis: webhook, chat routing, an embedded session, and a person who merges.">
+<meta property="og:url" content="https://celmis.app/alert-to-pull-request/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Turn a monitoring alert into a fix pull request","description":"How a Grafana or JSON alert becomes a fix pull request in self-hosted Celmis: webhook, chat routing, an embedded session, and a person who merges.","url":"https://celmis.app/alert-to-pull-request/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Turn a monitoring alert into a fix pull request</h1>
+    <p class="docsub">How a Grafana or JSON alert becomes a fix pull request in self-hosted Celmis: webhook, chat routing, an embedded session, and a person who merges.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Celmis turns a monitoring alert into a fix pull request in four steps: your monitoring posts the alert to a webhook, Celmis routes it to the team's chat with the repository attached, a person presses Fix from here, and an embedded Claude Code session edits the code while the runner opens the pull request. Detection stays with your monitoring and the merge stays with a person. Everything in between runs inside your own installation.</p>
+<h2 id="what-sends-the-alert"><a class="anchor" href="#what-sends-the-alert" aria-label="Link to this section"></a>What sends the alert</h2>
+<p>Celmis does not watch your services. Grafana, or whatever you already run, does that. Celmis starts from the alert.</p>
+<p>Each workspace has an ingest address and a token. An administrator creates the token, and can rotate it. Grafana's unified alerting webhook is parsed as it is. Anything else that can POST JSON can send a generic alert.</p>
+<h2 id="a-worked-example-one-alert-in"><a class="anchor" href="#a-worked-example-one-alert-in" aria-label="Link to this section"></a>A worked example: one alert in</h2>
+<p>The token goes in a header:</p>
+<pre><code class="language-text">POST /webhook/alerts
+X-Celmis-Ingest-Token: {workspace_id}.{secret}
+
+{&quot;title&quot;: &quot;checkout: unhandled exception in settle()&quot;,
+ &quot;body&quot;: &quot;...&quot;,
+ &quot;severity&quot;: &quot;critical&quot;,
+ &quot;repo&quot;: &quot;owner/name&quot;}
+</code></pre>
+<p>The endpoint answers <code>202</code> with a small body:</p>
+<pre><code class="language-json">{&quot;ok&quot;: true, &quot;created&quot;: 1}
+</code></pre>
+<p><code>Authorization: Bearer</code> works in place of the custom header. An older form with the token in the URL path still works, but a secret in a path ends up in access logs, so the header is the one to configure.</p>
+<p>The four severities are <code>info</code>, <code>warning</code>, <code>error</code> and <code>critical</code>. Any other word becomes <code>warning</code>. For a Grafana alert the repository is read from the <code>repo</code> label, or from <code>service</code> if there is no <code>repo</code>.</p>
+<h2 id="what-celmis-does-with-it"><a class="anchor" href="#what-celmis-does-with-it" aria-label="Link to this section"></a>What Celmis does with it</h2>
+<p><strong>It redacts first.</strong> An alert body is text from another system about a failure, which is where a connection string or a token tends to appear. The title and the body pass the secret redactor before the alert is stored, sent to chat or put in a model prompt. If the redactor fails, the alert still arrives, with the body withheld.</p>
+<p><strong>It stores the alert.</strong> The alerts page lists every alert the workspace received, so one that nobody acted on stays visible. Alerts are kept for 90 days by default.</p>
+<p><strong>It sends it to chat.</strong> The alert goes out to the channels the workspace has bound: Slack, Discord, Google Chat or a plain webhook. A binding is a channel, an event and a minimum severity, and it routes by the repository the alert names. Without a binding the channel stays silent.</p>
+<p><strong>It tells a recovery from an outage.</strong> Grafana sends the same labels when an alert resolves as when it fires. Celmis reads the status. A resolved alert arrives with <code>Resolved:</code> in its title and severity <code>info</code>, so it cannot be mistaken for a new incident.</p>
+<p>Dispatch happens after the <code>202</code>, so a slow chat webhook does not make the monitoring system retry and duplicate the alert.</p>
+<h2 id="from-the-alert-to-the-pull-request"><a class="anchor" href="#from-the-alert-to-the-pull-request" aria-label="Link to this section"></a>From the alert to the pull request</h2>
+<ol>
+<li>You open the alert, from chat or from the alerts page. A phone is enough.</li>
+<li>You press <strong>Fix from here</strong>. The session opens already holding the alert. It is not an empty chat.</li>
+<li>An embedded Claude Code session edits a checkout inside the installation, in a workspace isolated per session. Its output streams, and a reconnect picks up where it left off.</li>
+<li>When the work is done, or when you press <strong>Finish &amp; push</strong>, the runner commits, pushes a branch and opens the pull request. It never pushes to the default branch.</li>
+</ol>
+<p>The session runs on your own Claude subscription. You run <code>claude setup-token</code> once on your laptop and paste the token into Settings, where it is stored encrypted. There is no key to buy from Celmis.</p>
+<p>What the session may do is decided by the runner, not by the prompt:</p>
+<ul>
+<li><code>Bash</code>, <code>WebFetch</code>, <code>WebSearch</code> and notebook editing are disallowed for the agent.</li>
+<li>Commands run through a sandbox container, a separate service with its own uid and a read-only root filesystem.</li>
+<li>The agent never commits and never pushes. Git is the runner's job.</li>
+</ul>
+<p>A session that edits a repository at night from a phone must be reconstructable later. The audit trail records who did what, to which repository and when.</p>
+<h2 id="the-measured-timings-and-their-caveats"><a class="anchor" href="#the-measured-timings-and-their-caveats" aria-label="Link to this section"></a>The measured timings and their caveats</h2>
+<p>The sources give two numbers. Both need their context.</p>
+<p><strong>220 seconds</strong> from Start session to an open pull request, in five turns. This was measured once, and it was measured on a dependency finding, not on a production alert: <code>lodash 4.17.11</code> with a known vulnerability. The change was one line in <code>package.json</code>. The first attempt at that run hit a weekly account limit at the provider and paused. A second key finished it. No timing is published for a fix that starts from a production alert.</p>
+<p><strong>197 seconds</strong> from <code>git clone</code> to six healthy services on a clean server. This is the install time. It says nothing about fixing.</p>
+<p>Celmis also does not yet track whether its own fix pull requests were merged without edits.</p>
+<h2 id="the-human-steps"><a class="anchor" href="#the-human-steps" aria-label="Link to this section"></a>The human steps</h2>
+<p>Two steps belong to people by design.</p>
+<p>A person starts the session. An alert on its own does not launch an agent against your code.</p>
+<p>A person reviews and merges. The output of the flow is an open pull request on a branch of its own.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not detect incidents. It ingests no logs of its own and starts from the alert your monitoring sent.</li>
+<li>It does not start a fix without a person pressing the button.</li>
+<li>It does not merge and it does not deploy. It opens a pull request.</li>
+<li>It does not bundle a model for fixing. The session uses the operator's own Claude subscription.</li>
+<li>It does not run in a vendor's cloud. There is no hosted edition, and the work happens on the machine you run under <code>docker compose</code>.</li>
+<li>It does not lose work when the provider says stop. A provider limit pauses the session, which stays resumable for fourteen days.</li>
+<li>It does not promise the fix is right. The pull request is a proposal for review.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="which-monitoring-tools-can-send-alerts-to-celmis"><a class="anchor" href="#which-monitoring-tools-can-send-alerts-to-celmis" aria-label="Link to this section"></a>Which monitoring tools can send alerts to Celmis?</h3>
+<p>Grafana's unified alerting webhook is parsed as it is. Any other system that can POST JSON with a title, body, severity and repository works too.</p>
+<h3 id="is-the-fix-fully-automatic"><a class="anchor" href="#is-the-fix-fully-automatic" aria-label="Link to this section"></a>Is the fix fully automatic?</h3>
+<p>No. Routing the alert to chat is automatic. Starting the session and merging the pull request are done by a person.</p>
+<h3 id="how-does-celmis-know-which-repository-an-alert-belongs-to"><a class="anchor" href="#how-does-celmis-know-which-repository-an-alert-belongs-to" aria-label="Link to this section"></a>How does Celmis know which repository an alert belongs to?</h3>
+<p>The alert names it, in the <code>repo</code> field or in the Grafana labels <code>repo</code> or <code>service</code>. For a stack trace, the MCP tool <code>route_incident</code> answers which repository and owner it belongs to.</p>
+<h3 id="what-does-it-cost-to-run"><a class="anchor" href="#what-does-it-cost-to-run" aria-label="Link to this section"></a>What does it cost to run?</h3>
+<p>Fixes are in every plan, including the free one for five people. Model usage goes to your own provider, and licence prices are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Setup steps are in the <a href="/docs/guide/">guide</a>. The same session starts from a dependency finding, described on the <a href="/self-hosted-sbom-dependency-audit/">SBOM and dependency audit page</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-sends-the-alert">What sends the alert</a></li><li><a class="lvl2" href="#a-worked-example-one-alert-in">A worked example: one alert in</a></li><li><a class="lvl2" href="#what-celmis-does-with-it">What Celmis does with it</a></li><li><a class="lvl2" href="#from-the-alert-to-the-pull-request">From the alert to the pull request</a></li><li><a class="lvl2" href="#the-measured-timings-and-their-caveats">The measured timings and their caveats</a></li><li><a class="lvl2" href="#the-human-steps">The human steps</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#which-monitoring-tools-can-send-alerts-to-celmis">Which monitoring tools can send alerts to Celmis?</a></li><li><a class="lvl3" href="#is-the-fix-fully-automatic">Is the fix fully automatic?</a></li><li><a class="lvl3" href="#how-does-celmis-know-which-repository-an-alert-belongs-to">How does Celmis know which repository an alert belongs to?</a></li><li><a class="lvl3" href="#what-does-it-cost-to-run">What does it cost to run?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

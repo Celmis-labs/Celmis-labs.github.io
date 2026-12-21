@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI code review for self-managed GitLab — Celmis</title>
+<meta name="description" content="Set up AI code review on a self-managed GitLab with Celmis: token scopes, instance address, private CA, the merge request webhook and the limits.">
+<link rel="canonical" href="https://celmis.app/ai-code-review-gitlab-self-managed/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI code review for self-managed GitLab — Celmis">
+<meta property="og:description" content="Set up AI code review on a self-managed GitLab with Celmis: token scopes, instance address, private CA, the merge request webhook and the limits.">
+<meta property="og:url" content="https://celmis.app/ai-code-review-gitlab-self-managed/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI code review for self-managed GitLab","description":"Set up AI code review on a self-managed GitLab with Celmis: token scopes, instance address, private CA, the merge request webhook and the limits.","url":"https://celmis.app/ai-code-review-gitlab-self-managed/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">AI code review for self-managed GitLab</h1>
+    <p class="docsub">Set up AI code review on a self-managed GitLab with Celmis: token scopes, instance address, private CA, the merge request webhook and the limits.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p><strong>Celmis reviews merge requests on a self-managed GitLab: you save the instance address and a token, it installs a project webhook, and findings arrive as inline comments on the merge request.</strong> Celmis itself runs on your own machine under <code>docker compose</code>, so a GitLab that never faces the internet can be reviewed by a server that sits next to it. The documentation says &quot;self-hosted GitLab&quot; and does not list editions or a minimum GitLab version.</p>
+<h2 id="what-you-need-on-the-gitlab-side"><a class="anchor" href="#what-you-need-on-the-gitlab-side" aria-label="Link to this section"></a>What you need on the GitLab side</h2>
+<p>A token and a role.</p>
+<p><strong>The simple token.</strong> In GitLab, open your avatar, Edit profile, Personal access tokens, and generate a legacy token with the <code>api</code> scope. <code>read_api</code> is not enough: it can read repositories but cannot post merge request comments.</p>
+<p><strong>The narrow token.</strong> A fine-grained token limited to chosen groups or projects also works. To index and search code it needs Project Read, Repository Read, Branch Read, Commit Read and Code Download. For reviews add Merge Request Read, Create, Update and Approve, Work Item Read and Create (merge request comments), Commit Status Create, and Webhook Create, Read and Delete. If GitLab later answers 403, a permission is missing.</p>
+<p><strong>The role.</strong> Installing the review webhook needs the Maintainer or Owner role on the project.</p>
+<p>Create the token on a machine account. A personal token reaches every project that person can see.</p>
+<h2 id="point-celmis-at-your-instance"><a class="anchor" href="#point-celmis-at-your-instance" aria-label="Link to this section"></a>Point Celmis at your instance</h2>
+<p>Install Celmis first. The three commands are in the <a href="/docs/guide/#quick-start">quick start</a>. Then, in the web app:</p>
+<ol>
+<li>Open <strong>Connections</strong>, choose GitLab, and fill in <strong>GitLab URL</strong>. Leave it empty for gitlab.com. For your own instance enter its address, for example <code>https://gitlab.example.com</code> or <code>https://example.com/gitlab</code>. It must start with <code>https://</code> and be the instance address, not a project link.</li>
+<li>Paste the token and save. Celmis compares the token's scopes with what it needs and warns about missing ones.</li>
+<li>Open <strong>Repositories, Add</strong> and pick projects, or paste a project URL such as <code>https://gitlab.example.com/group/project</code>.</li>
+</ol>
+<p>The Celmis server connects to GitLab, not your browser. A GitLab reachable only inside an office or a VPN does not work from a cloud server unless a network route exists.</p>
+<h2 id="private-addresses-and-private-certificates"><a class="anchor" href="#private-addresses-and-private-certificates" aria-label="Link to this section"></a>Private addresses and private certificates</h2>
+<p>This part is specific to a GitLab on an internal network. By default the GitLab URL must be https and resolve to public addresses only. The operator relaxes that per host, in the server's <code>.env</code>:</p>
+<pre><code class="language-bash">GITLAB_ALLOWED_HOSTS=[&quot;gitlab.corp.internal&quot;]
+GITLAB_HTTP_ALLOWED_HOSTS=[]
+GITLAB_CA_BUNDLE=/run/secrets/gitlab-ca.pem
+</code></pre>
+<ul>
+<li><code>GITLAB_ALLOWED_HOSTS</code> lists hosts that may resolve to private or loopback addresses. It is a JSON list and matches an exact host or a subdomain. Link-local addresses are never allowed.</li>
+<li><code>GITLAB_HTTP_ALLOWED_HOSTS</code> lists hosts that may be reached over plain <code>http://</code>. The token then travels unencrypted, so prefer https.</li>
+<li><code>GITLAB_CA_BUNDLE</code> is a PEM bundle of the private CA that signed the GitLab certificate, as a path inside the <code>api</code> container. Mount it read-only.</li>
+</ul>
+<p>Only the server operator can set these. A workspace admin cannot. There is deliberately no option to switch certificate verification off, so an instance with a private certificate authority needs the bundle.</p>
+<h2 id="the-webhook"><a class="anchor" href="#the-webhook" aria-label="Link to this section"></a>The webhook</h2>
+<p>Celmis reviews when GitLab delivers a merge request event.</p>
+<p><strong>Automatic.</strong> Set <code>PUBLIC_BASE_URL</code> in <code>.env</code> to the address of your Celmis server. Then register a repository with auto-review, or press <strong>Install webhook</strong> on the Repositories page. Celmis creates the project hook itself, pointing at <code>$PUBLIC_BASE_URL/backend/webhook/&lt;provider&gt;/&lt;workspace&gt;</code>. Pressing Repair later updates that hook. It never creates a second one.</p>
+<p><strong>By hand.</strong> If <code>PUBLIC_BASE_URL</code> is unset or is localhost, the install is refused with instructions. In the GitLab project open Settings, Webhooks, Add new webhook. Paste the URL and the secret that Celmis shows into the &quot;Secret token&quot; field, and subscribe to &quot;Merge request events&quot; and &quot;Comments&quot;. The secret is shown once and stored encrypted.</p>
+<p>GitLab sends the secret in the <code>X-Gitlab-Token</code> header and Celmis compares it on every delivery. A delivery is bound to the workspace of the registered repository.</p>
+<p>One more thing for a closed network: your GitLab must be able to reach the Celmis address. If Celmis sits on a private network, a GitLab admin may have to allow it under Admin, Settings, Network, Outbound requests.</p>
+<h2 id="what-happens-on-a-merge-request"><a class="anchor" href="#what-happens-on-a-merge-request" aria-label="Link to this section"></a>What happens on a merge request</h2>
+<p>Agents read the diff and post inline comments on the changed lines, each with the problem, the reason and the fix. A new push is reviewed from the last reviewed commit. Findings below the repository's comment level never reach the merge request.</p>
+<p>The reviewer also answers in the thread. Comment events make these work:</p>
+<pre><code class="language-text">@celmis help
+@celmis start-review
+@celmis review --force
+@celmis remember: &lt;rule&gt;
+</code></pre>
+<p>Anything else after <code>@celmis</code> is a question about the change, answered as a thread reply. A hook installed before comment commands existed is marked &quot;needs repair&quot; on the Repositories page, and one button re-subscribes it.</p>
+<p>Where several projects are indexed in one workspace, the review also names consumers in other repositories when a merge request removes or changes a route, a function or a parameter. That covers contracts, HTTP routes and packages, in Python, TypeScript and JavaScript, Go and Java. The settings are in the <a href="/docs/guide/#pull-request-review">review section of the guide</a>.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li><strong>No required check for breaking changes on GitLab.</strong> The opt-in status <code>celmis/breaking-change</code> appears on the merge request, but GitLab has no branch rule that requires an arbitrary commit status. The review settings document says to treat it as advisory, unless you wire it into a pipeline or use an external status check, which is an Ultimate feature.</li>
+<li><strong>No approval by default.</strong> The review approves a clean merge request only when the repository turns on <code>approve_when_clean</code>, and the token needs the Approve permission.</li>
+<li><strong>No merging.</strong> Celmis opens merge requests for fixes and never merges them.</li>
+<li><strong>No review job in your pipeline.</strong> Review is driven by the webhook, the Review button, an <code>@celmis</code> comment or the CLI, not by a CI job.</li>
+<li><strong>No reach without a route.</strong> Celmis does not tunnel into your network. The server must reach GitLab, and GitLab must reach the server.</li>
+</ul>
+<h2 id="questions"><a class="anchor" href="#questions" aria-label="Link to this section"></a>Questions</h2>
+<h3 id="does-it-work-with-gitlab-community-edition"><a class="anchor" href="#does-it-work-with-gitlab-community-edition" aria-label="Link to this section"></a>Does it work with GitLab Community Edition?</h3>
+<p>The documentation covers self-hosted GitLab in general and names no edition. Everything on this page uses personal access tokens, project webhooks and merge request comments, and the one feature tied to a tier is the external status check.</p>
+<h3 id="can-i-review-one-merge-request-without-a-webhook"><a class="anchor" href="#can-i-review-one-merge-request-without-a-webhook" aria-label="Link to this section"></a>Can I review one merge request without a webhook?</h3>
+<p>Yes. Run <code>docker compose exec api analyzer review &lt;provider&gt; &lt;repo&gt; &lt;pr&gt;</code> on the server, and add <code>--post</code> to publish the comments.</p>
+<h3 id="where-do-the-diffs-go"><a class="anchor" href="#where-do-the-diffs-go" aria-label="Link to this section"></a>Where do the diffs go?</h3>
+<p>To the model provider you configured, and nowhere else. Point the review at a <a href="/ai-code-review-local-models/">local model server</a> and they stay inside your network.</p>
+<h3 id="what-does-it-cost-for-a-gitlab-team"><a class="anchor" href="#what-does-it-cost-for-a-gitlab-team" aria-label="Link to this section"></a>What does it cost for a GitLab team?</h3>
+<p>Free for up to five people, then $15 or $29 per seat a month, billed yearly. The plans are on the <a href="/pricing/">pricing page</a>, and the <a href="/compare/">comparison</a> sets them next to other self-hosted options.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-you-need-on-the-gitlab-side">What you need on the GitLab side</a></li><li><a class="lvl2" href="#point-celmis-at-your-instance">Point Celmis at your instance</a></li><li><a class="lvl2" href="#private-addresses-and-private-certificates">Private addresses and private certificates</a></li><li><a class="lvl2" href="#the-webhook">The webhook</a></li><li><a class="lvl2" href="#what-happens-on-a-merge-request">What happens on a merge request</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#questions">Questions</a></li><li><a class="lvl3" href="#does-it-work-with-gitlab-community-edition">Does it work with GitLab Community Edition?</a></li><li><a class="lvl3" href="#can-i-review-one-merge-request-without-a-webhook">Can I review one merge request without a webhook?</a></li><li><a class="lvl3" href="#where-do-the-diffs-go">Where do the diffs go?</a></li><li><a class="lvl3" href="#what-does-it-cost-for-a-gitlab-team">What does it cost for a GitLab team?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

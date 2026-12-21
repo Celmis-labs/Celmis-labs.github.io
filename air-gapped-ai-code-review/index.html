@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Air-gapped AI code review: what stays inside the network — Celmis</title>
+<meta name="description" content="What an air-gapped Celmis install needs: mirrored images, a local model and embedding server, the egress policy, and what does not work offline.">
+<link rel="canonical" href="https://celmis.app/air-gapped-ai-code-review/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Air-gapped AI code review: what stays inside the network — Celmis">
+<meta property="og:description" content="What an air-gapped Celmis install needs: mirrored images, a local model and embedding server, the egress policy, and what does not work offline.">
+<meta property="og:url" content="https://celmis.app/air-gapped-ai-code-review/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Air-gapped AI code review: what stays inside the network","description":"What an air-gapped Celmis install needs: mirrored images, a local model and embedding server, the egress policy, and what does not work offline.","url":"https://celmis.app/air-gapped-ai-code-review/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Air-gapped AI code review: what stays inside the network</h1>
+    <p class="docsub">What an air-gapped Celmis install needs: mirrored images, a local model and embedding server, the egress policy, and what does not work offline.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p><strong>Celmis can review code in a network with no internet access, because its only outbound calls are to the model provider and that provider can be a server inside your network.</strong> It sends no telemetry, and a licence is checked offline. There is no single air-gapped install guide yet: the pieces are documented separately, and this page puts them in one place and marks what is not documented.</p>
+<h2 id="what-leaves-the-machine-by-default"><a class="anchor" href="#what-leaves-the-machine-by-default" aria-label="Link to this section"></a>What leaves the machine by default</h2>
+<p>A default install is self-hosted but not offline. Two kinds of call go out:</p>
+<ul>
+<li><strong>Chat and review</strong> call the hosted provider whose key you pasted.</li>
+<li><strong>Embeddings</strong> default to <code>EMBEDDING_PROVIDER=gemini</code>. Indexing sends source code to the embedding server, so with the default that server is Google's.</li>
+</ul>
+<p>Everything else stays on the machine. The symbol graph is built with tree-sitter and no model. Postgres and Qdrant are bundled containers. The audit log is a local file.</p>
+<p>So an air-gapped install is a default install with both kinds of call pointed inward.</p>
+<h2 id="what-needs-no-network-at-all"><a class="anchor" href="#what-needs-no-network-at-all" aria-label="Link to this section"></a>What needs no network at all</h2>
+<ul>
+<li><strong>The licence.</strong> It is a signed token verified on your machine at start-up. Up to five people need no licence.</li>
+<li><strong>Telemetry.</strong> There is none.</li>
+<li><strong>Access control, the audit trail and the GDPR export.</strong> They are in the free core and run inside the installation.</li>
+<li><strong>The MCP endpoint.</strong> Coding agents connect to your own server's <code>/mcp/</code> address, not to a cloud service. See the <a href="/mcp/">MCP page</a>.</li>
+<li><strong>Checking an evidence pack.</strong> <code>celmis verify</code> recomputes the hashes offline, on a machine that has never run Celmis.</li>
+</ul>
+<h2 id="what-you-have-to-bring-inside"><a class="anchor" href="#what-you-have-to-bring-inside" aria-label="Link to this section"></a>What you have to bring inside</h2>
+<p><strong>Six images.</strong> The stack pulls three Celmis images from the registry in <code>CELMIS_REGISTRY</code> at the tag in <code>CELMIS_TAG</code>:</p>
+<pre><code class="language-bash">CELMIS_REGISTRY=ghcr.io/celmis-labs
+CELMIS_TAG=latest
+</code></pre>
+<p>The configuration file says to change <code>CELMIS_REGISTRY</code> if you host your own copies. That is the documented hook for an internal registry. The compose file also names three third-party images directly: <code>postgres:17-alpine</code>, <code>qdrant/qdrant:latest</code> and <code>caddy:2-alpine</code>. The documentation does not describe a mirror variable for those, or a procedure for moving images across an air gap.</p>
+<p><strong>The repository.</strong> The compose file and the scripts come from a clone:</p>
+<pre><code class="language-bash">git clone https://github.com/Celmis-labs/Celmis.git celmis &amp;&amp; cd celmis
+./scripts/init-env.sh              # writes .env and fills every secret
+docker compose --env-file .env up -d
+</code></pre>
+<p>Inside a closed network the clone has to come from your own mirror of that repository.</p>
+<p><strong>A model server and its weights.</strong> Chat, review and the planning agent take a base URL in the web app. The steps are in <a href="/ai-code-review-local-models/">AI code review with local models</a>.</p>
+<p><strong>An embedding server.</strong> The operator sets it in <code>.env</code>:</p>
+<pre><code class="language-bash">EMBEDDING_PROVIDER=openai_compatible
+EMBEDDING_BASE_URL=http://127.0.0.1:11434/v1
+EMBEDDING_MODEL=nomic-embed-text
+EMBEDDING_DIMENSIONS=768
+EGRESS_ALLOW_PRIVATE_NETWORK=1
+</code></pre>
+<p><strong>A code host the server can reach.</strong> For a closed network the documented case is a self-managed GitLab, with its host listed in <code>GITLAB_ALLOWED_HOSTS</code>. See <a href="/ai-code-review-gitlab-self-managed/">self-managed GitLab</a>. The documentation names no GitHub Enterprise Server or Bitbucket Data Center setup.</p>
+<h2 id="the-egress-policy-and-why-it-helps-here"><a class="anchor" href="#the-egress-policy-and-why-it-helps-here" aria-label="Link to this section"></a>The egress policy, and why it helps here</h2>
+<p>Celmis has its own outbound filter, and it treats the internet and your LAN as two separate questions.</p>
+<p>The first is an allowlist of public hosts. The second is whether the server may open a connection to an address that never leaves the network. That second one is <code>EGRESS_ALLOW_PRIVATE_NETWORK</code>, off by default. The code comments state the consequence directly: an air-gapped install can run with the public allowlist empty, because the embedding server is reachable without being on the internet.</p>
+<p>Three details matter in a closed network:</p>
+<ul>
+<li><strong>Link-local addresses stay refused</strong> even with the switch on. That includes the cloud metadata address <code>169.254.169.254</code>.</li>
+<li><strong>Other internal services have their own lists.</strong> <code>GITLAB_ALLOWED_HOSTS</code> covers GitLab, <code>JIRA_ALLOWED_HOSTS</code> a self-hosted Jira, <code>LITELLM_PROXY_ALLOWED_HOSTS</code> a company LiteLLM proxy, and <code>CELMIS_TENANT_URL_ALLOWED_HOSTS</code> a chat or MCP server on the LAN. <code>EGRESS_ALLOW_PRIVATE_NETWORK</code> does not apply to those.</li>
+<li><strong>A DNS lookup is a packet.</strong> If the model server's name is resolved by a resolver outside the box, the query leaves even though the connection does not. The source says a genuinely air-gapped install should configure a literal IP or a container-internal name.</li>
+</ul>
+<p>A private certificate authority on GitLab is handled with <code>GITLAB_CA_BUNDLE</code>. There is no option to disable certificate verification.</p>
+<h2 id="what-does-not-work-offline"><a class="anchor" href="#what-does-not-work-offline" aria-label="Link to this section"></a>What does not work offline</h2>
+<ul>
+<li><strong>Fix from here.</strong> It runs an embedded Claude Code session on your own Claude subscription. No local-model path is documented for it.</li>
+<li><strong>Slack, Discord and Google Chat channels.</strong> They must use those providers' own hosts. A plain webhook to a host you list in <code>CELMIS_TENANT_URL_ALLOWED_HOSTS</code> still works.</li>
+<li><strong>Google sign-in.</strong> Email and password sign-in needs nothing external.</li>
+<li><strong>Jira Cloud context.</strong> A Jira Data Center host can be listed instead.</li>
+<li><strong>Cloud code hosts.</strong> GitHub.com and Bitbucket Cloud are on the internet by definition.</li>
+<li><strong>Email.</strong> Invites and digests are not sent without SMTP. The product works without it, and invite links can be copied by hand.</li>
+</ul>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li><strong>It does not document the dependency audit offline.</strong> The audit uses native auditors where installed and OSV everywhere else. Whether it runs against an offline copy of the vulnerability data is not documented, so assume the audit needs network access until that is written down.</li>
+<li><strong>It does not document offline upgrades.</strong> A new release means new images in your registry and a new <code>CELMIS_TAG</code>. The steps for a closed network are not written.</li>
+<li><strong>It does not claim compliance.</strong> No document says the product is certified for any classified or regulated environment.</li>
+<li><strong>It does not promise review quality on a local model.</strong> The public benchmark, 17th of 50 on the Martian Code Review Bench offline set, was run on a hosted model.</li>
+<li><strong>It does not merge or deploy.</strong> It posts reviews and opens pull requests. People merge.</li>
+</ul>
+<h2 id="questions"><a class="anchor" href="#questions" aria-label="Link to this section"></a>Questions</h2>
+<h3 id="does-celmis-phone-home"><a class="anchor" href="#does-celmis-phone-home" aria-label="Link to this section"></a>Does Celmis phone home?</h3>
+<p>No. There is no telemetry, and the licence check is a signature verified locally at start-up.</p>
+<h3 id="can-i-install-it-from-an-internal-registry"><a class="anchor" href="#can-i-install-it-from-an-internal-registry" aria-label="Link to this section"></a>Can I install it from an internal registry?</h3>
+<p>For the three Celmis images, yes, by setting <code>CELMIS_REGISTRY</code> and <code>CELMIS_TAG</code>. For the Postgres, Qdrant and Caddy images the compose file names public images, and mirroring them is not documented.</p>
+<h3 id="is-the-model-the-only-thing-that-sees-my-code"><a class="anchor" href="#is-the-model-the-only-thing-that-sees-my-code" aria-label="Link to this section"></a>Is the model the only thing that sees my code?</h3>
+<p>The model and the embedding server both receive code. In an air-gapped install both are servers of yours, set through the base URL in the web app and the <code>EMBEDDING_*</code> variables.</p>
+<h3 id="do-we-need-a-licence-for-an-offline-install"><a class="anchor" href="#do-we-need-a-licence-for-an-offline-install" aria-label="Link to this section"></a>Do we need a licence for an offline install?</h3>
+<p>Not for up to five people. Above that a licence key is pasted into the admin page or set in <code>CELMIS_LICENSE_KEY</code>, and it is never checked over the network. Plans are on the <a href="/pricing/">pricing page</a>, and install details are in the <a href="/docs/guide/#configuration">guide</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-leaves-the-machine-by-default">What leaves the machine by default</a></li><li><a class="lvl2" href="#what-needs-no-network-at-all">What needs no network at all</a></li><li><a class="lvl2" href="#what-you-have-to-bring-inside">What you have to bring inside</a></li><li><a class="lvl2" href="#the-egress-policy-and-why-it-helps-here">The egress policy, and why it helps here</a></li><li><a class="lvl2" href="#what-does-not-work-offline">What does not work offline</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#questions">Questions</a></li><li><a class="lvl3" href="#does-celmis-phone-home">Does Celmis phone home?</a></li><li><a class="lvl3" href="#can-i-install-it-from-an-internal-registry">Can I install it from an internal registry?</a></li><li><a class="lvl3" href="#is-the-model-the-only-thing-that-sees-my-code">Is the model the only thing that sees my code?</a></li><li><a class="lvl3" href="#do-we-need-a-licence-for-an-offline-install">Do we need a licence for an offline install?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

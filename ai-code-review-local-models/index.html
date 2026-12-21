@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI code review with local models: Ollama, vLLM, llama.cpp — Celmis</title>
+<meta name="description" content="Run AI code review on a model you host. How Celmis connects to Ollama, vLLM or llama.cpp, local embeddings, the egress switch and the honest limits.">
+<link rel="canonical" href="https://celmis.app/ai-code-review-local-models/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI code review with local models: Ollama, vLLM, llama.cpp — Celmis">
+<meta property="og:description" content="Run AI code review on a model you host. How Celmis connects to Ollama, vLLM or llama.cpp, local embeddings, the egress switch and the honest limits.">
+<meta property="og:url" content="https://celmis.app/ai-code-review-local-models/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI code review with local models: Ollama, vLLM, llama.cpp","description":"Run AI code review on a model you host. How Celmis connects to Ollama, vLLM or llama.cpp, local embeddings, the egress switch and the honest limits.","url":"https://celmis.app/ai-code-review-local-models/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">AI code review with local models: Ollama, vLLM, llama.cpp</h1>
+    <p class="docsub">Run AI code review on a model you host. How Celmis connects to Ollama, vLLM or llama.cpp, local embeddings, the egress switch and the honest limits.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p><strong>Celmis can run pull request review on a model you host yourself: any server that speaks the OpenAI API, such as Ollama, vLLM or llama.cpp, is selected per workspace with a base URL and a model name.</strong> Embeddings can run locally too, set by the server operator in the environment. Review quality then depends on the model you load, and our published benchmark was run on a hosted model, not a local one.</p>
+<h2 id="which-parts-can-move-to-your-own-hardware"><a class="anchor" href="#which-parts-can-move-to-your-own-hardware" aria-label="Link to this section"></a>Which parts can move to your own hardware</h2>
+<p>The parts of Celmis that call a model are configured separately. These four matter for review and search.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Who sets it</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chat (questions about the code)</td>
+<td>workspace admin</td>
+<td>LLM settings in the web app</td>
+</tr>
+<tr>
+<td>Pull request review</td>
+<td>workspace admin</td>
+<td>LLM settings in the web app</td>
+</tr>
+<tr>
+<td>The agent that turns a sentence into a plan</td>
+<td>workspace admin</td>
+<td>LLM settings in the web app</td>
+</tr>
+<tr>
+<td>Embeddings (indexing and search)</td>
+<td>server operator</td>
+<td><code>.env</code> on the server</td>
+</tr>
+</tbody>
+</table></div>
+<p>Embeddings are the operator's decision on purpose. Indexing sends your source code to the embedding server, so the person who controls the machine decides where that server runs.</p>
+<p>The symbol graph needs no model at all. It is built with tree-sitter.</p>
+<h2 id="start-a-model-server"><a class="anchor" href="#start-a-model-server" aria-label="Link to this section"></a>Start a model server</h2>
+<p>The app shows these three commands under &quot;How to connect a self-hosted server&quot;, with the base URL each one answers on as seen from the Celmis containers.</p>
+<p><strong>Ollama</strong></p>
+<pre><code class="language-bash">ollama pull llama3.1:8b &amp;&amp; ollama serve
+</code></pre>
+<p>Base URL: <code>http://host.docker.internal:11434/v1</code>. Keyless by default. Use the exact model tag <code>ollama list</code> prints as the model name.</p>
+<p><strong>vLLM</strong></p>
+<pre><code class="language-bash">vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000
+</code></pre>
+<p>Base URL: <code>http://host.docker.internal:8000/v1</code>. Started with <code>--api-key</code>, the server requires a token. Paste that token as the API key.</p>
+<p><strong>llama.cpp</strong></p>
+<pre><code class="language-bash">llama-server -m ./model.gguf --port 8080
+</code></pre>
+<p>Base URL: <code>http://host.docker.internal:8080/v1</code>. It serves one model. Older builds have no <code>/models</code> endpoint, so type the model name yourself before testing.</p>
+<p>The models in those commands are examples from the in-app guide. They are not recommendations for review, and we have not measured them.</p>
+<p>LM Studio is named in the source as another OpenAI-compatible server. There is no command for it in the guide. It should connect the same way, by base URL, and we have not documented a test of it.</p>
+<h2 id="point-review-at-it"><a class="anchor" href="#point-review-at-it" aria-label="Link to this section"></a>Point review at it</h2>
+<ol>
+<li>Open the LLM settings in the web app and find the PR Review card.</li>
+<li>Choose <strong>Self-hosted (OpenAI-compatible)</strong> as the provider.</li>
+<li>Paste the base URL. It must start with <code>http://</code> or <code>https://</code>.</li>
+<li>Type the model name exactly as your server serves it, for example <code>llama3.1:8b</code>.</li>
+<li>Leave the API key empty unless your server needs one.</li>
+<li>Press <strong>Test connection</strong>. A working server answers with the models it lists.</li>
+</ol>
+<p>Do the same on the chat card and the agent card if you want those local as well.</p>
+<h2 id="the-switch-that-is-easy-to-miss"><a class="anchor" href="#the-switch-that-is-easy-to-miss" aria-label="Link to this section"></a>The switch that is easy to miss</h2>
+<p>Celmis refuses outbound connections to private and loopback addresses by default. This is a guard against a server being tricked into calling internal addresses. A model server on your own machine or LAN is exactly such an address, so the operator has to allow it in <code>.env</code>:</p>
+<pre><code class="language-bash">EGRESS_ALLOW_PRIVATE_NETWORK=1
+</code></pre>
+<p>Without it the connection test reports that egress to the host is blocked, and embedding errors read <code>egress_blocked</code>. The switch opens the LAN and only the LAN. The cloud metadata address stays refused.</p>
+<h2 id="local-embeddings"><a class="anchor" href="#local-embeddings" aria-label="Link to this section"></a>Local embeddings</h2>
+<p>Add this block to <code>.env</code>. The example is Ollama serving <code>nomic-embed-text</code> on the host:</p>
+<pre><code class="language-bash">EMBEDDING_PROVIDER=openai_compatible
+EMBEDDING_BASE_URL=http://127.0.0.1:11434/v1
+EMBEDDING_API_KEY=
+EMBEDDING_MODEL=nomic-embed-text
+EMBEDDING_DIMENSIONS=768
+EMBEDDING_TIMEOUT_SECONDS=60
+EMBEDDING_DOCUMENT_PREFIX=&quot;search_document: &quot;
+EMBEDDING_QUERY_PREFIX=&quot;search_query: &quot;
+EGRESS_ALLOW_PRIVATE_NETWORK=1
+</code></pre>
+<p>Three rules from the configuration file:</p>
+<ul>
+<li><code>EMBEDDING_DIMENSIONS</code> must be the width the model really returns: 768 for <code>nomic-embed-text</code>, 1024 for <code>bge-m3</code> and <code>e5-large</code>. A wrong number is refused at the first embedding with <code>EmbeddingConfigMismatch</code>.</li>
+<li>The prefixes tell documents from queries. For nomic models they are <code>search_document: </code> and <code>search_query: </code>. For e5 models they are <code>passage: </code> and <code>query: </code>. Models that want none leave them unset.</li>
+<li>Switching the embedding model or its width means a full re-index. Vectors from two models cannot share one collection.</li>
+</ul>
+<p>Any server that answers <code>POST {base_url}/embeddings</code> works. The file names Ollama, vLLM, llama.cpp and TEI.</p>
+<h2 id="what-the-documentation-says-about-model-requirements"><a class="anchor" href="#what-the-documentation-says-about-model-requirements" aria-label="Link to this section"></a>What the documentation says about model requirements</h2>
+<p>It gives no minimum model size, context length or hardware. It does say these things:</p>
+<ul>
+<li><strong>Function calling.</strong> The per-agent settings warn when a model has none: agents that expect structured output may come back unusable.</li>
+<li><strong>Reasoning.</strong> A lite model without reasoning tends to return an empty list after a few output tokens on a large diff. The summary then carries an <code>ADJUSTED</code> line. The advice is to switch those agents to a model with reasoning.</li>
+<li><strong>Time.</strong> One model call may take 300 seconds by default. For a slow model raise <code>REVIEW_LLM_TIMEOUT_SECONDS</code> to about 600, and <code>REVIEW_TIMEOUT_SECONDS</code> with it. The <a href="/docs/guide/#configuration">configuration table</a> gives the rule that binds them. A <code>local_timeout</code> in the logs means your own deadline elapsed, not that the server failed.</li>
+<li><strong>Testing.</strong> Every agent row has a Test button that makes one small real call with the values in the form.</li>
+</ul>
+<p>Each review agent can use its own model. You can keep a small local model for most agents and a stronger one for a single agent.</p>
+<p>Before the reviewer comments in public, review a handful of pull requests without posting and read the findings against the code. With a local model this step decides whether the setup is worth keeping.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li><strong>It does not include a model or a model server.</strong> You run Ollama, vLLM or llama.cpp yourself.</li>
+<li><strong>It has no benchmark for local models.</strong> The published result, 17th of 50 on the Martian Code Review Bench offline set, was measured with <code>gemini-3.6-flash</code>. The $0.118 per pull request is the price of that run. Neither number says anything about a model you host.</li>
+<li><strong>It does not run &quot;Fix from here&quot; on a local model.</strong> That session uses your own Claude subscription.</li>
+<li><strong>It does not let a workspace admin move embeddings.</strong> Only the operator can, in the environment.</li>
+<li><strong>It does not mix embedding models.</strong> One collection, one model, one width.</li>
+</ul>
+<h2 id="questions"><a class="anchor" href="#questions" aria-label="Link to this section"></a>Questions</h2>
+<h3 id="can-celmis-review-code-with-ollama"><a class="anchor" href="#can-celmis-review-code-with-ollama" aria-label="Link to this section"></a>Can Celmis review code with Ollama?</h3>
+<p>Yes. Choose the self-hosted provider on the PR Review card, enter <code>http://host.docker.internal:11434/v1</code> and the model tag, and set <code>EGRESS_ALLOW_PRIVATE_NETWORK=1</code> on the server.</p>
+<h3 id="which-local-model-is-good-enough-for-code-review"><a class="anchor" href="#which-local-model-is-good-enough-for-code-review" aria-label="Link to this section"></a>Which local model is good enough for code review?</h3>
+<p>The documentation does not name one, and we have not benchmarked any. Dry-run it on your own pull requests and count the findings you would act on.</p>
+<h3 id="do-i-still-need-a-cloud-api-key"><a class="anchor" href="#do-i-still-need-a-cloud-api-key" aria-label="Link to this section"></a>Do I still need a cloud API key?</h3>
+<p>Not for chat, review or embeddings once all of them point at your servers. The quick start lists a provider key as a requirement because the default install uses a hosted model and Gemini embeddings.</p>
+<h3 id="is-running-on-local-models-a-paid-feature"><a class="anchor" href="#is-running-on-local-models-a-paid-feature" aria-label="Link to this section"></a>Is running on local models a paid feature?</h3>
+<p>No. It is part of the free AGPL-3.0 core, and the plans on the <a href="/pricing/">pricing page</a> differ only by seats, analytics, single sign-on and sharing.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#which-parts-can-move-to-your-own-hardware">Which parts can move to your own hardware</a></li><li><a class="lvl2" href="#start-a-model-server">Start a model server</a></li><li><a class="lvl2" href="#point-review-at-it">Point review at it</a></li><li><a class="lvl2" href="#the-switch-that-is-easy-to-miss">The switch that is easy to miss</a></li><li><a class="lvl2" href="#local-embeddings">Local embeddings</a></li><li><a class="lvl2" href="#what-the-documentation-says-about-model-requirements">What the documentation says about model requirements</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#questions">Questions</a></li><li><a class="lvl3" href="#can-celmis-review-code-with-ollama">Can Celmis review code with Ollama?</a></li><li><a class="lvl3" href="#which-local-model-is-good-enough-for-code-review">Which local model is good enough for code review?</a></li><li><a class="lvl3" href="#do-i-still-need-a-cloud-api-key">Do I still need a cloud API key?</a></li><li><a class="lvl3" href="#is-running-on-local-models-a-paid-feature">Is running on local models a paid feature?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

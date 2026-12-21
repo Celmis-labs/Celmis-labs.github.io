@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-hosted AI code review: what to check before choosing — Celmis</title>
+<meta name="description" content="What self-hosted AI code review means, seven things to check before choosing a tool, and how Celmis runs it on one machine with your own model.">
+<link rel="canonical" href="https://celmis.app/self-hosted-ai-code-review/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-hosted AI code review: what to check before choosing — Celmis">
+<meta property="og:description" content="What self-hosted AI code review means, seven things to check before choosing a tool, and how Celmis runs it on one machine with your own model.">
+<meta property="og:url" content="https://celmis.app/self-hosted-ai-code-review/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted AI code review: what to check before choosing","description":"What self-hosted AI code review means, seven things to check before choosing a tool, and how Celmis runs it on one machine with your own model.","url":"https://celmis.app/self-hosted-ai-code-review/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Self-hosted AI code review: what to check before choosing</h1>
+    <p class="docsub">What self-hosted AI code review means, seven things to check before choosing a tool, and how Celmis runs it on one machine with your own model.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p><strong>Self-hosted AI code review means the reviewer, its index of your code and its storage run on a machine you control, and the only thing that leaves is the call to a model you chose.</strong> Celmis does this as one <code>docker compose</code> installation on one machine, with your own model provider or a local model server behind it. It is free for five people, AGPL-3.0 at the core, and it has no hosted edition at all.</p>
+<h2 id="what-quotself-hostedquot-has-to-mean"><a class="anchor" href="#what-quotself-hostedquot-has-to-mean" aria-label="Link to this section"></a>What &quot;self-hosted&quot; has to mean</h2>
+<p>A review bot reads private code. With a hosted product the diff, and often a copy of the repository, sits on the vendor's servers. With a self-hosted one three things stay with you:</p>
+<ul>
+<li>the process that reads the pull request,</li>
+<li>the index it builds of your repositories,</li>
+<li>the database that keeps findings, settings and the audit log.</li>
+</ul>
+<p>In Celmis the only outbound calls are to the model provider the operator configures. There is no telemetry, and a licence is a signed token checked offline at start-up. If the model is also a server of yours, nothing leaves. That setup is covered in <a href="/ai-code-review-local-models/">AI code review with local models</a>.</p>
+<h2 id="seven-things-to-check-before-you-choose-one"><a class="anchor" href="#seven-things-to-check-before-you-choose-one" aria-label="Link to this section"></a>Seven things to check before you choose one</h2>
+<p>This is the list we would use on any product, ours included.</p>
+<ol>
+<li><strong>Is self-hosting sold to a team of your size?</strong> Several vendors offer it only as an enterprise option. Our <a href="/compare/">comparison page</a> read nine pricing pages on 20 December 2026. Two published a self-hosted price.</li>
+<li><strong>Whose model keys does it use?</strong> A self-hosted edition that still calls the vendor's account is half self-hosted. Celmis uses your key, and adds nothing to that bill.</li>
+<li><strong>Does it still need the vendor's service to start?</strong> Ask about licence checks and access keys. A Celmis licence is verified on your machine and works in a closed network.</li>
+<li><strong>What does it read besides the diff?</strong> A reviewer that sees only the diff cannot know who else depends on the changed code.</li>
+<li><strong>How does it stay quiet?</strong> Look for a severity floor and a per-review cap on comments. A tool that comments on everything gets muted.</li>
+<li><strong>Can it approve or merge on its own?</strong> Know the defaults before it has a token with write access.</li>
+<li><strong>Is there a public measurement?</strong> A benchmark position, with the method, is worth more than a claim.</li>
+</ol>
+<h2 id="install"><a class="anchor" href="#install" aria-label="Link to this section"></a>Install</h2>
+<p>You need Docker 24 or newer with Compose v2 and about 4 GB of free RAM. Postgres and Qdrant are bundled.</p>
+<pre><code class="language-bash">git clone https://github.com/Celmis-labs/Celmis.git celmis
+cd celmis
+./scripts/init-env.sh
+docker compose --env-file .env up -d
+docker compose ps
+</code></pre>
+<p><code>init-env.sh</code> writes <code>.env</code> and fills every secret. It is idempotent, so running it again after a pull fills only the new blanks. The first boot pulls three images and applies migrations, and <code>docker compose ps</code> shows when the services are healthy.</p>
+<p>Open <code>http://localhost</code>. Nothing is compiled on your machine. The three Celmis images are pulled for <code>linux/amd64</code> and <code>linux/arm64</code>. On a clean server this took 197 seconds from <code>git clone</code> to six healthy services. The full walk-through is in the <a href="/docs/guide/#quick-start">quick start</a>.</p>
+<h2 id="from-a-running-stack-to-the-first-review"><a class="anchor" href="#from-a-running-stack-to-the-first-review" aria-label="Link to this section"></a>From a running stack to the first review</h2>
+<ol>
+<li>Under <strong>Settings, LLM Setup</strong>, paste one provider key. It is encrypted before it reaches the database.</li>
+<li>Under <strong>Connections</strong>, add a GitHub, GitLab or Bitbucket token. Use a machine account. A personal token reaches every repository you can see.</li>
+<li>Under <strong>Repositories, Add</strong>, pick repositories or paste a clone URL. Indexing is queued and shown on the same page.</li>
+<li>Turn on auto-review for a repository and install its webhook from the Repositories page. Automatic install needs <code>PUBLIC_BASE_URL</code> set in <code>.env</code>. Without it you add the webhook by hand with the values the page shows.</li>
+</ol>
+<p>Before the reviewer comments in public, run it without posting:</p>
+<pre><code class="language-bash">docker compose exec api analyzer review &lt;provider&gt; &lt;repo&gt; &lt;pr&gt;
+</code></pre>
+<p><code>--post</code> publishes. The documented rollout advice is to dry-run a handful of pull requests, count the findings you would act on, and only then let it comment. The steps are in the <a href="/docs/guide/#connect-a-repository">guide</a>.</p>
+<h2 id="what-celmis-reads-beyond-the-diff"><a class="anchor" href="#what-celmis-reads-beyond-the-diff" aria-label="Link to this section"></a>What Celmis reads beyond the diff</h2>
+<p>Indexing builds a symbol graph with tree-sitter and no model. It also records, per repository, the HTTP routes it serves and calls and the packages it publishes and imports. This works for Python, TypeScript and JavaScript, Go and Java.</p>
+<p>When a pull request removes a route or a function, removes a parameter or makes one required, or changes a route's method or path, the review names the consumers in the workspace's other repositories, with file and line. Only strong links raise severity. A repository without these facts is reported as not checked, never as safe.</p>
+<p>These are links through contracts. They are not a graph of every function call across repositories.</p>
+<h2 id="the-number-we-publish"><a class="anchor" href="#the-number-we-publish" aria-label="Link to this section"></a>The number we publish</h2>
+<p>Celmis ranked 17th of 50 on the Martian Code Review Bench offline set, under all three judges. The run used <code>gemini-3.6-flash</code> and cost $0.118 per pull request. It was measured before the 2.3 and 3.x review changes and has not been re-run.</p>
+<p>That position is not flattering and it stays on the site. The set is isolated single-repository pull requests, so the cross-repository checks above contributed nothing to it. The table, and an audit of every finding scored false, are in <a href="/docs/guide/#results">Results</a>.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It has no cloud edition. If your code may leave your network, a hosted product is simpler to run.</li>
+<li>It does not merge. It opens pull requests and posts reviews. People merge.</li>
+<li>It does not approve by default. A review approves a clean pull request only when the repository turns on <code>approve_when_clean</code>.</li>
+<li>It is not a cluster product. The documented deployment is one machine under <code>docker compose</code>.</li>
+<li>It does not come with a model. You pay your provider, or run your own server.</li>
+<li>It does not promise response times. Support is best effort by email.</li>
+</ul>
+<h2 id="questions"><a class="anchor" href="#questions" aria-label="Link to this section"></a>Questions</h2>
+<h3 id="what-does-self-hosted-ai-code-review-cost"><a class="anchor" href="#what-does-self-hosted-ai-code-review-cost" aria-label="Link to this section"></a>What does self-hosted AI code review cost?</h3>
+<p>Celmis is free for up to five people. Above that, Team is $15 per seat a month for 6 to 50 seats and Business is $29 for 6 to 200, billed yearly, and model usage is extra. See <a href="/pricing/">pricing</a>.</p>
+<h3 id="does-the-code-leave-our-network"><a class="anchor" href="#does-the-code-leave-our-network" aria-label="Link to this section"></a>Does the code leave our network?</h3>
+<p>Only as far as the model you configure. With a hosted provider the diff goes to that provider, and with a local model server it goes nowhere.</p>
+<h3 id="which-code-hosts-does-it-work-with"><a class="anchor" href="#which-code-hosts-does-it-work-with" aria-label="Link to this section"></a>Which code hosts does it work with?</h3>
+<p>GitHub, GitLab including a self-managed instance, and Bitbucket. It reads repositories with a token and posts reviews to pull and merge requests.</p>
+<h3 id="can-coding-agents-use-the-same-index"><a class="anchor" href="#can-coding-agents-use-the-same-index" aria-label="Link to this section"></a>Can coding agents use the same index?</h3>
+<p>Yes, over one MCP endpoint under the same access rules as the web app. The <a href="/mcp/">MCP page</a> lists the clients and tools.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-quotself-hostedquot-has-to-mean">What &amp;quot;self-hosted&amp;quot; has to mean</a></li><li><a class="lvl2" href="#seven-things-to-check-before-you-choose-one">Seven things to check before you choose one</a></li><li><a class="lvl2" href="#install">Install</a></li><li><a class="lvl2" href="#from-a-running-stack-to-the-first-review">From a running stack to the first review</a></li><li><a class="lvl2" href="#what-celmis-reads-beyond-the-diff">What Celmis reads beyond the diff</a></li><li><a class="lvl2" href="#the-number-we-publish">The number we publish</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#questions">Questions</a></li><li><a class="lvl3" href="#what-does-self-hosted-ai-code-review-cost">What does self-hosted AI code review cost?</a></li><li><a class="lvl3" href="#does-the-code-leave-our-network">Does the code leave our network?</a></li><li><a class="lvl3" href="#which-code-hosts-does-it-work-with">Which code hosts does it work with?</a></li><li><a class="lvl3" href="#can-coding-agents-use-the-same-index">Can coding agents use the same index?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

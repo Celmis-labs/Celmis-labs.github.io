@@ -215,3 +215,23 @@ Everything in one file, with prices and the comparison: https://celmis.app/llms-
 - [About and contact](https://celmis.app/about/): who builds it, where to report a vulnerability
 - Source and full documentation: https://github.com/Celmis-labs/Celmis
 - Benchmark results and the audit: https://github.com/Celmis-labs/Celmis#results
+
+## Guides and comparisons
+
+Practical pages on self-hosted code review and code intelligence. Index: https://celmis.app/guides/
+
+- [Celmis as a self-hosted CodeRabbit alternative](https://celmis.app/coderabbit-alternative/): CodeRabbit offers self-hosting to Enterprise customers with 500 or more seats. Celmis is self-hosted on every plan and free for five people.
+- [A GitLab Duo alternative for self-managed GitLab](https://celmis.app/gitlab-duo-alternative/): What GitLab Duo code review needs on a self-managed GitLab, and how Celmis reviews merge requests there with your own or a local model. Free for five.
+- [An open-source, self-hosted Greptile alternative](https://celmis.app/greptile-alternative/): Greptile self-hosting is an Enterprise option licensed through sales. Celmis is AGPL-3.0, runs under docker compose and is free for five people.
+- [A self-hosted PR-Agent and Qodo Merge alternative](https://celmis.app/pr-agent-alternative/): PR-Agent is now a community project and Qodo Merge became Qodo. How self-hosted Celmis differs: one index for review, questions and dependency audit.
+- [An open-source, self-hosted Sourcegraph alternative](https://celmis.app/sourcegraph-alternative/): Sourcegraph Enterprise starts at $16,000 a year and its public repository is archived. Where open-source Celmis overlaps with it, and where it does not.
+- [AI code review for Bitbucket Cloud, self-hosted](https://celmis.app/ai-code-review-bitbucket/): Celmis reviews Bitbucket Cloud pull requests from your own server: API token scopes, polling without a webhook, events. Data Center is not supported.
+- [AI code review for self-managed GitLab](https://celmis.app/ai-code-review-gitlab-self-managed/): Set up AI code review on a self-managed GitLab with Celmis: token scopes, instance address, private CA, the merge request webhook and the limits.
+- [AI code review with local models: Ollama, vLLM, llama.cpp](https://celmis.app/ai-code-review-local-models/): Run AI code review on a model you host. How Celmis connects to Ollama, vLLM or llama.cpp, local embeddings, the egress switch and the honest limits.
+- [Air-gapped AI code review: what stays inside the network](https://celmis.app/air-gapped-ai-code-review/): What an air-gapped Celmis install needs: mirrored images, a local model and embedding server, the egress policy, and what does not work offline.
+- [Turn a monitoring alert into a fix pull request](https://celmis.app/alert-to-pull-request/): How a Grafana or JSON alert becomes a fix pull request in self-hosted Celmis: webhook, chat routing, an embedded session, and a person who merges.
+- [What is a code intelligence platform?](https://celmis.app/code-intelligence-platform/): A code intelligence platform indexes source code and answers questions from the index. What belongs in the category, and where self-hosted Celmis sits.
+- [Search and ask questions across multiple repositories](https://celmis.app/cross-repository-code-search/): How one self-hosted index answers questions across many repositories with file and line citations, and where contract links end and name matching begins.
+- [An MCP server for your codebase: context for coding agents](https://celmis.app/mcp-server-for-codebase/): What Claude Code, Cursor or Codex get from a self-hosted codebase MCP server: 64 tools, 47 read-only, browser sign-in, and how it differs from memory.
+- [Self-hosted AI code review: what to check before choosing](https://celmis.app/self-hosted-ai-code-review/): What self-hosted AI code review means, seven things to check before choosing a tool, and how Celmis runs it on one machine with your own model.
+- [Self-hosted SBOM generation and dependency audit (CycloneDX)](https://celmis.app/self-hosted-sbom-dependency-audit/): Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.

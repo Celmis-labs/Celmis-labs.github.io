@@ -88,6 +88,19 @@ WRITING = [
          date="2026-10-24"),
 ]
 
+# Guides and comparison pages: one markdown file in content/ and one small JSON file in
+# content/_meta/ each. They render through the same loop as the writing above, at a
+# top-level path, which is what puts them in the sitemap without a list to maintain.
+import json as _json_mod
+GUIDES = []
+for _f in sorted((pathlib.Path(__file__).parent / "content" / "_meta").glob("*.json")):
+    _m = _json_mod.loads(_f.read_text())
+    GUIDES.append(dict(slug=_m["slug"], path=_m.get("path") or _m["slug"],
+                       src="content/%s.md" % _m["slug"], title=_m["title"],
+                       blurb=_m["blurb"], date=_m["date"], crumb=_m.get("crumb", "Guides")))
+WRITING += GUIDES
+
+
 def slugify(text: str) -> str:
     """Match GitHub's heading anchors, so in-document links keep working."""
     s = re.sub(r"<[^>]+>", "", text).strip().lower()
@@ -187,6 +200,7 @@ FOOT = """<footer>
     </div>
     <nav>
       <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
       <a href="%s">Source</a>
       <a href="%s#results">Benchmark results</a>
       <a href="%s/blob/main/LICENSE">Licence</a>
@@ -429,7 +443,7 @@ def build():
                  _json(w["date"]), _json(w["date"]), SITE))
         content = """<main class="wrap">
   <div class="dochead">
-    <p class="crumbs"><a href="/">Celmis</a><span>/</span>Writing</p>
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span>{crumb}</p>
     <h1 class="docttl">{title}</h1>
     <p class="docsub">{blurb}</p>
     <p class="docmeta"><span>{date}</span></p>
@@ -442,11 +456,46 @@ def build():
     {toc}
   </div>
 </main>""".format(title=html.escape(w["title"]), blurb=html.escape(w["blurb"]),
-                  date=w["date"], body=body, toc=toc_html)
+                  date=w["date"], body=body, toc=toc_html,
+                  crumb=('<a href="/guides/">%s</a>' % html.escape(w["crumb"])
+                         if w.get("crumb") else "Writing"))
         page = out_root.joinpath(*seg.split("/")) / "index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_text(shell(w["title"] + " — Celmis", w["blurb"], canonical, ld, content))
         print("  %-40s %6d bytes" % (seg, len(body)))
+
+    if GUIDES:
+        groups = {}
+        for g in GUIDES:
+            groups.setdefault(g["crumb"], []).append(g)
+        sections = "".join(
+            '<h2 style="margin-top:44px">%s</h2><ul class="doccards">%s</ul>' % (
+                html.escape(name),
+                "".join('<li><a href="/%s/"><span class="t">%s <span class="arw">→</span></span>'
+                        '<p>%s</p></a></li>' % (g["path"], html.escape(g["title"]),
+                                                html.escape(g["blurb"])) for g in items))
+            for name, items in groups.items())
+        hub = """<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span>Guides</p>
+    <h1 class="docttl">Guides and comparisons</h1>
+    <p class="docsub">Practical pages on running code review and code intelligence on your
+      own servers: setup by forge and by model, what the category covers, and how Celmis
+      compares with the products people name when they look for an alternative.</p>
+  </div>
+  <section style="border-top:0;padding-top:0">%s</section>
+</main>""" % sections
+        ld_hub = ('<script type="application/ld+json">{"@context":"https://schema.org",'
+                  '"@type":"CollectionPage","name":"Celmis guides and comparisons",'
+                  '"url":"%s/guides/","inLanguage":"en",'
+                  '"publisher":{"@type":"Organization","name":"Celmis Labs","url":"%s/"}}</script>'
+                  % (SITE, SITE))
+        (out_root / "guides").mkdir(exist_ok=True)
+        (out_root / "guides" / "index.html").write_text(shell(
+            "Guides and comparisons — Celmis",
+            "Guides to self-hosted AI code review and code intelligence: setup for GitLab, "
+            "Bitbucket and local models, and comparisons with the alternatives.",
+            SITE + "/guides/", ld_hub, hub))
 
     cards = "".join(
         '<li><a href="/docs/{slug}/"><span class="t">{title} <span class="arw">→</span></span>'

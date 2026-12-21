@@ -1,0 +1,8 @@
+{
+ "slug": "mcp-server-for-codebase",
+ "path": "mcp-server-for-codebase",
+ "title": "An MCP server for your codebase: context for coding agents",
+ "blurb": "What Claude Code, Cursor or Codex get from a self-hosted codebase MCP server: 64 tools, 47 read-only, browser sign-in, and how it differs from memory.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

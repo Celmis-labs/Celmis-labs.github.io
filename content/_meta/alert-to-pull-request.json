@@ -1,0 +1,8 @@
+{
+ "slug": "alert-to-pull-request",
+ "path": "alert-to-pull-request",
+ "title": "Turn a monitoring alert into a fix pull request",
+ "blurb": "How a Grafana or JSON alert becomes a fix pull request in self-hosted Celmis: webhook, chat routing, an embedded session, and a person who merges.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

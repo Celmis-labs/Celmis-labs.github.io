@@ -1,0 +1,8 @@
+{
+ "slug": "self-hosted-sbom-dependency-audit",
+ "path": "self-hosted-sbom-dependency-audit",
+ "title": "Self-hosted SBOM generation and dependency audit (CycloneDX)",
+ "blurb": "Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

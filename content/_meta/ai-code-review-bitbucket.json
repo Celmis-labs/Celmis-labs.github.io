@@ -1,0 +1,8 @@
+{
+ "slug": "ai-code-review-bitbucket",
+ "path": "ai-code-review-bitbucket",
+ "title": "AI code review for Bitbucket Cloud, self-hosted",
+ "blurb": "Celmis reviews Bitbucket Cloud pull requests from your own server: API token scopes, polling without a webhook, events. Data Center is not supported.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

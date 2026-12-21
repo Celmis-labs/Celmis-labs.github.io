@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An open-source, self-hosted Sourcegraph alternative — Celmis</title>
+<meta name="description" content="Sourcegraph Enterprise starts at $16,000 a year and its public repository is archived. Where open-source Celmis overlaps with it, and where it does not.">
+<link rel="canonical" href="https://celmis.app/sourcegraph-alternative/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An open-source, self-hosted Sourcegraph alternative — Celmis">
+<meta property="og:description" content="Sourcegraph Enterprise starts at $16,000 a year and its public repository is archived. Where open-source Celmis overlaps with it, and where it does not.">
+<meta property="og:url" content="https://celmis.app/sourcegraph-alternative/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"An open-source, self-hosted Sourcegraph alternative","description":"Sourcegraph Enterprise starts at $16,000 a year and its public repository is archived. Where open-source Celmis overlaps with it, and where it does not.","url":"https://celmis.app/sourcegraph-alternative/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Compare</a></p>
+    <h1 class="docttl">An open-source, self-hosted Sourcegraph alternative</h1>
+    <p class="docsub">Sourcegraph Enterprise starts at $16,000 a year and its public repository is archived. Where open-source Celmis overlaps with it, and where it does not.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Sourcegraph is no longer developed in the open, and its only published plan is Enterprise, starting at $16,000 a year. Celmis is an open-source, self-hosted tool that overlaps with part of it: one index of all your repositories, with search, symbol lookup and cited answers across them. It is not a replacement for Sourcegraph's code search on a very large codebase, and this page says where the line falls.</p>
+<p>What follows about Sourcegraph is paraphrased from its pricing page, documentation and public repository as read on 21 December 2026.</p>
+<h2 id="what-changed-at-sourcegraph"><a class="anchor" href="#what-changed-at-sourcegraph" aria-label="Link to this section"></a>What changed at Sourcegraph</h2>
+<p>The repository <code>sourcegraph/sourcegraph-public-snapshot</code> on GitHub was archived on 30 September 2024. Its README says Sourcegraph moved to a private monorepo and that the snapshot is a copy from just before the move. It also says the repository holds primarily non-OSS-licensed files and points to the last commit made under the Apache licence.</p>
+<p>The pricing page lists one plan, Enterprise, starting at $16K as a minimum annual contract that scales with team size. It includes code search and navigation, Deep Search, Batch Changes, Insights and monitoring, an MCP server, API and CLI. Deployment is single-tenant cloud or self-hosted. The self-hosting documentation lists Docker Compose, Kubernetes and a single-node deployment, on Enterprise plans.</p>
+<h2 id="sourcegraph-and-celmis-compared"><a class="anchor" href="#sourcegraph-and-celmis-compared" aria-label="Link to this section"></a>Sourcegraph and Celmis compared</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Sourcegraph</th>
+<th>Celmis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main job</td>
+<td>Code search and navigation across an organisation's code</td>
+<td>One index for questions, review, dependency audit and fixes</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Private monorepo. The public snapshot is archived</td>
+<td>Public repository, AGPL-3.0 core</td>
+</tr>
+<tr>
+<td>Entry price</td>
+<td>From $16,000 a year, minimum annual contract</td>
+<td>$0 for up to 5 people. Team from $1,080 a year</td>
+</tr>
+<tr>
+<td>Self-hosted</td>
+<td>Yes, on Enterprise. Docker Compose, Kubernetes or single node</td>
+<td>Yes, the only way it runs. <code>docker compose</code> on one machine</td>
+</tr>
+<tr>
+<td>Hosted</td>
+<td>Single-tenant cloud</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Code hosts</td>
+<td>GitHub, GitLab, Bitbucket Cloud and Server, Azure DevOps, Gerrit, AWS CodeCommit, other Git hosts, Perforce, Plastic SCM</td>
+<td>GitHub, GitLab, Bitbucket</td>
+</tr>
+<tr>
+<td>Cross-repository references</td>
+<td>Precise navigation by symbol identity from uploaded SCIP indexes</td>
+<td>Contracts (HTTP routes and packages) used in review. Other lookups match by name</td>
+</tr>
+<tr>
+<td>Large-scale changes</td>
+<td>Batch Changes</td>
+<td>No equivalent. Fixes are single pull requests</td>
+</tr>
+<tr>
+<td>MCP for coding agents</td>
+<td>Yes</td>
+<td>Yes, 64 tools on one endpoint</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-celmis-covers"><a class="anchor" href="#what-celmis-covers" aria-label="Link to this section"></a>What Celmis covers</h2>
+<p>Celmis reads a team's repositories once and keeps a symbol graph of them, built with tree-sitter and no model, in 24 languages. On top of that index:</p>
+<ul>
+<li><strong>Search and reading.</strong> <code>find</code> ranks symbols, <code>outline</code> shows a file, <code>read_symbol</code> returns one body, <code>refs</code> lists callers and <code>grep</code> finds literals and config keys. Search and <code>grep</code> cover every readable repository, 41 per call with a cursor.</li>
+<li><strong>Questions.</strong> An answer spans repositories and carries a file and line citation for each claim.</li>
+<li><strong>Pull-request review</strong> on GitHub, GitLab and Bitbucket, which names the consumers in other repositories when a route or a function they depend on is removed or changed.</li>
+<li><strong>Dependency audit</strong> with a CycloneDX SBOM.</li>
+<li><strong>The same index over <a href="/mcp/">MCP</a></strong>, so an agent in Claude Code, Cursor or Codex reads it under the same access rules.</li>
+</ul>
+<h2 id="what-celmis-does-not-cover"><a class="anchor" href="#what-celmis-does-not-cover" aria-label="Link to this section"></a>What Celmis does not cover</h2>
+<p>This is the part to read before you replace anything.</p>
+<p>Sourcegraph's precise code navigation connects definitions and references by symbol identity. It can tell two methods with the same name apart, and it follows indexed dependencies across repositories when the indexes carry compatible package identities and versions. Celmis does not do that across repositories. Its <code>refs</code> and <code>find_consumers</code> tools match by name outside the repository and label the result as heuristic. Its strong cross-repository links come from contracts only: HTTP routes served and called, packages published and imported, in Python, TypeScript and JavaScript, Go and Java. Those links are used in review.</p>
+<p>Celmis has nothing like Batch Changes. It can open a fix as a pull request from an alert or a dependency finding, one at a time, and a person merges it. It does not run a change across hundreds of repositories and track it.</p>
+<p>Celmis has no code insights dashboards and no code monitoring.</p>
+<p>Celmis runs on one machine. One installation is documented as running with 39 repositories. Nothing in its documentation speaks to thousands.</p>
+<h2 id="where-sourcegraph-is-the-better-choice"><a class="anchor" href="#where-sourcegraph-is-the-better-choice" aria-label="Link to this section"></a>Where Sourcegraph is the better choice</h2>
+<ul>
+<li><strong>Search is the job.</strong> If engineers spend their day in code search across a large estate, Sourcegraph is built for that. Celmis is not a search engine first.</li>
+<li><strong>You need exact references.</strong> Go to definition and find references by symbol identity, across repositories, need SCIP indexes. Celmis offers name matching there.</li>
+<li><strong>You run changes across many repositories.</strong> Batch Changes exists for it.</li>
+<li><strong>Your code is in Gerrit, Azure DevOps, Perforce or Plastic SCM.</strong> Sourcegraph lists them. Celmis does not.</li>
+<li><strong>You want a managed single-tenant cloud.</strong> Celmis has no hosted edition.</li>
+<li><strong>You want a vendor and an enterprise contract.</strong> Celmis support is best effort by email.</li>
+</ul>
+<h2 id="when-celmis-is-the-wrong-choice"><a class="anchor" href="#when-celmis-is-the-wrong-choice" aria-label="Link to this section"></a>When Celmis is the wrong choice</h2>
+<ul>
+<li>You have a large monorepo or thousands of repositories and need fast search over all of them.</li>
+<li>You need compiler-accurate cross-repository navigation.</li>
+<li>You need a hosted service.</li>
+<li>Your budget and scale already justify a $16,000 minimum, and search is what you are buying.</li>
+</ul>
+<p>Celmis fits a different case: a small team that owns several services, must keep the code on its own servers, and wants questions, review and a dependency audit over one index instead of a search product alone. On review quality its public record is modest: 17th of 50 on the Martian Code Review Bench offline set, which our site calls not flattering. Sourcegraph has no row in that set.</p>
+<h2 id="price"><a class="anchor" href="#price" aria-label="Link to this section"></a>Price</h2>
+<p>The free edition admits five people. Above that, Team is $15 a seat a month for 6 to 50 seats and Business is $29 for 6 to 200, billed yearly, with model usage paid to your own provider. The numbers are on the <a href="/pricing/">pricing page</a>, and the <a href="/compare/">comparison page</a> lists Sourcegraph's minimum next to other vendors.</p>
+<h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
+<p>The <a href="/docs/guide/">guide</a> covers the install and the first indexed repository. On a clean server the measured time from <code>git clone</code> to six healthy services was 197 seconds.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 21 December 2026.</p>
+<ul>
+<li>Sourcegraph pricing: https://sourcegraph.com/pricing</li>
+<li>Sourcegraph self-hosted documentation: https://sourcegraph.com/docs/self-hosted</li>
+<li>Sourcegraph code hosts: https://sourcegraph.com/docs/admin/code_hosts</li>
+<li>Sourcegraph precise code navigation: https://sourcegraph.com/docs/code-search/code-navigation/precise_code_navigation</li>
+<li>Sourcegraph public snapshot repository: https://github.com/sourcegraph/sourcegraph-public-snapshot</li>
+<li>Celmis source: https://github.com/Celmis-labs/Celmis</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-changed-at-sourcegraph">What changed at Sourcegraph</a></li><li><a class="lvl2" href="#sourcegraph-and-celmis-compared">Sourcegraph and Celmis compared</a></li><li><a class="lvl2" href="#what-celmis-covers">What Celmis covers</a></li><li><a class="lvl2" href="#what-celmis-does-not-cover">What Celmis does not cover</a></li><li><a class="lvl2" href="#where-sourcegraph-is-the-better-choice">Where Sourcegraph is the better choice</a></li><li><a class="lvl2" href="#when-celmis-is-the-wrong-choice">When Celmis is the wrong choice</a></li><li><a class="lvl2" href="#price">Price</a></li><li><a class="lvl2" href="#try-it">Try it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

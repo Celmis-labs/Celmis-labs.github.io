@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A GitLab Duo alternative for self-managed GitLab — Celmis</title>
+<meta name="description" content="What GitLab Duo code review needs on a self-managed GitLab, and how Celmis reviews merge requests there with your own or a local model. Free for five.">
+<link rel="canonical" href="https://celmis.app/gitlab-duo-alternative/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A GitLab Duo alternative for self-managed GitLab — Celmis">
+<meta property="og:description" content="What GitLab Duo code review needs on a self-managed GitLab, and how Celmis reviews merge requests there with your own or a local model. Free for five.">
+<meta property="og:url" content="https://celmis.app/gitlab-duo-alternative/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A GitLab Duo alternative for self-managed GitLab","description":"What GitLab Duo code review needs on a self-managed GitLab, and how Celmis reviews merge requests there with your own or a local model. Free for five.","url":"https://celmis.app/gitlab-duo-alternative/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Compare</a></p>
+    <h1 class="docttl">A GitLab Duo alternative for self-managed GitLab</h1>
+    <p class="docsub">What GitLab Duo code review needs on a self-managed GitLab, and how Celmis reviews merge requests there with your own or a local model. Free for five.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>For a self-managed GitLab, GitLab's documentation lists Duo's merge request review under the Premium and Ultimate tiers, paid for with a Duo Enterprise seat or with GitLab Credits. Celmis is a separate self-hosted service that connects to a self-managed GitLab with a token, posts reviews to merge requests and uses your own model provider or a local model. It is free for five people. If you already pay for Duo and all your code lives in GitLab, Duo is the more direct route, and its public benchmark result is higher than ours.</p>
+<p>The GitLab facts below are paraphrased from GitLab's pricing page and documentation as read on 21 December 2026.</p>
+<h2 id="how-duo-reviews-a-merge-request"><a class="anchor" href="#how-duo-reviews-a-merge-request" aria-label="Link to this section"></a>How Duo reviews a merge request</h2>
+<p>GitLab's documentation describes two review features.</p>
+<p><strong>GitLab Duo Code Review</strong> is the single-pass one. It requires the GitLab Duo Enterprise add-on, a seat-based add-on for Premium or Ultimate that is bought through GitLab's sales team.</p>
+<p><strong>Code Review Flow</strong> is the agentic one, part of the Duo Agent Platform. It needs no add-on and is billed in GitLab Credits to the user who requests the review. It became generally available in GitLab 18.8 and is offered on GitLab.com, Self-Managed and Dedicated. The documentation lists the Free tier for GitLab.com only.</p>
+<p>A review starts when someone assigns <code>@GitLabDuo</code> as a reviewer or mentions it. Custom instructions live in an <code>mr-review-instructions.yaml</code> file. A Standard review can read files and search code in other projects that Duo can access when the change depends on them.</p>
+<p>The pricing page lists Premium at $29 a user a month, billed annually, for Self-Managed too. Ultimate is priced by sales. A credit is $1 at list rate.</p>
+<h2 id="running-duo-on-your-own-models"><a class="anchor" href="#running-duo-on-your-own-models" aria-label="Link to this section"></a>Running Duo on your own models</h2>
+<p>GitLab Duo Self-Hosted lets a self-managed instance run its own AI gateway and its own models, so prompts and responses stay in your network. It needs Premium or Ultimate. The documentation ties it to the Duo Enterprise add-on with seat-based pricing. The Agent Platform variant is billed by usage with an online licence, where only billing metadata goes to GitLab, or under an agreement with an offline licence.</p>
+<p>Supported model families include Claude, GPT, Llama 3, Mistral and Qwen, served through platforms such as vLLM, AWS Bedrock and Azure OpenAI. Any model behind an OpenAI-compatible endpoint is accepted as a beta. The Code Review Flow page adds one caution: GitLab has not tested Standard reviews with self-hosted models.</p>
+<h2 id="the-two-side-by-side"><a class="anchor" href="#the-two-side-by-side" aria-label="Link to this section"></a>The two side by side</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>GitLab Duo on Self-Managed</th>
+<th>Celmis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where it lives</td>
+<td>Inside GitLab</td>
+<td>A separate service beside it, under <code>docker compose</code></td>
+</tr>
+<tr>
+<td>What you need first</td>
+<td>A tier that includes it, listed as Premium or Ultimate, then a Duo Enterprise seat or GitLab Credits</td>
+<td>A GitLab token and a model key or local model</td>
+</tr>
+<tr>
+<td>Published price</td>
+<td>Premium $29 a user a month. Credits $1 each at list. Duo Enterprise and Ultimate through sales</td>
+<td>$0 up to 5 people. $15 or $29 a seat a month above that, billed yearly</td>
+</tr>
+<tr>
+<td>Forges</td>
+<td>GitLab</td>
+<td>GitHub, GitLab, Bitbucket</td>
+</tr>
+<tr>
+<td>Own models</td>
+<td>Yes, with Duo Self-Hosted and its own AI gateway</td>
+<td>Yes, in every plan. Ollama, vLLM, llama.cpp or a cloud provider</td>
+</tr>
+<tr>
+<td>Offline</td>
+<td>Offline licence, by agreement</td>
+<td>Licence is a signed token checked offline. No telemetry</td>
+</tr>
+<tr>
+<td>Other repositories in review</td>
+<td>Standard reviews can read other projects Duo can access</td>
+<td>Consumers found through recorded routes and packages</td>
+</tr>
+<tr>
+<td>Beyond review</td>
+<td>Code Suggestions, Agentic Chat and other Duo features in GitLab</td>
+<td>Questions across repositories, dependency audit with an SBOM, fix merge requests, MCP server</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-celmis-adds-next-to-gitlab"><a class="anchor" href="#what-celmis-adds-next-to-gitlab" aria-label="Link to this section"></a>What Celmis adds next to GitLab</h2>
+<p>Celmis indexes every repository you connect into one symbol graph, built with tree-sitter and no model. For each repository it records the HTTP routes it serves and calls and the packages it publishes and imports, in Python, TypeScript and JavaScript, Go and Java. When a merge request removes a route, changes its method or path, or makes a parameter required, the review names every consumer in the workspace's other repositories with file and line. An opt-in commit status, <code>celmis/breaking-change</code>, fails when strong consumers exist. This covers contracts. It is not a graph of every function call.</p>
+<p>The index does not stop at GitLab. A team with some services in GitLab and others in GitHub or Bitbucket gets one index over all of them, and the same questions, review and dependency audit everywhere.</p>
+<p>Coding agents read that index over <a href="/mcp/">MCP</a>.</p>
+<p>Review comments stay below a threshold you set. Findings under the repository's comment level never reach the merge request, and a review approves only when the repository turns on <code>approve_when_clean</code>. Celmis opens merge requests for fixes. It never merges one.</p>
+<h2 id="where-gitlab-duo-is-the-better-choice"><a class="anchor" href="#where-gitlab-duo-is-the-better-choice" aria-label="Link to this section"></a>Where GitLab Duo is the better choice</h2>
+<ul>
+<li><strong>Everything is in GitLab and you already pay for Duo.</strong> Then review is a reviewer assignment away, with no second system to install, secure and upgrade.</li>
+<li><strong>You want one vendor.</strong> Duo comes with GitLab's support and contract. Celmis is a small project with best-effort email support.</li>
+<li><strong>You want AI in the editor and the pipeline too.</strong> Duo includes Code Suggestions and chat. Celmis has no code completion.</li>
+<li><strong>Benchmark position matters to you.</strong> Celmis is 17th of 50 on the Martian Code Review Bench offline set, which our own site calls not flattering. Martian's published evaluations include a GitLab row you can compare it with.</li>
+<li><strong>You need a formal offline licence agreement</strong> with the forge vendor itself.</li>
+</ul>
+<h2 id="when-celmis-is-the-wrong-choice"><a class="anchor" href="#when-celmis-is-the-wrong-choice" aria-label="Link to this section"></a>When Celmis is the wrong choice</h2>
+<ul>
+<li>You want fewer systems, not one more. Celmis is six services to keep running, with Postgres and Qdrant bundled.</li>
+<li>You need code completion or an assistant inside the GitLab interface.</li>
+<li>You are on GitLab.com and happy there. Celmis has no hosted edition, so you would run a server only for this.</li>
+<li>You need guaranteed support response times.</li>
+</ul>
+<h2 id="cost"><a class="anchor" href="#cost" aria-label="Link to this section"></a>Cost</h2>
+<p>Ten people on the Team plan pay $1,800 a year, plus their own model costs. Details are on the <a href="/pricing/">pricing page</a>, and the <a href="/compare/">comparison page</a> covers other self-hosted review products.</p>
+<h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
+<p>The <a href="/docs/guide/">guide</a> explains the install and how to add a GitLab connection with a token. Point it at one project and request a review on a real merge request.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 21 December 2026.</p>
+<ul>
+<li>GitLab pricing: https://about.gitlab.com/pricing/</li>
+<li>GitLab Duo in merge requests: https://docs.gitlab.com/user/project/merge_requests/duo_in_merge_requests/</li>
+<li>Code Review Flow: https://docs.gitlab.com/user/duo_agent_platform/flows/foundational_flows/code_review/</li>
+<li>GitLab Duo Self-Hosted: https://docs.gitlab.com/administration/gitlab_duo_self_hosted/</li>
+<li>Supported models: https://docs.gitlab.com/administration/gitlab_duo_self_hosted/supported_models_and_hardware_requirements/</li>
+<li>GitLab Duo add-ons: https://docs.gitlab.com/subscriptions/subscription-add-ons/</li>
+<li>Martian Code Review Bench, offline results: https://github.com/withmartian/code-review-benchmark</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#how-duo-reviews-a-merge-request">How Duo reviews a merge request</a></li><li><a class="lvl2" href="#running-duo-on-your-own-models">Running Duo on your own models</a></li><li><a class="lvl2" href="#the-two-side-by-side">The two side by side</a></li><li><a class="lvl2" href="#what-celmis-adds-next-to-gitlab">What Celmis adds next to GitLab</a></li><li><a class="lvl2" href="#where-gitlab-duo-is-the-better-choice">Where GitLab Duo is the better choice</a></li><li><a class="lvl2" href="#when-celmis-is-the-wrong-choice">When Celmis is the wrong choice</a></li><li><a class="lvl2" href="#cost">Cost</a></li><li><a class="lvl2" href="#try-it">Try it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

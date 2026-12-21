@@ -1,0 +1,8 @@
+{
+ "slug": "cross-repository-code-search",
+ "path": "cross-repository-code-search",
+ "title": "Search and ask questions across multiple repositories",
+ "blurb": "How one self-hosted index answers questions across many repositories with file and line citations, and where contract links end and name matching begins.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}
