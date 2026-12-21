@@ -1,0 +1,8 @@
+{
+ "slug": "graphite-alternative",
+ "path": "graphite-alternative",
+ "title": "A self-hosted alternative to Graphite AI review",
+ "blurb": "Graphite documents no self-hosted deployment. Celmis runs AI review on your own server with your model keys, without stacking or a merge queue.",
+ "date": "2026-12-21",
+ "crumb": "Compare"
+}

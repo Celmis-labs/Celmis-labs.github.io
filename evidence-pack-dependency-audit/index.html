@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A verifiable evidence pack for a dependency audit — Celmis</title>
+<meta name="description" content="What is in a Celmis evidence pack, the offline verifier and its exit codes, and the limit: hashes prove consistency unless the manifest hash is published.">
+<link rel="canonical" href="https://celmis.app/evidence-pack-dependency-audit/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A verifiable evidence pack for a dependency audit — Celmis">
+<meta property="og:description" content="What is in a Celmis evidence pack, the offline verifier and its exit codes, and the limit: hashes prove consistency unless the manifest hash is published.">
+<meta property="og:url" content="https://celmis.app/evidence-pack-dependency-audit/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A verifiable evidence pack for a dependency audit","description":"What is in a Celmis evidence pack, the offline verifier and its exit codes, and the limit: hashes prove consistency unless the manifest hash is published.","url":"https://celmis.app/evidence-pack-dependency-audit/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">A verifiable evidence pack for a dependency audit</h1>
+    <p class="docsub">What is in a Celmis evidence pack, the offline verifier and its exit codes, and the limit: hashes prove consistency unless the manifest hash is published.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>A verifiable evidence pack for a dependency audit is an archive of the audit's results plus a manifest of sha256 hashes, checked by a tool the recipient runs themselves. Celmis exports one per audit run and publishes the verifier as a separate package with no dependencies. The hashes prove the archive is internally consistent. Proof that it is the archive you exported needs one more step, which this page walks through from both sides.</p>
+<p>How the audit and the SBOM are produced is on the page about <a href="/self-hosted-sbom-dependency-audit/">self-hosted SBOM and dependency audit</a>. This page is about handing the result to somebody who does not trust you yet.</p>
+<h2 id="what-is-in-the-pack"><a class="anchor" href="#what-is-in-the-pack" aria-label="Link to this section"></a>What is in the pack</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sbom/&lt;repo&gt;.cdx.json</code></td>
+<td>One CycloneDX 1.5 inventory per repository</td>
+</tr>
+<tr>
+<td><code>findings.json</code></td>
+<td>Every vulnerability, with severity and fixed version</td>
+</tr>
+<tr>
+<td><code>timeline.jsonl</code></td>
+<td>When each audit run happened and what it found</td>
+</tr>
+<tr>
+<td><code>summary.md</code></td>
+<td>The cover sheet for a human reader</td>
+</tr>
+<tr>
+<td><code>MANIFEST.json</code></td>
+<td>A sha256 for every file above</td>
+</tr>
+</tbody>
+</table></div>
+<p>The manifest also carries <code>product</code>, <code>generated_at</code>, <code>run_id</code>, <code>algorithm</code>, <code>files</code> and a format version.</p>
+<p>Packs are built deterministically: fixed archive timestamps, sorted entries, sorted-key JSON. Two exports of the same audit run produce identical bytes.</p>
+<h2 id="the-senders-side-export-and-publish-one-number"><a class="anchor" href="#the-senders-side-export-and-publish-one-number" aria-label="Link to this section"></a>The sender's side: export and publish one number</h2>
+<p>Export the pack from a running installation:</p>
+<pre><code class="language-text">GET /api/deps/{run_id}/evidence
+</code></pre>
+<p>The response carries a header, <code>X-Celmis-Manifest-SHA256</code>. It is the sha256 of <code>MANIFEST.json</code> itself, and it is also written to the log.</p>
+<p>Publish that value somewhere the pack is not: the audit ticket, a release note, the email that says the pack is coming. Do not put it only next to the zip. A hash that travels with the file it describes proves nothing.</p>
+<h2 id="the-recipients-side-verify-offline"><a class="anchor" href="#the-recipients-side-verify-offline" aria-label="Link to this section"></a>The recipient's side: verify offline</h2>
+<p>The verifier runs on any Python from 3.9, offline, on a machine that has never run Celmis:</p>
+<pre><code class="language-bash">pip install celmis
+celmis verify --manifest-sha256 &lt;hash&gt; pack.zip
+</code></pre>
+<p>All the commands:</p>
+<pre><code class="language-text">celmis verify pack.zip            # exit 0 if intact, 1 if not, 2 on a usage error
+celmis verify --manifest-sha256 HEX pack.zip   # closes the chain; see above
+celmis verify --json pack.zip     # machine-readable, for a CI step
+celmis show pack.zip              # print the manifest
+celmis show --summary pack.zip    # print summary.md from inside the pack
+celmis --version
+</code></pre>
+<p><code>celmis verify</code> recomputes the sha256 of every file the manifest lists and reports three kinds of problem, one per line and by file name:</p>
+<ul>
+<li>a file listed in the manifest that is absent from the archive;</li>
+<li>a file whose recomputed sha256 does not match;</li>
+<li>a file present in the archive that the manifest does not vouch for.</li>
+</ul>
+<p>The third matters as much as the second. An added file is content nobody signed.</p>
+<p>Run without <code>--manifest-sha256</code>, the command prints the manifest's hash and says it checked internal consistency only.</p>
+<h2 id="exit-codes-and-why-there-are-three"><a class="anchor" href="#exit-codes-and-why-there-are-three" aria-label="Link to this section"></a>Exit codes, and why there are three</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Intact</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Checked, and problems were found</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Could not check</td>
+</tr>
+</tbody>
+</table></div>
+<p>The split between 1 and 2 is deliberate. Exit 1 says &quot;I checked and it is wrong&quot;. Exit 2 says &quot;I could not check&quot;. An archive that cannot be read is a 2. So is a <code>--manifest-sha256</code> value that is not 64 hex characters.</p>
+<p>A hash that lost characters to a line wrap is a typing mistake. Reported as a mismatch, it would tell somebody their pack was altered.</p>
+<p>A pack made by a newer Celmis than the verifier is handled the same way. The manifest declares its format version, and the verifier answers &quot;upgrade the verifier&quot;, not &quot;this has been altered&quot;. Those are opposite answers, and the second is an accusation.</p>
+<p>For a CI step, <code>--json</code> prints <code>ok</code>, <code>problems</code>, <code>files</code>, <code>run_id</code>, <code>generated_at</code>, <code>algorithm</code>, <code>manifest_version</code>, <code>manifest_sha256</code> and <code>manifest_sha256_checked</code>.</p>
+<h2 id="the-honest-limit"><a class="anchor" href="#the-honest-limit" aria-label="Link to this section"></a>The honest limit</h2>
+<p><code>MANIFEST.json</code> records a hash for every other file and none for itself, because a file cannot contain its own hash. So <code>celmis verify</code> on its own catches a truncated download, a byte flipped in transit, and a file swapped or added by somebody who did not know the format.</p>
+<p>It is not proof against forgery. Open the zip, edit a file, write its new sha256 into the manifest, repack: that passes. This was demonstrated against a real pack before the documentation was corrected. The edited archive verified as OK and exited 0.</p>
+<p>The unforgeability lives in the second channel, not in the archive. With the manifest's hash from a route the sender of the file does not control, the manifest fixes every file and you fix the manifest. Without it, a green result means &quot;consistent&quot; and nothing more. The longer argument, in the context of the EU Cyber Resilience Act, is on <a href="/cra/">our page about the CRA</a>.</p>
+<h2 id="checking-the-checker"><a class="anchor" href="#checking-the-checker" aria-label="Link to this section"></a>Checking the checker</h2>
+<p>An auditor runs this tool on a laptop, on a file that arrived by email, from a party they are checking because they do not trust them.</p>
+<ul>
+<li><strong>No dependencies.</strong> It uses only <code>hashlib</code>, <code>io</code>, <code>json</code> and <code>zipfile</code> from the standard library, and opens no socket.</li>
+<li><strong>Size limits.</strong> A zip declares each member's size before you read it. The verifier refuses an archive over 256 MiB, one member over 32 MiB, and more than 64 MiB uncompressed in total. A real pack is kilobytes. Members are hashed a megabyte at a time, and a stream that outgrows its own declared size is refused.</li>
+<li><strong>Its own hashes are published elsewhere.</strong> Every published file's sha256 is recorded in <code>packaging/pypi/DIGESTS.md</code> in the git repository, not only on the package index that serves the files. That is the same argument the tool makes about a manifest, applied to itself.</li>
+</ul>
+<p>You are also not required to use the tool. The manifest is plain JSON and sha256 is sha256.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not sign the pack. Authenticity rests on publishing the manifest hash by a separate route.</li>
+<li>It does not prove the audit was complete. Coverage, meaning which auditor produced each result and what went unchecked, is a property of the audit, described on the <a href="/self-hosted-sbom-dependency-audit/">SBOM page</a>.</li>
+<li>It does not state that any obligation is satisfied. A pack is a record of what an audit run found and when. It is not a compliance certificate, and Celmis does not claim regulatory compliance for anyone.</li>
+<li>It does not install the platform. <code>pip install celmis</code> gives you the verifier only.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="does-a-green-celmis-verify-mean-the-pack-is-genuine"><a class="anchor" href="#does-a-green-celmis-verify-mean-the-pack-is-genuine" aria-label="Link to this section"></a>Does a green <code>celmis verify</code> mean the pack is genuine?</h3>
+<p>Only when you passed <code>--manifest-sha256</code> with a value obtained separately from the pack. Without it the result means the archive is internally consistent.</p>
+<h3 id="where-does-the-manifest-hash-come-from"><a class="anchor" href="#where-does-the-manifest-hash-come-from" aria-label="Link to this section"></a>Where does the manifest hash come from?</h3>
+<p>From the <code>X-Celmis-Manifest-SHA256</code> response header of the export, which is also logged. The sender publishes it where the pack is not.</p>
+<h3 id="is-the-evidence-pack-part-of-the-free-edition"><a class="anchor" href="#is-the-evidence-pack-part-of-the-free-edition" aria-label="Link to this section"></a>Is the evidence pack part of the free edition?</h3>
+<p>Yes. The dependency audit and its exports are in the free edition for up to five people, and they need no model key. Plans are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Installation of the platform is in the <a href="/docs/guide/#quick-start">guide</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-is-in-the-pack">What is in the pack</a></li><li><a class="lvl2" href="#the-senders-side-export-and-publish-one-number">The sender&#x27;s side: export and publish one number</a></li><li><a class="lvl2" href="#the-recipients-side-verify-offline">The recipient&#x27;s side: verify offline</a></li><li><a class="lvl2" href="#exit-codes-and-why-there-are-three">Exit codes, and why there are three</a></li><li><a class="lvl2" href="#the-honest-limit">The honest limit</a></li><li><a class="lvl2" href="#checking-the-checker">Checking the checker</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-a-green-celmis-verify-mean-the-pack-is-genuine">Does a green celmis verify mean the pack is genuine?</a></li><li><a class="lvl3" href="#where-does-the-manifest-hash-come-from">Where does the manifest hash come from?</a></li><li><a class="lvl3" href="#is-the-evidence-pack-part-of-the-free-edition">Is the evidence pack part of the free edition?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

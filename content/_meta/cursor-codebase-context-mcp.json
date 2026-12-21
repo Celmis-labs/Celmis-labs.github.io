@@ -1,0 +1,8 @@
+{
+ "slug": "cursor-codebase-context-mcp",
+ "path": "cursor-codebase-context-mcp",
+ "title": "Give Cursor context about all your repositories over MCP",
+ "blurb": "Connect Cursor to a self-hosted index of every repository: add the MCP server by address, or install the plugin package with skills, hooks and a subagent.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

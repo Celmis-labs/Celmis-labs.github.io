@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detect breaking API changes across repositories in pull requests — Celmis</title>
+<meta name="description" content="How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.">
+<link rel="canonical" href="https://celmis.app/breaking-change-detection-across-repositories/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Detect breaking API changes across repositories in pull requests — Celmis">
+<meta property="og:description" content="How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.">
+<meta property="og:url" content="https://celmis.app/breaking-change-detection-across-repositories/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Detect breaking API changes across repositories in pull requests","description":"How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.","url":"https://celmis.app/breaking-change-detection-across-repositories/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Detect breaking API changes across repositories in pull requests</h1>
+    <p class="docsub">How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>To detect a breaking API change across repositories in a pull request, the reviewer has to know who consumes the thing being changed, and that knowledge has to exist before the pull request is opened. Celmis records it at indexing time as contract facts, then compares the old and the new definition during review and names the consumers in the workspace's other repositories with file and line. An opt-in commit status, <code>celmis/breaking-change</code>, can hold the merge.</p>
+<h2 id="what-is-recorded-at-indexing-time"><a class="anchor" href="#what-is-recorded-at-indexing-time" aria-label="Link to this section"></a>What is recorded at indexing time</h2>
+<p>For every repository, indexing writes four kinds of fact next to the symbol graph. No model takes part.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Read from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routes the repository serves</td>
+<td>FastAPI, Flask, Starlette, Express and Fastify, Next.js <code>app/**/route.ts</code> and <code>pages/api</code>, Go <code>net/http</code>, gin, chi, echo, Spring <code>@*Mapping</code></td>
+</tr>
+<tr>
+<td>HTTP calls it makes</td>
+<td>httpx, requests, aiohttp, fetch, axios, Go <code>http.*</code>, RestTemplate, WebClient</td>
+</tr>
+<tr>
+<td>Packages it publishes</td>
+<td>pyproject, package.json, go.mod, Maven</td>
+</tr>
+<tr>
+<td>External packages it imports</td>
+<td>the import, plus the calls of the imported names</td>
+</tr>
+</tbody>
+</table></div>
+<p>That covers Python, TypeScript and JavaScript, Go and Java. At review time only repositories of the same workspace are consulted. In <code>multi_tenant</code> mode nothing of another workspace is even loaded.</p>
+<p>A repository indexed before release 3.1.19 has no such facts. Nothing reindexes it automatically. Use &quot;Index all&quot; or the reindex job, and incremental sync keeps the facts current afterwards.</p>
+<h2 id="what-counts-as-breaking"><a class="anchor" href="#what-counts-as-breaking" aria-label="Link to this section"></a>What counts as breaking</h2>
+<p>The check pairs the old and the new definition, from the base and head file contents, or from the diff when those are not available. It flags:</p>
+<ul>
+<li>a removed public function, class, method or route;</li>
+<li>a removed parameter;</li>
+<li>a newly required parameter;</li>
+<li>reordered positional parameters;</li>
+<li>in Python, a renamed parameter, because callers pass keywords;</li>
+<li>a route whose method or path changed.</li>
+</ul>
+<p>It does not flag a change of the body only, a new optional parameter, a private name, or a symbol moved to another file that the same pull request changes.</p>
+<h2 id="strong-and-weak-links"><a class="anchor" href="#strong-and-weak-links" aria-label="Link to this section"></a>Strong and weak links</h2>
+<p>Each link gets a strength, and the strength decides what happens next.</p>
+<p><strong>Routes.</strong> A call consumes a route when the method and the path are compatible. <code>{id}</code>, <code>:id</code>, <code>&lt;int:id&gt;</code> and <code>*</code> are treated as the same wildcard. The link is strong when the called host belongs to the owning repository: a compose service built from it, a host named like it, a <code>BILLING_URL</code> style variable, or an entry in <code>IMPACT_HOST_MAP</code>. A matching path alone is weak. So is a call that carries a prefix the route does not.</p>
+<p><strong>Packages.</strong> A repository consumes a symbol when it imports the package that publishes the symbol's file. The link is strong when the importing file calls the changed name and the imported module is the one that defines it. A Python package <code>__init__</code> that re-exports the name counts. A JavaScript subpath or a Go package path must name the file or its directory. An import of the same package through another module is weak.</p>
+<p>A call whose path has no literal segment, such as <code>f&quot;{BASE}/{endpoint}&quot;</code>, is never strong.</p>
+<p>Severity follows strong consumers only: one is a warning, two or more an error, five or more critical. Weak links are informational and never notify.</p>
+<p>When your hosts do not reveal the repository, tell Celmis which host is which service in <code>.env</code>:</p>
+<pre><code class="language-bash"># JSON, host to repository slug
+IMPACT_HOST_MAP={&quot;api.example.com&quot;: &quot;billing-service&quot;}
+</code></pre>
+<h2 id="turn-on-the-merge-gate"><a class="anchor" href="#turn-on-the-merge-gate" aria-label="Link to this section"></a>Turn on the merge gate</h2>
+<p>The check runs as part of the review. The gate is a separate switch, <code>breaking_change_gate</code>, and it is off everywhere by default. Turn it on for one repository on its review page, or for all of them on the workspace defaults page. The field has the same name in the API.</p>
+<p>With the gate on, the review sets a commit status on the head of the pull request:</p>
+<pre><code class="language-text">celmis/breaking-change   failure   a contract change has strong consumers
+celmis/breaking-change   success   otherwise
+</code></pre>
+<p>Then make it required on the code host:</p>
+<ul>
+<li><strong>GitHub.</strong> Settings, Branches, the rule for the target branch, &quot;Require status checks to pass&quot;, add <code>celmis/breaking-change</code>.</li>
+<li><strong>GitLab.</strong> The status appears on the merge request, but GitLab has no branch rule that requires an arbitrary commit status. Use &quot;Pipelines must succeed&quot; only if the status is part of your pipeline, or an external status check (Ultimate) that reads it. Otherwise it is advisory.</li>
+<li><strong>Bitbucket Cloud.</strong> Repository settings, Branch restrictions, &quot;Check last commit for at least 1 successful build&quot;.</li>
+</ul>
+<p>The token that posts comments must also be allowed to write commit statuses. If it is not, the review says so and carries on.</p>
+<h2 id="what-quotnot-checkedquot-means"><a class="anchor" href="#what-quotnot-checkedquot-means" aria-label="Link to this section"></a>What &quot;not checked&quot; means</h2>
+<p>A lookup can fail to cover a repository for four reasons: it has no recorded facts yet, the lookup failed, the files were compared from the diff alone, or the changed repository itself is not indexed.</p>
+<p>Celmis does not report those as &quot;no consumers&quot;. The review carries an informational finding that says how many repositories were not checked, and the status description reads:</p>
+<pre><code class="language-text">Contract change found; N repositories not checked
+</code></pre>
+<p>The status is still <strong>success</strong> in that case. A required check that stayed red on an old index would block every merge. Strong consumers still fail it. And when the check could not finish at all, no status is written, so a required check stays pending instead of showing a verdict nobody reached.</p>
+<p>Read a green status with a &quot;not checked&quot; description as a prompt to reindex, not as proof.</p>
+<p>Two smaller checks run beside it. The review flags values the change removes that other repositories still hardcode, and deploy files that point at the changed repository.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not follow every function call between repositories. The links are contracts: HTTP routes and packages. The documentation lists no other kind.</li>
+<li>It does not resolve fully dynamic URLs. A path built only from variables is never a strong link.</li>
+<li>It does not look outside the workspace. A consumer in another company, or in a repository you did not connect, is invisible.</li>
+<li>It does not use this logic for questions. In the chat and over MCP, lookups across repositories match names, which is a heuristic, and the answer says so. See <a href="/cross-repository-code-search/">cross-repository code search</a>.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="does-the-breaking-change-check-use-a-language-model"><a class="anchor" href="#does-the-breaking-change-check-use-a-language-model" aria-label="Link to this section"></a>Does the breaking-change check use a language model?</h3>
+<p>Consumers come from facts recorded at indexing time, not from a model and not from a same-name search. The check compares definitions and matches routes to calls and packages to imports.</p>
+<h3 id="can-it-block-a-merge-on-gitlab"><a class="anchor" href="#can-it-block-a-merge-on-gitlab" aria-label="Link to this section"></a>Can it block a merge on GitLab?</h3>
+<p>Not by a branch rule, because GitLab cannot require an arbitrary commit status. The status is shown on the merge request and is advisory unless your pipeline or an external status check reads it.</p>
+<h3 id="why-is-the-status-green-when-repositories-were-not-checked"><a class="anchor" href="#why-is-the-status-green-when-repositories-were-not-checked" aria-label="Link to this section"></a>Why is the status green when repositories were not checked?</h3>
+<p>Because a required check that fails on a stale index would block every merge. The description says how many repositories were not checked, and strong consumers still turn it red.</p>
+<p>The review settings are described in the <a href="/docs/guide/">guide</a>, the wider review setup in <a href="/self-hosted-ai-code-review/">self-hosted AI code review</a>, and plans on the <a href="/pricing/">pricing page</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-is-recorded-at-indexing-time">What is recorded at indexing time</a></li><li><a class="lvl2" href="#what-counts-as-breaking">What counts as breaking</a></li><li><a class="lvl2" href="#strong-and-weak-links">Strong and weak links</a></li><li><a class="lvl2" href="#turn-on-the-merge-gate">Turn on the merge gate</a></li><li><a class="lvl2" href="#what-quotnot-checkedquot-means">What &amp;quot;not checked&amp;quot; means</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-the-breaking-change-check-use-a-language-model">Does the breaking-change check use a language model?</a></li><li><a class="lvl3" href="#can-it-block-a-merge-on-gitlab">Can it block a merge on GitLab?</a></li><li><a class="lvl3" href="#why-is-the-status-green-when-repositories-were-not-checked">Why is the status green when repositories were not checked?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

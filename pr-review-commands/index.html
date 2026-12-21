@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commands for talking to an AI reviewer in a pull request — Celmis</title>
+<meta name="description" content="Every @celmis command for a pull request: start a review, force one, teach a rule, check a Jira task, ask a question, and how GitHub, GitLab, Bitbucket differ.">
+<link rel="canonical" href="https://celmis.app/pr-review-commands/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Commands for talking to an AI reviewer in a pull request — Celmis">
+<meta property="og:description" content="Every @celmis command for a pull request: start a review, force one, teach a rule, check a Jira task, ask a question, and how GitHub, GitLab, Bitbucket differ.">
+<meta property="og:url" content="https://celmis.app/pr-review-commands/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Commands for talking to an AI reviewer in a pull request","description":"Every @celmis command for a pull request: start a review, force one, teach a rule, check a Jira task, ask a question, and how GitHub, GitLab, Bitbucket differ.","url":"https://celmis.app/pr-review-commands/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Commands for talking to an AI reviewer in a pull request</h1>
+    <p class="docsub">Every @celmis command for a pull request: start a review, force one, teach a rule, check a Jira task, ask a question, and how GitHub, GitLab, Bitbucket differ.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>You talk to the Celmis reviewer by writing a comment in the pull request that starts with its handle, <code>@celmis</code>. Seven forms are documented: help, two ways to start a review, a forced review, a rule to remember, a check against a Jira task, and a plain question. They work the same on GitHub, GitLab and Bitbucket Cloud, as long as the repository's webhook delivers comment events.</p>
+<h2 id="every-command"><a class="anchor" href="#every-command" aria-label="Link to this section"></a>Every command</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Comment</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@celmis help</code> (or just <code>@celmis</code>)</td>
+<td>Lists the commands</td>
+</tr>
+<tr>
+<td><code>@celmis start-review</code></td>
+<td>Reviews what is new since the last review, the whole pull request on the first one, and resumes a paused pull request</td>
+</tr>
+<tr>
+<td><code>@celmis review</code></td>
+<td>The same as <code>start-review</code></td>
+</tr>
+<tr>
+<td><code>@celmis review --force</code></td>
+<td>Reads the whole pull request again, ignoring what was already reviewed</td>
+</tr>
+<tr>
+<td><code>@celmis remember: &lt;rule&gt;</code></td>
+<td>Teaches the reviewers a rule for this repository</td>
+</tr>
+<tr>
+<td><code>@celmis -v business-logic PROJ-123</code></td>
+<td>Checks the change against a Jira task, by key or by a link to it</td>
+</tr>
+<tr>
+<td><code>@celmis &lt;anything else&gt;</code></td>
+<td>A question about the change, answered in the same thread</td>
+</tr>
+</tbody>
+</table></div>
+<p>The handle can be changed with <code>REVIEW_BOT_HANDLE</code>. The alias <code>/celmis</code> is always accepted too.</p>
+<p>A command word counts as a command only when nothing but recognised flags follows it on the line. So this is a question, not a review request:</p>
+<pre><code class="language-text">@celmis review this function for races
+</code></pre>
+<p>Fenced code, inline code and quoted lines are never read. A comment that quotes the help text does not run it.</p>
+<h2 id="flags-worth-knowing"><a class="anchor" href="#flags-worth-knowing" aria-label="Link to this section"></a>Flags worth knowing</h2>
+<p><strong><code>review --force</code></strong> skips the draft, title and cadence gates, and also the target-branch gate and the &quot;no new commits&quot; check. It never skips the enabled switch, the size limit, or the check that the pull request has a diff to read. Forced reviews have a small hourly budget of their own.</p>
+<p><strong><code>remember:</code></strong> takes a scope:</p>
+<pre><code class="language-text">@celmis remember: money is integer cents
+@celmis remember --dir=src/api: handlers are async
+@celmis remember --org: every API is versioned
+</code></pre>
+<p>The flag goes before the colon. <code>--org</code> makes the rule workspace-wide. <code>--dir=src/api</code> limits it to a directory. <code>--dir</code> alone, written on a line of a file, takes that file's directory.</p>
+<p>A rule is active at once only when a trusted person wrote it: the owner of the provider token, or a name on <code>memory_trusted_commenters</code>. Anything else is stored as pending and waits for approval on the Memories page. This is a defence against text a stranger can put in a comment.</p>
+<p>There is no <code>@celmis pause</code> command. Pausing is a button on the pull-requests page, and <code>@celmis start-review</code> resumes.</p>
+<h2 id="questions"><a class="anchor" href="#questions" aria-label="Link to this section"></a>Questions</h2>
+<p>Text after the handle that is not a command word is answered by the model. The model sees the comment, the replies under it, the diff of the file the comment is anchored on (or a digest of the whole change for a comment elsewhere) and the team's memories.</p>
+<p>The pull request's text and the code are fenced as untrusted data. The answer is cleaned before posting: no images, no raw HTML, no live @-mentions. A bare &quot;thanks&quot; is a reaction, not a model call.</p>
+<p>Spend is booked under the <code>pr_chat</code> surface on the Usage page.</p>
+<h2 id="replies-in-a-findings-thread"><a class="anchor" href="#replies-in-a-findings-thread" aria-label="Link to this section"></a>Replies in a finding's thread</h2>
+<p>A reply under one of the reviewer's own comments is feedback first and a question second. These teach the reviewer:</p>
+<ul>
+<li>a thumb;</li>
+<li><code>@celmis dismiss</code>;</li>
+<li>a short &quot;false positive&quot; or &quot;by design&quot;, which are dismissals;</li>
+<li>&quot;useful&quot; or &quot;good catch&quot;, which are confirmations.</li>
+</ul>
+<p>A correction in longer words is read by one cheap model call. A question in that thread, with or without the handle, goes on to the chat.</p>
+<p>How dismissals turn into a quieter reviewer is covered in <a href="/reduce-ai-code-review-noise/">how to reduce AI code review noise</a>.</p>
+<h2 id="differences-between-github-gitlab-and-bitbucket"><a class="anchor" href="#differences-between-github-gitlab-and-bitbucket" aria-label="Link to this section"></a>Differences between GitHub, GitLab and Bitbucket</h2>
+<p>The commands are identical. Three things differ.</p>
+<p><strong>Webhook events.</strong> Comment commands need comment events on top of the pull-request events:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Events</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub</td>
+<td><code>issue_comment</code>, <code>pull_request_review_comment</code>, <code>pull_request_review_thread</code></td>
+</tr>
+<tr>
+<td>GitLab</td>
+<td>Note events (<code>note_events</code>)</td>
+</tr>
+<tr>
+<td>Bitbucket Cloud</td>
+<td><code>pullrequest:comment_created</code>, <code>pullrequest:comment_updated</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where the answer lands.</strong> The reply is a thread reply on GitHub and GitLab and a child comment on Bitbucket.</p>
+<p><strong>Thumbs.</strong> A thumb reaction on a comment is read as feedback at the next review of the same pull request. This is not available on Bitbucket. A reply in the thread works everywhere.</p>
+<p>A webhook installed by an earlier version does not deliver comments. The Repositories page marks it &quot;needs repair&quot;, and one admin-only button re-subscribes all of them:</p>
+<pre><code class="language-text">POST /api/repos/webhooks/repair-outdated
+</code></pre>
+<h2 id="who-may-command-the-reviewer"><a class="anchor" href="#who-may-command-the-reviewer" aria-label="Link to this section"></a>Who may command the reviewer</h2>
+<p>The setting is <code>command_permission</code>, inherited repository over workspace over built-in.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repo_access</code> (built-in)</td>
+<td>On a private repository, whoever can comment. On a public one, an owner, member or collaborator, a person with write access, or a participant of the pull request</td>
+</tr>
+<tr>
+<td><code>participants</code></td>
+<td>The author, reviewers and assignees of the pull request only</td>
+</tr>
+<tr>
+<td><code>anyone</code></td>
+<td>Whoever can comment</td>
+</tr>
+</tbody>
+</table></div>
+<p>A provider that cannot tell never grants more than the participants rule does. The same rule decides whose thumbs-down and resolved threads count as feedback.</p>
+<p>Two more switches sit next to it. <code>commands_enabled</code> off means the handle is ignored altogether. <code>chat_enabled</code> off means questions are not answered.</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-label="Link to this section"></a>Limits</h2>
+<p>Every command is recorded in a ledger. A redelivered or edited comment runs once. Two hourly limits apply:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Built-in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command_replies_per_pr_per_hour</code></td>
+<td>20</td>
+</tr>
+<tr>
+<td><code>commands_per_actor_per_hour</code></td>
+<td>30</td>
+</tr>
+</tbody>
+</table></div>
+<p>A refusal is announced once per window. A refused command from a stranger does not use up the pull request's budget.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not merge, close or rebase a pull request. No documented command does.</li>
+<li>It does not read commands inside code blocks, inline code or quoted lines.</li>
+<li>It does not answer itself. A comment with one of its markers, or from a bot account, is its own.</li>
+<li>It does not accept a stranger's <code>remember:</code> as an active rule. It waits as pending.</li>
+<li>It does not approve because somebody asked. A review approves a clean pull request only when the repository turns on <code>approve_when_clean</code>.</li>
+<li>It does not write to Jira. See <a href="/jira-context-for-code-review/">Jira context for code review</a>.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="what-if-celmis-is-a-real-user-on-our-github"><a class="anchor" href="#what-if-celmis-is-a-real-user-on-our-github" aria-label="Link to this section"></a>What if <code>@celmis</code> is a real user on our GitHub?</h3>
+<p>Use the alias <code>/celmis</code>, which is always accepted, or set another handle with <code>REVIEW_BOT_HANDLE</code>.</p>
+<h3 id="why-did-my-command-do-nothing"><a class="anchor" href="#why-did-my-command-do-nothing" aria-label="Link to this section"></a>Why did my command do nothing?</h3>
+<p>The usual cause is a webhook without comment events, which the Repositories page marks &quot;needs repair&quot;. The others are <code>commands_enabled</code> being off, the hourly limit, or a <code>command_permission</code> rule that excludes you.</p>
+<h3 id="does-a-question-cost-money"><a class="anchor" href="#does-a-question-cost-money" aria-label="Link to this section"></a>Does a question cost money?</h3>
+<p>Yes, one model call on your own provider, booked under <code>pr_chat</code>. A bare &quot;thanks&quot; costs nothing.</p>
+<p>The settings behind these commands are in the <a href="/docs/guide/#talking-to-the-reviewer-and-what-it-learns">guide</a>. Host-specific setup is on the <a href="/ai-code-review-gitlab-self-managed/">GitLab</a> and <a href="/ai-code-review-bitbucket/">Bitbucket</a> pages, and the wider picture in <a href="/self-hosted-ai-code-review/">self-hosted AI code review</a>. More pages like this are under <a href="/guides/">guides</a>. Plans are on the <a href="/pricing/">pricing page</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#every-command">Every command</a></li><li><a class="lvl2" href="#flags-worth-knowing">Flags worth knowing</a></li><li><a class="lvl2" href="#questions">Questions</a></li><li><a class="lvl2" href="#replies-in-a-findings-thread">Replies in a finding&#x27;s thread</a></li><li><a class="lvl2" href="#differences-between-github-gitlab-and-bitbucket">Differences between GitHub, GitLab and Bitbucket</a></li><li><a class="lvl2" href="#who-may-command-the-reviewer">Who may command the reviewer</a></li><li><a class="lvl2" href="#limits">Limits</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#what-if-celmis-is-a-real-user-on-our-github">What if @celmis is a real user on our GitHub?</a></li><li><a class="lvl3" href="#why-did-my-command-do-nothing">Why did my command do nothing?</a></li><li><a class="lvl3" href="#does-a-question-cost-money">Does a question cost money?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

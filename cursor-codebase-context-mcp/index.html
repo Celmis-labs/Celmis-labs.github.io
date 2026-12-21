@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give Cursor context about all your repositories over MCP — Celmis</title>
+<meta name="description" content="Connect Cursor to a self-hosted index of every repository: add the MCP server by address, or install the plugin package with skills, hooks and a subagent.">
+<link rel="canonical" href="https://celmis.app/cursor-codebase-context-mcp/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Give Cursor context about all your repositories over MCP — Celmis">
+<meta property="og:description" content="Connect Cursor to a self-hosted index of every repository: add the MCP server by address, or install the plugin package with skills, hooks and a subagent.">
+<meta property="og:url" content="https://celmis.app/cursor-codebase-context-mcp/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Give Cursor context about all your repositories over MCP","description":"Connect Cursor to a self-hosted index of every repository: add the MCP server by address, or install the plugin package with skills, hooks and a subagent.","url":"https://celmis.app/cursor-codebase-context-mcp/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Give Cursor context about all your repositories over MCP</h1>
+    <p class="docsub">Connect Cursor to a self-hosted index of every repository: add the MCP server by address, or install the plugin package with skills, hooks and a subagent.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Cursor indexes the folder you have open. To give its agent context about every repository your team has, add a remote MCP server that answers from an index of all of them. Celmis is such a server, run on your own machine: Cursor connects with the address alone and signs in through the browser, and an optional plugin package adds skills, hooks and a read-only subagent.</p>
+<h2 id="option-1-add-the-server-by-address"><a class="anchor" href="#option-1-add-the-server-by-address" aria-label="Link to this section"></a>Option 1: add the server by address</h2>
+<p>Any client with remote (HTTP) MCP support can connect with the address. The generic entry from the Celmis documentation is:</p>
+<pre><code class="language-json">{&quot;mcpServers&quot;: {&quot;celmis&quot;: {&quot;url&quot;: &quot;https://celmis.example.com/backend/mcp/&quot;}}}
+</code></pre>
+<p>The address is shown in the web app under Settings, MCP. The file and field names depend on the client, so put the entry where Cursor's own MCP settings expect it.</p>
+<p>Cursor connects with OAuth (authorization code with PKCE) in the browser. You sign in to Celmis as usual, pick a workspace and press Allow. The client gets an access token for one hour and a refresh token that rotates on every use.</p>
+<h2 id="option-2-the-cursor-plugin-package"><a class="anchor" href="#option-2-the-cursor-plugin-package" aria-label="Link to this section"></a>Option 2: the Cursor plugin package</h2>
+<p>Every running Celmis serves a plugin package built for its own address. No sign-in is needed to download it, because the zip holds only public content and the server's address, never a token.</p>
+<pre><code class="language-text">https://celmis.example.com/backend/client-plugins/cursor.zip
+</code></pre>
+<p>The server refuses to build a package for an address that is not https. It can also be built from a clone of the product repository with <code>packaging/build_plugins.py</code>.</p>
+<p>The package comes as a marketplace folder, <code>celmis-marketplace/</code>, with the plugin in <code>plugins/celmis-code/</code>. In Cursor a plugin comes from a marketplace, which is a Git repository holding <code>.cursor-plugin/marketplace.json</code>. So the steps are:</p>
+<ol>
+<li>Unzip the package.</li>
+<li>Put the <code>celmis-marketplace/</code> folder at the root of a repository your team controls. It holds your server's address and nothing secret. Keep the repository private if the address is not public.</li>
+<li>Import it, or add it as a team marketplace.</li>
+<li>Install <code>celmis-code</code>.</li>
+</ol>
+<p>Installing a plugin from a local folder is unconfirmed. The Celmis documentation says so because Cursor's plugin reference does not describe it. These client facts were read in the published documentation on 9 December 2026.</p>
+<h2 id="what-the-cursor-package-contains"><a class="anchor" href="#what-the-cursor-package-contains" aria-label="Link to this section"></a>What the Cursor package contains</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>In the Cursor package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manifest</td>
+<td><code>.cursor-plugin/plugin.json</code></td>
+</tr>
+<tr>
+<td>Skills <code>celmis-search</code> and <code>celmis-docs</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>MCP server <code>celmis</code> (<code>mcp.json</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hooks (<code>hooks/hooks.json</code>, <code>hooks/celmis_hook.py</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Subagent <code>celmis-explore</code></td>
+<td>yes, <code>readonly: true</code></td>
+</tr>
+<tr>
+<td>Marketplace file</td>
+<td><code>.cursor-plugin/marketplace.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>No package has a token, a header or an auth setting.</p>
+<p>The hooks are one script, standard library only. It always exits 0 and prints nothing when anything goes wrong, because a hook must never be the reason a session stops. In Cursor it does three things:</p>
+<ul>
+<li><strong>Session start.</strong> One note as <code>additional_context</code>: the tools, how to sign in, which checkout this is.</li>
+<li><strong>Before a search.</strong> On <code>Grep</code> and <code>Shell</code>, a one-time nudge when the search looks like a symbol lookup. It is sent as the <code>agent_message</code> of an allow answer, which never blocks. Cursor treats a permission hook with no answer as a block, so the hook always answers.</li>
+<li><strong>After a Celmis tool.</strong> The dirty-guard. It reads the <code>idx:</code> line and the hits of an answer and, when the answer is about the repository you have open, names the hit files that differ locally, so the agent reads them from disk.</li>
+</ul>
+<h2 id="what-does-not-port-from-the-claude-code-plugin"><a class="anchor" href="#what-does-not-port-from-the-claude-code-plugin" aria-label="Link to this section"></a>What does not port from the Claude Code plugin</h2>
+<p>Cursor's subagent has no tool list, only <code>readonly: true</code>. It inherits the MCP tools of the session, so it can call any tool the session can, though it cannot write.</p>
+<p>Cursor has no plugin options. The Claude Code plugin warns when its server address is not set. The Cursor package cannot know that, so its start-up note names the tools and says how to sign in if they are missing.</p>
+<h2 id="what-cursors-agent-can-ask"><a class="anchor" href="#what-cursors-agent-can-ask" aria-label="Link to this section"></a>What Cursor's agent can ask</h2>
+<p>The skills teach one order of work:</p>
+<pre><code class="language-text">repos -&gt; find -&gt; outline -&gt; read_symbol -&gt; refs
+</code></pre>
+<p><code>repos</code> lists what you can read and how fresh each index is. <code>find</code> locates a symbol across repositories. <code>outline</code> shows a file. <code>read_symbol</code> returns one body. <code>refs</code> returns callers, callees or importers. Beside them sit <code>grep</code> for literals and config keys, <code>map</code> for layout, <code>howto</code> for &quot;do it like service X&quot;, and <code>brief</code> then <code>skills</code> at the start of a task for the workspace's own checklists and API examples.</p>
+<p>Every answer starts with the commit it describes:</p>
+<pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
+</code></pre>
+<p>Line numbers refer to that revision. <code>STALE</code> means the remote has moved on since the index was built.</p>
+<p>One call searches at most 41 repositories and pages through the rest with a cursor. The complete tool list is on the <a href="/mcp/">MCP page</a>, and the reasoning behind a codebase server is in <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
+<h2 id="if-the-browser-says-the-connection-is-not-allowed"><a class="anchor" href="#if-the-browser-says-the-connection-is-not-allowed" aria-label="Link to this section"></a>If the browser says the connection is not allowed</h2>
+<p>Browser sign-in follows the same gate as self-service tokens. It opens for a person when one of these is true:</p>
+<ul>
+<li><code>CELMIS_MCP_SELF_SERVICE</code> is on;</li>
+<li>a superadmin issued a grant for that person;</li>
+<li>the person may issue tokens.</li>
+</ul>
+<p>Otherwise the consent page tells you to ask an administrator. A client whose administrator turned browser connections off needs a token in the client's own MCP settings. A superadmin issues one per person, with an explicit list of repositories:</p>
+<pre><code class="language-bash">docker compose exec api analyzer mcp issue-token \
+  --user dev@example.com --workspace acme --repos 'acme/shop-*' --days 30
+</code></pre>
+<p>Connections you approved are listed in the web app under Settings, MCP, Connected apps, each with a Revoke button.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not replace Cursor's own index of the open folder. For files you are editing, local search is right, and the dirty-guard says so.</li>
+<li>It does not resolve calls between repositories. Across repositories <code>refs</code> is a word search, stopped at 20 repositories, and the answer says it is a heuristic. Contract links are used in <a href="/breaking-change-detection-across-repositories/">pull-request review</a>.</li>
+<li>It does not give the agent more than you have. A repository you may not read is absent in every tool.</li>
+<li>It does not run in a vendor's cloud. There is no hosted edition. The server runs under <code>docker compose</code> on one machine of yours, and only <code>ask</code> calls the model provider you configured.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="is-there-a-one-click-install-for-cursor"><a class="anchor" href="#is-there-a-one-click-install-for-cursor" aria-label="Link to this section"></a>Is there a one-click install for Cursor?</h3>
+<p>Not in the documentation we can stand behind. A Cursor plugin comes from a marketplace repository, and installing from a local folder is unconfirmed, so the reliable short path is adding the server by address.</p>
+<h3 id="does-the-plugin-contain-my-token"><a class="anchor" href="#does-the-plugin-contain-my-token" aria-label="Link to this section"></a>Does the plugin contain my token?</h3>
+<p>No. No package has a token, a header or an auth setting, and the zip can be downloaded without signing in.</p>
+<h3 id="what-does-this-cost"><a class="anchor" href="#what-does-this-cost" aria-label="Link to this section"></a>What does this cost?</h3>
+<p>Celmis is free for up to five people, MCP server included. Above that, Team is $15 and Business $29 per seat a month, billed yearly, on the <a href="/pricing/">pricing page</a>.</p>
+<p>To install the server, start with the <a href="/docs/guide/#quick-start">guide</a>. The same setup for <a href="/claude-code-codebase-context-mcp/">Claude Code</a> and <a href="/codex-codebase-context-mcp/">Codex</a> has its own page. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#option-1-add-the-server-by-address">Option 1: add the server by address</a></li><li><a class="lvl2" href="#option-2-the-cursor-plugin-package">Option 2: the Cursor plugin package</a></li><li><a class="lvl2" href="#what-the-cursor-package-contains">What the Cursor package contains</a></li><li><a class="lvl2" href="#what-does-not-port-from-the-claude-code-plugin">What does not port from the Claude Code plugin</a></li><li><a class="lvl2" href="#what-cursors-agent-can-ask">What Cursor&#x27;s agent can ask</a></li><li><a class="lvl2" href="#if-the-browser-says-the-connection-is-not-allowed">If the browser says the connection is not allowed</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#is-there-a-one-click-install-for-cursor">Is there a one-click install for Cursor?</a></li><li><a class="lvl3" href="#does-the-plugin-contain-my-token">Does the plugin contain my token?</a></li><li><a class="lvl3" href="#what-does-this-cost">What does this cost?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

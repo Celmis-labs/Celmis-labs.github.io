@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Use Jira issues as context in AI code review — Celmis</title>
+<meta name="description" content="How Celmis reads the Jira task a pull request names and checks the change against its acceptance criteria. Read-only: nothing is ever written to Jira.">
+<link rel="canonical" href="https://celmis.app/jira-context-for-code-review/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use Jira issues as context in AI code review — Celmis">
+<meta property="og:description" content="How Celmis reads the Jira task a pull request names and checks the change against its acceptance criteria. Read-only: nothing is ever written to Jira.">
+<meta property="og:url" content="https://celmis.app/jira-context-for-code-review/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Use Jira issues as context in AI code review","description":"How Celmis reads the Jira task a pull request names and checks the change against its acceptance criteria. Read-only: nothing is ever written to Jira.","url":"https://celmis.app/jira-context-for-code-review/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Use Jira issues as context in AI code review</h1>
+    <p class="docsub">How Celmis reads the Jira task a pull request names and checks the change against its acceptance criteria. Read-only: nothing is ever written to Jira.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>A code reviewer that reads only the diff can say whether the code is correct. It cannot say whether the code does what was asked. Celmis closes that gap by reading the Jira task a pull request names and checking the change against its acceptance criteria, one by one. It only reads Jira: it never writes a comment, a transition or a field.</p>
+<h2 id="connect-a-jira-site"><a class="anchor" href="#connect-a-jira-site" aria-label="Link to this section"></a>Connect a Jira site</h2>
+<p>Connecting and removing a Jira credential is for workspace admins and owners. On the Connections page choose Jira and give:</p>
+<ul>
+<li>the site URL, for example <code>https://acme.atlassian.net</code>;</li>
+<li>the Atlassian account e-mail and an API token for it.</li>
+</ul>
+<p>The credential is verified when it is saved, by a read of the account and the visible projects. The token is stored encrypted and is never returned by any endpoint. The connection list says only that a credential exists and which account it belongs to.</p>
+<p>The client is built to be dull. It is read-only. It follows no redirects, because a redirect means the site URL is wrong, and following it is how a token would leave its host. It can reach only the connection's own host. Every failure is turned into a sentence that names the host and the status, never the token.</p>
+<h2 id="how-a-pull-request-names-its-task"><a class="anchor" href="#how-a-pull-request-names-its-task" aria-label="Link to this section"></a>How a pull request names its task</h2>
+<p>A task key looks like <code>PROJ-123</code>. Celmis looks for it in this order:</p>
+<ol>
+<li>the title;</li>
+<li>the branch name;</li>
+<li>the description;</li>
+<li>the commit messages.</li>
+</ol>
+<p>It reads at most three tasks. Keys such as <code>UTF-8</code> or <code>SHA-256</code> are not taken for projects. A key counts when its project is allow-listed in <code>task_project_keys</code>, or when the connected site confirms the project exists. A browse link counts only when it is on the connection's own host.</p>
+<h2 id="the-requirements-check"><a class="anchor" href="#the-requirements-check" aria-label="Link to this section"></a>The requirements check</h2>
+<p>Acceptance criteria are numbered AC1, AC2 and so on, from a list in the task or from a custom field you name. After a review that read them, the closing comment can carry a checklist:</p>
+<pre><code class="language-text">### Requirements check: PROJ-123 Export the report as CSV (In Review)
+- met   AC1 The export has a header row (src/export.py:41)
+- part  AC2 Amounts use two decimals: partly met
+- miss  AC3 An empty report downloads an empty file: not implemented
+- ?     AC4 The file opens in Excel: could not be judged
+</code></pre>
+<p>There are three modes, set by <code>requirements_check_mode</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What happens</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>off</code></td>
+<td>No checklist</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>findings</code></td>
+<td>A criterion is marked only when the business-logic agent cited it. The others read &quot;no gap reported&quot;</td>
+<td>nothing extra</td>
+</tr>
+<tr>
+<td><code>checklist</code> (built-in)</td>
+<td>One extra short model call judges every criterion against the diff</td>
+<td>one short call</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two rules keep the checklist honest. The agent's findings still win over the checklist call. And a &quot;met&quot; without a cited line in a file the pull request changed is downgraded to &quot;could not be judged&quot;. A criterion like AC4 above, which no diff can prove, stays a question mark.</p>
+<h2 id="settings"><a class="anchor" href="#settings" aria-label="Link to this section"></a>Settings</h2>
+<p>Each setting is inherited: repository over workspace over built-in.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Built-in</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_context_enabled</code></td>
+<td>on</td>
+<td>Read the task a pull request names and give it to the business-logic agent</td>
+</tr>
+<tr>
+<td><code>task_project_keys</code></td>
+<td>none</td>
+<td>Project keys that may be taken from text, such as <code>[&quot;PROJ&quot;]</code>. Empty: the site's own project list decides</td>
+</tr>
+<tr>
+<td><code>task_acceptance_field</code></td>
+<td>none</td>
+<td>The custom field, such as <code>customfield_12345</code>, that holds acceptance criteria when they are not in the description</td>
+</tr>
+<tr>
+<td><code>task_include_comments</code></td>
+<td>0</td>
+<td>How many of the latest task comments to include, 0 to 10</td>
+</tr>
+<tr>
+<td><code>business_logic_auto</code></td>
+<td><code>off</code></td>
+<td><code>when_task_found</code> runs the business-logic agent in every review that finds a task. <code>off</code>: only on request</td>
+</tr>
+<tr>
+<td><code>requirements_check_mode</code></td>
+<td><code>checklist</code></td>
+<td><code>off</code>, <code>findings</code> or <code>checklist</code></td>
+</tr>
+<tr>
+<td><code>task_urls_enabled</code></td>
+<td>off</td>
+<td>Let an on-demand check read a Confluence page of the same site when a comment links to it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note the fifth row. Reading the task is on by default, but the business-logic agent runs automatically only after you set <code>business_logic_auto</code> to <code>when_task_found</code>. Until then the check runs on request.</p>
+<h2 id="on-demand-from-a-comment"><a class="anchor" href="#on-demand-from-a-comment" aria-label="Link to this section"></a>On demand, from a comment</h2>
+<p>Anyone who may command the reviewer can ask for the check in the pull request:</p>
+<pre><code class="language-text">@celmis -v business-logic PROJ-123
+</code></pre>
+<p>A link to the issue on the connected site works in place of the key. One agent runs, nothing is posted on the code, and the answer is a reply in the same thread. Every failure is a sentence in the answer. Links to other sites and to Google Docs are refused.</p>
+<p>Who may ask follows the repository's <code>command_permission</code> setting, described with the other commands on the page about <a href="/pr-review-commands/">pull-request commands</a>.</p>
+<h2 id="jira-text-is-treated-as-data"><a class="anchor" href="#jira-text-is-treated-as-data" aria-label="Link to this section"></a>Jira text is treated as data</h2>
+<p>A task description is text that many people can edit, and a reviewer that obeyed it would be easy to steer. Everything that comes from Jira is fenced in the prompt as data. When it is printed in a comment, <code>@</code> is defused and angle brackets are removed, so a task description cannot ping anybody or smuggle markup into a pull request.</p>
+<p>The same access rule as everywhere applies to the answer. The Jira check never quotes code the asker cannot open.</p>
+<h2 id="self-hosted-jira"><a class="anchor" href="#self-hosted-jira" aria-label="Link to this section"></a>Self-hosted Jira</h2>
+<p>By default a workspace's site must be <code>https://&lt;site&gt;.atlassian.net</code> or <code>.jira.com</code>. A Data Center or otherwise self-hosted Jira is accepted only when the operator lists its host in the environment:</p>
+<pre><code class="language-bash">JIRA_ALLOWED_HOSTS=[&quot;jira.example.internal&quot;]
+</code></pre>
+<p>It is a JSON list of exact hosts or subdomains. A listed host may resolve to a private address, such as a Jira on a LAN or a VPN. It may never resolve to a link-local, multicast or unspecified one. The setting is not implied by <code>EGRESS_ALLOW_PRIVATE_NETWORK</code>. Empty means Atlassian Cloud only.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not write to Jira. No comment, no transition, no field.</li>
+<li>It does not judge a criterion it has no evidence for. Without a cited line in a changed file, &quot;met&quot; becomes &quot;could not be judged&quot;.</li>
+<li>It does not read Confluence unless <code>task_urls_enabled</code> is on, and then only pages of the same site, in an on-demand check.</li>
+<li>It does not bring Jira tasks into the question chat. The documented use is pull-request review, automatic or on demand.</li>
+<li>It does not run as a hosted service. There is no cloud edition, so the Jira token stays on your server.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="does-celmis-change-the-status-of-a-jira-issue-after-a-review"><a class="anchor" href="#does-celmis-change-the-status-of-a-jira-issue-after-a-review" aria-label="Link to this section"></a>Does Celmis change the status of a Jira issue after a review?</h3>
+<p>No. The client is read-only and never writes a comment, a transition or a field.</p>
+<h3 id="does-the-requirements-check-cost-extra-model-calls"><a class="anchor" href="#does-the-requirements-check-cost-extra-model-calls" aria-label="Link to this section"></a>Does the requirements check cost extra model calls?</h3>
+<p>In <code>checklist</code> mode it adds one short call per review that read a task. In <code>findings</code> mode it costs nothing extra.</p>
+<h3 id="does-it-work-with-jira-data-center"><a class="anchor" href="#does-it-work-with-jira-data-center" aria-label="Link to this section"></a>Does it work with Jira Data Center?</h3>
+<p>Yes, when the operator lists the host in <code>JIRA_ALLOWED_HOSTS</code>. Without that, only Atlassian Cloud sites are accepted.</p>
+<p>The setup around this is in the <a href="/docs/guide/">guide</a> and in <a href="/self-hosted-ai-code-review/">self-hosted AI code review</a>. Plans are on the <a href="/pricing/">pricing page</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#connect-a-jira-site">Connect a Jira site</a></li><li><a class="lvl2" href="#how-a-pull-request-names-its-task">How a pull request names its task</a></li><li><a class="lvl2" href="#the-requirements-check">The requirements check</a></li><li><a class="lvl2" href="#settings">Settings</a></li><li><a class="lvl2" href="#on-demand-from-a-comment">On demand, from a comment</a></li><li><a class="lvl2" href="#jira-text-is-treated-as-data">Jira text is treated as data</a></li><li><a class="lvl2" href="#self-hosted-jira">Self-hosted Jira</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-celmis-change-the-status-of-a-jira-issue-after-a-review">Does Celmis change the status of a Jira issue after a review?</a></li><li><a class="lvl3" href="#does-the-requirements-check-cost-extra-model-calls">Does the requirements check cost extra model calls?</a></li><li><a class="lvl3" href="#does-it-work-with-jira-data-center">Does it work with Jira Data Center?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

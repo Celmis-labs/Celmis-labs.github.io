@@ -1,0 +1,8 @@
+{
+ "slug": "onboarding-legacy-codebase",
+ "path": "onboarding-legacy-codebase",
+ "title": "Understand an undocumented legacy codebase with cited answers",
+ "blurb": "Ask questions about legacy code and get file and line citations that are re-checked against the files, plus generated docs that record their source commit.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

@@ -1,0 +1,8 @@
+{
+ "slug": "codex-codebase-context-mcp",
+ "path": "codex-codebase-context-mcp",
+ "title": "Give Codex context about all your repositories over MCP",
+ "blurb": "Connect Codex to a self-hosted index of every repository: the plugin package for your server, the install commands, the hook trust step and sign-in.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

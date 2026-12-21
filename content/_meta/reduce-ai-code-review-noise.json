@@ -1,0 +1,8 @@
+{
+ "slug": "reduce-ai-code-review-noise",
+ "path": "reduce-ai-code-review-noise",
+ "title": "How to reduce AI code review noise and false positives",
+ "blurb": "AI code review too noisy? The settings that cut it in Celmis: severity floor, comment cap, rule deny-list, learned filter, and what an audit of 79 found.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

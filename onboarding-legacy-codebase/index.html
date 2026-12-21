@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Understand an undocumented legacy codebase with cited answers — Celmis</title>
+<meta name="description" content="Ask questions about legacy code and get file and line citations that are re-checked against the files, plus generated docs that record their source commit.">
+<link rel="canonical" href="https://celmis.app/onboarding-legacy-codebase/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Understand an undocumented legacy codebase with cited answers — Celmis">
+<meta property="og:description" content="Ask questions about legacy code and get file and line citations that are re-checked against the files, plus generated docs that record their source commit.">
+<meta property="og:url" content="https://celmis.app/onboarding-legacy-codebase/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Understand an undocumented legacy codebase with cited answers","description":"Ask questions about legacy code and get file and line citations that are re-checked against the files, plus generated docs that record their source commit.","url":"https://celmis.app/onboarding-legacy-codebase/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Understand an undocumented legacy codebase with cited answers</h1>
+    <p class="docsub">Ask questions about legacy code and get file and line citations that are re-checked against the files, plus generated docs that record their source commit.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>To understand an undocumented legacy codebase, ask it questions and insist that every answer points at a file and a line you can open. Celmis indexes the repositories on your own server, answers questions across them with <code>file:line</code> citations, and then checks each citation against the files on disk before it shows a verdict. It can also generate documentation from the code, and each generated document records which commit and which model produced it.</p>
+<h2 id="step-1-index-it-and-see-what-was-read"><a class="anchor" href="#step-1-index-it-and-see-what-was-read" aria-label="Link to this section"></a>Step 1: index it and see what was read</h2>
+<p>Connect the repositories under <strong>Connections</strong> with a GitHub, GitLab or Bitbucket token, then add them under <strong>Repositories, Add</strong>. Indexing builds two things from the same checkout: a symbol graph of definitions, calls and imports, and embeddings, which are what question answering retrieves.</p>
+<p>Legacy code is often in a language nobody on the team writes any more. So check what parsed before you trust an answer:</p>
+<pre><code class="language-bash">docker compose exec api analyzer graph-stats &lt;repo&gt;
+</code></pre>
+<p>Twenty-four languages parse into the graph, 1C:Enterprise among them, plus infrastructure files such as Dockerfile, docker-compose, Helm, Kubernetes manifests, Terraform and CI workflows. A file in a language without a parser is reported, not silently skipped.</p>
+<h2 id="step-2-ask-and-read-the-citations"><a class="anchor" href="#step-2-ask-and-read-the-citations" aria-label="Link to this section"></a>Step 2: ask, and read the citations</h2>
+<p>Group the repositories of one system into a project and ask the project. The answer streams as it is written and quotes code from as many repositories as the project holds.</p>
+<p>There are three places to ask:</p>
+<ul>
+<li>the chat in the web app;</li>
+<li>the command line, <code>analyzer ask</code> for one question or <code>analyzer chat</code> for a session;</li>
+<li>a coding agent over MCP, with the <code>ask</code> tool.</li>
+</ul>
+<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot;
+</code></pre>
+<p>Because infrastructure files are in the same index, a question can cross from a function to the service definition that runs it.</p>
+<p>Answers quote only code the asker is allowed to see. That is what makes it safe to give the chat to a new joiner, a project manager or a contractor. Secret files such as <code>.env</code> and keys are never read into a question sent to the model.</p>
+<h2 id="the-citation-check"><a class="anchor" href="#the-citation-check" aria-label="Link to this section"></a>The citation check</h2>
+<p>A model can write a confident sentence with a precise link to a line that does not exist. For onboarding that is the worst failure, because the reader has no way to know.</p>
+<p>So after an answer is generated, the question API behind the web chat re-checks every citation against the real files on disk. Each one gets a status:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok</code></td>
+<td>The file exists, the line is in range, and a quoted block, if there is one, has at least one line that occurs in the file</td>
+</tr>
+<tr>
+<td><code>missing_file</code></td>
+<td>The file does not exist in the repository</td>
+</tr>
+<tr>
+<td><code>bad_line</code></td>
+<td>The line number is outside the file</td>
+</tr>
+<tr>
+<td><code>unknown_repo</code></td>
+<td>No indexed repository contains this path</td>
+</tr>
+<tr>
+<td><code>not_in_context</code></td>
+<td>The file was not part of what the model was shown</td>
+</tr>
+<tr>
+<td><code>fabricated_snippet</code></td>
+<td>The quoted code does not occur anywhere in the cited file</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last status exists because of a real case, recorded in the source. A model once wrote a function that existed in no repository, numbered its lines 1 to 3 and hung it under a real path. The file existed and line 1 was in range, so the older checks passed. The snippet check now compares the quoted block with the file.</p>
+<p>Two limits are stated in the same place. The check reports, it does not rewrite: answers are streamed, so the text has reached you before it can be checked, and the verdict is shown next to the message. And the snippet check is deliberately conservative. It flags a block only when not one of its substantive lines occurs in the file. A partial quote or a re-indented quote passes. Only wholesale invention fails.</p>
+<h2 id="step-3-generate-documentation-you-can-date"><a class="anchor" href="#step-3-generate-documentation-you-can-date" aria-label="Link to this section"></a>Step 3: generate documentation you can date</h2>
+<p>Asking is good for one question. A new team member also needs something to read. Celmis generates technical documentation from the code: module PRDs, feature documents and integration guides.</p>
+<pre><code class="language-bash">docker compose exec api analyzer generate
+</code></pre>
+<p>Each generated document carries a provenance block in its front matter:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generated_by</code></td>
+<td><code>celmis</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>The running version</td>
+</tr>
+<tr>
+<td><code>generated_at</code></td>
+<td>When it was written</td>
+</tr>
+<tr>
+<td><code>commit</code></td>
+<td>The revision it was generated from</td>
+</tr>
+<tr>
+<td><code>engine</code>, <code>model</code></td>
+<td>What wrote it</td>
+</tr>
+<tr>
+<td><code>research_calls</code></td>
+<td>How many lookups the writer made against the index</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last field is the honest one. A document written from one prompt with no lookups should be weighed differently from one written after many queries against the index. A zero there tells you the text was not researched.</p>
+<p>Generated notes sit beside the cards a team writes itself. A card has a status, and only <code>verified</code> counts as checked. Only a person can verify a card. A card whose objects changed after its source commit reads <code>needs-review</code>. An agent can search all of it with the <code>docs</code> tool.</p>
+<p>The documents are yours to keep, and they keep working after any subscription ends. Why generated documentation fails differently from a wiki is argued in <a href="/writing/documentation-that-goes-stale-loudly/">documentation that goes stale loudly</a>.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not recover why a decision was made. A generator reads what the code does. The incident behind a retry was never in the code.</li>
+<li>It does not rewrite an answer that failed the citation check. It shows the verdict, and you decide.</li>
+<li>It does not answer from an unindexed repository. If answers cite nothing, the repository is probably not indexed, or is indexed without embeddings. The Repositories page shows the state of each.</li>
+<li>It does not follow every call between repositories. In questions, lookups across repositories match names, which is a heuristic. Contract links between repositories are used in <a href="/breaking-change-detection-across-repositories/">pull-request review</a>.</li>
+<li>It does not include a model or a hosted edition. You run it under <code>docker compose</code> on one machine with your own provider key, or with a local model as in <a href="/ai-code-review-local-models/">AI code review with local models</a>.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="how-do-i-know-an-answer-about-old-code-is-not-invented"><a class="anchor" href="#how-do-i-know-an-answer-about-old-code-is-not-invented" aria-label="Link to this section"></a>How do I know an answer about old code is not invented?</h3>
+<p>Every claim carries a file and a line, and each citation is checked against the files after the answer is written. A citation that fails is marked with the reason, such as a line outside the file or quoted code that is not there.</p>
+<h3 id="can-non-engineers-ask-questions"><a class="anchor" href="#can-non-engineers-ask-questions" aria-label="Link to this section"></a>Can non-engineers ask questions?</h3>
+<p>Yes. The <code>viewer</code> role can read, and answers quote only code that person is allowed to see.</p>
+<h3 id="what-does-it-cost-to-try"><a class="anchor" href="#what-does-it-cost-to-try" aria-label="Link to this section"></a>What does it cost to try?</h3>
+<p>Celmis is free for up to five people, and you pay your own model provider. Plans above that are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Installation takes three commands and is in the <a href="/docs/guide/#quick-start">guide</a>. To give the same index to a coding agent, see the pages for <a href="/claude-code-codebase-context-mcp/">Claude Code</a>, <a href="/cursor-codebase-context-mcp/">Cursor</a> and <a href="/codex-codebase-context-mcp/">Codex</a>. For the search side, see <a href="/cross-repository-code-search/">cross-repository code search</a> and <a href="/code-intelligence-platform/">code intelligence platform</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#step-1-index-it-and-see-what-was-read">Step 1: index it and see what was read</a></li><li><a class="lvl2" href="#step-2-ask-and-read-the-citations">Step 2: ask, and read the citations</a></li><li><a class="lvl2" href="#the-citation-check">The citation check</a></li><li><a class="lvl2" href="#step-3-generate-documentation-you-can-date">Step 3: generate documentation you can date</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#how-do-i-know-an-answer-about-old-code-is-not-invented">How do I know an answer about old code is not invented?</a></li><li><a class="lvl3" href="#can-non-engineers-ask-questions">Can non-engineers ask questions?</a></li><li><a class="lvl3" href="#what-does-it-cost-to-try">What does it cost to try?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

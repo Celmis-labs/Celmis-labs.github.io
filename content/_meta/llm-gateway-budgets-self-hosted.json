@@ -1,0 +1,8 @@
+{
+ "slug": "llm-gateway-budgets-self-hosted",
+ "path": "llm-gateway-budgets-self-hosted",
+ "title": "Self-hosted LLM gateway with LiteLLM: keys and budgets",
+ "blurb": "One LiteLLM gateway in front of every model provider, self-hosted: what the Celmis runbook sets up, per-workspace virtual keys, and where budgets live.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

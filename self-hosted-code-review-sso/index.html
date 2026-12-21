@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-hosted AI code review with SSO (OIDC, Keycloak) — Celmis</title>
+<meta name="description" content="Single sign-on in self-hosted Celmis: OIDC with Keycloak or any provider, the settings, free for five people, the plan above that, and the honest limits.">
+<link rel="canonical" href="https://celmis.app/self-hosted-code-review-sso/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-hosted AI code review with SSO (OIDC, Keycloak) — Celmis">
+<meta property="og:description" content="Single sign-on in self-hosted Celmis: OIDC with Keycloak or any provider, the settings, free for five people, the plan above that, and the honest limits.">
+<meta property="og:url" content="https://celmis.app/self-hosted-code-review-sso/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted AI code review with SSO (OIDC, Keycloak)","description":"Single sign-on in self-hosted Celmis: OIDC with Keycloak or any provider, the settings, free for five people, the plan above that, and the honest limits.","url":"https://celmis.app/self-hosted-code-review-sso/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Self-hosted AI code review with SSO (OIDC, Keycloak)</h1>
+    <p class="docsub">Single sign-on in self-hosted Celmis: OIDC with Keycloak or any provider, the settings, free for five people, the plan above that, and the honest limits.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Celmis is a self-hosted AI code review and code intelligence product with single sign-on over OpenID Connect. It works with Keycloak or any OIDC provider, is configured with a handful of environment variables, and is free for up to five people signing in through it. Above five, it needs a licence that grants SSO, which on the published price list is the Business plan.</p>
+<h2 id="what-the-sso-is-exactly"><a class="anchor" href="#what-the-sso-is-exactly" aria-label="Link to this section"></a>What the SSO is, exactly</h2>
+<p>The protocol is OIDC. The web app runs the login and hands the <code>id_token</code> to the API, which verifies it against the issuer's own JWKS: signature, issuer, audience and expiry. Only RSA, PSS and EC algorithms are accepted.</p>
+<p>People are found by issuer and subject after the first sign-in, not by e-mail.</p>
+<p>Google sign-in is a separate, optional setting with its own variables. Password sign-in exists beside both and can be switched off.</p>
+<h2 id="configure-it"><a class="anchor" href="#configure-it" aria-label="Link to this section"></a>Configure it</h2>
+<p>SSO is off unless the issuer, the client id and the secret are all set. Both the <code>api</code> and the <code>web</code> containers read these names, and the bundled compose file passes them to both.</p>
+<pre><code class="language-dotenv">AUTH_OIDC_ISSUER=https://sso.example.com/realms/celmis
+AUTH_OIDC_CLIENT_ID=
+AUTH_OIDC_CLIENT_SECRET=
+AUTH_OIDC_NAME=
+</code></pre>
+<p><code>AUTH_OIDC_NAME</code> is the button label, &quot;Sign in with <name>&quot;, and defaults to SSO.</p>
+<p>Register this redirect URI with your identity provider:</p>
+<pre><code class="language-text">&lt;your address&gt;/api/auth/callback/oidc
+</code></pre>
+<p><code>NEXTAUTH_URL</code> must be fixed in <code>.env</code> for that to work. To try the whole flow before touching your real directory, the product repository carries a local Keycloak with a ready realm in <code>deploy/keycloak/docker-compose.yml</code>.</p>
+<h2 id="which-addresses-are-trusted"><a class="anchor" href="#which-addresses-are-trusted" aria-label="Link to this section"></a>Which addresses are trusted</h2>
+<p>A new SSO identity is accepted only when its e-mail is trusted, whether it links an existing account or creates one. An address is trusted when the identity provider marks it verified.</p>
+<p>Company directories often never set <code>email_verified</code>. There are three settings for that, in rising order of risk:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OIDC_TRUSTED_EMAIL_DOMAINS</code></td>
+<td>Addresses on these domains may create an account without <code>email_verified</code>. They never link an existing account or redeem its invites</td>
+</tr>
+<tr>
+<td><code>OIDC_LINK_TRUSTED_DOMAINS=true</code></td>
+<td>Opt-in. An address on the list may also link an account that has never signed in, and redeem invites at that first sign-in</td>
+</tr>
+<tr>
+<td><code>OIDC_REQUIRE_VERIFIED_EMAIL=false</code></td>
+<td>An account may be created for every address the provider sends</td>
+</tr>
+</tbody>
+</table></div>
+<p>The second one comes with a stated risk: whoever gets the provider to issue such an address takes over that unused account or invite. It is off by default, and each use is audited as <code>sso.linked_by_trusted_domain</code>.</p>
+<h2 id="admin-role-from-the-identity-provider"><a class="anchor" href="#admin-role-from-the-identity-provider" aria-label="Link to this section"></a>Admin role from the identity provider</h2>
+<p><code>OIDC_ADMIN_ROLE</code> names a realm role or group that makes a user a Celmis global admin. It is granted at every sign-in. Celmis reads it from <code>realm_access.roles</code>, from <code>resource_access.&lt;AUTH_OIDC_CLIENT_ID&gt;.roles</code>, or from a roles or groups claim. It does not read other clients' roles.</p>
+<p><code>OIDC_ADMIN_ROLE_SYNC=true</code> also revokes admin from users without the role at their next SSO sign-in. It never touches the master account.</p>
+<p>A global admin made this way is not the superadmin. The superadmin is the master account alone, from <code>CELMIS_MASTER_EMAIL</code> and <code>CELMIS_MASTER_KEY</code> in <code>.env</code>.</p>
+<h2 id="sso-only-with-a-way-back-in"><a class="anchor" href="#sso-only-with-a-way-back-in" aria-label="Link to this section"></a>SSO only, with a way back in</h2>
+<p>To remove passwords altogether:</p>
+<pre><code class="language-dotenv">AUTH_PASSWORD_LOGIN=false
+</code></pre>
+<p>That turns off e-mail and password sign-in and sign-up, on the web and in the API. The recovery account keeps working. It is the way back in when the identity provider is down, and on the login page it sits behind &quot;Administrator sign-in&quot;. Every use of it is written to the audit log.</p>
+<p>Sign-out also ends the identity provider's session, through OpenID Connect RP-Initiated Logout. Register <code>&lt;NEXTAUTH_URL&gt;/login</code> as a valid post-logout redirect URI at the provider, or set <code>AUTH_OIDC_POST_LOGOUT_REDIRECT_URI</code>. Without it some providers show an error page after sign-out.</p>
+<h2 id="what-deprovisioning-really-does"><a class="anchor" href="#what-deprovisioning-really-does" aria-label="Link to this section"></a>What deprovisioning really does</h2>
+<p>This is the part to read before you tell a security reviewer that disabling a user in the directory locks them out.</p>
+<p>A user disabled in the identity provider keeps the Celmis session they already hold until it expires. An SSO-only session is not renewed, so the next sign-in asks the provider again, and that is when the lock-out takes effect. How long that takes depends on the session settings of your install, so do not promise an instant lock-out from the directory alone.</p>
+<p>For an immediate cut-off, also disable the user in Celmis, on the admin page or with the CLI. Removing a person from a workspace revokes every MCP token and connected app they hold for that workspace in the same transaction.</p>
+<p>One more operational note. SSO-only users are stored with the auth method <code>oidc</code>, which a build without SSO cannot read.</p>
+<h2 id="seats-and-plans"><a class="anchor" href="#seats-and-plans" aria-label="Link to this section"></a>Seats and plans</h2>
+<p>The official build serves SSO to at most five people without a licence. A sixth is refused with <code>sso_seat_limit_reached</code>, and the five already signed in keep working. Binding an existing local account to SSO takes one of the five, not a new seat.</p>
+<p>A licence that grants <code>sso</code> lifts the limit. It can carry an <code>sso_seats</code> number, and without one SSO is unlimited. On the <a href="/pricing/">pricing page</a>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>People</th>
+<th>Single sign-on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Community, free</td>
+<td>up to 5</td>
+<td>5 people</td>
+</tr>
+<tr>
+<td>Team, $15 per seat a month</td>
+<td>6 to 50</td>
+<td>5 people</td>
+</tr>
+<tr>
+<td>Business, $29 per seat a month</td>
+<td>6 to 200</td>
+<td>everyone</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both paid plans are billed yearly. The licence is a signed token checked offline at start-up, so it works in a closed network. A global admin pastes it under Admin, Health, in the Edition card, and presses Activate. The same page shows seats used and the limit.</p>
+<p>A lapsed licence changes the limit, never who is signed in. People who have accounts keep working.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not document SAML or SCIM. The protocol described is OIDC, and accounts are created at first sign-in.</li>
+<li>It does not map directory groups to workspaces, teams or workspace roles. The one role it reads from the provider is the global admin role. Workspace membership comes from invites, access requests and the Users page.</li>
+<li>It does not make SSO a condition of security controls. The audit log, access rules and secret redaction are in the AGPL-3.0 core. SSO, review analytics and making a repository share are the separately licensed features.</li>
+<li>It does not run as a hosted service. There is no cloud edition. Celmis runs under <code>docker compose</code> on one machine, next to your identity provider.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="is-sso-free"><a class="anchor" href="#is-sso-free" aria-label="Link to this section"></a>Is SSO free?</h3>
+<p>For up to five people signing in through it, yes, in every edition. For everyone, it needs a licence that grants SSO, which is the Business plan at $29 per seat a month, billed yearly.</p>
+<h3 id="can-we-disable-passwords-completely"><a class="anchor" href="#can-we-disable-passwords-completely" aria-label="Link to this section"></a>Can we disable passwords completely?</h3>
+<p>Yes, with <code>AUTH_PASSWORD_LOGIN=false</code>. The master account stays as a recovery path behind &quot;Administrator sign-in&quot;.</p>
+<h3 id="does-sso-also-cover-coding-agents"><a class="anchor" href="#does-sso-also-cover-coding-agents" aria-label="Link to this section"></a>Does SSO also cover coding agents?</h3>
+<p>Yes. An MCP client's browser sign-in sends the person to the same login, SSO or password, before the consent page. See <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
+<p>The base install is in the <a href="/docs/guide/#quick-start">guide</a>, the review setup in <a href="/self-hosted-ai-code-review/">self-hosted AI code review</a>, and the cost against other tools on the <a href="/compare/">comparison page</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-the-sso-is-exactly">What the SSO is, exactly</a></li><li><a class="lvl2" href="#configure-it">Configure it</a></li><li><a class="lvl2" href="#which-addresses-are-trusted">Which addresses are trusted</a></li><li><a class="lvl2" href="#admin-role-from-the-identity-provider">Admin role from the identity provider</a></li><li><a class="lvl2" href="#sso-only-with-a-way-back-in">SSO only, with a way back in</a></li><li><a class="lvl2" href="#what-deprovisioning-really-does">What deprovisioning really does</a></li><li><a class="lvl2" href="#seats-and-plans">Seats and plans</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#is-sso-free">Is SSO free?</a></li><li><a class="lvl3" href="#can-we-disable-passwords-completely">Can we disable passwords completely?</a></li><li><a class="lvl3" href="#does-sso-also-cover-coding-agents">Does SSO also cover coding agents?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

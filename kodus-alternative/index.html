@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celmis as a self-hosted, open-source Kodus alternative — Celmis</title>
+<meta name="description" content="Kodus Community is free with unlimited users, 10 rules and 3 plugins. Celmis is free for five people and adds an index shared by review, audit and MCP.">
+<link rel="canonical" href="https://celmis.app/kodus-alternative/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Celmis as a self-hosted, open-source Kodus alternative — Celmis">
+<meta property="og:description" content="Kodus Community is free with unlimited users, 10 rules and 3 plugins. Celmis is free for five people and adds an index shared by review, audit and MCP.">
+<meta property="og:url" content="https://celmis.app/kodus-alternative/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Celmis as a self-hosted, open-source Kodus alternative","description":"Kodus Community is free with unlimited users, 10 rules and 3 plugins. Celmis is free for five people and adds an index shared by review, audit and MCP.","url":"https://celmis.app/kodus-alternative/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Compare</a></p>
+    <h1 class="docttl">Celmis as a self-hosted, open-source Kodus alternative</h1>
+    <p class="docsub">Kodus Community is free with unlimited users, 10 rules and 3 plugins. Celmis is free for five people and adds an index shared by review, audit and MCP.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Kodus and Celmis are both open source under AGPL-3.0, both run under Docker on a machine you control, and both use your own model keys. The practical difference is scope and where the free edition stops: Kodus Community has no limit on users but caps rules and plugins, while Celmis is free for five people and adds an index of all your repositories that review, questions, dependency audit and coding agents share. If pull-request review is all you need and your team is larger than five, Kodus Community costs less.</p>
+<p>What follows about Kodus is paraphrased from its pricing page and repository as read on 21 December 2026. Links are at the end.</p>
+<h2 id="what-kodus-publishes"><a class="anchor" href="#what-kodus-publishes" aria-label="Link to this section"></a>What Kodus publishes</h2>
+<p>The pricing page lists three plans.</p>
+<ul>
+<li><strong>Community</strong> is free and can be self-hosted or hosted by Kodus. Users are unlimited, and so are pull requests reviewed with your own API key. It allows up to 10 Kody Rules and up to 3 active plugins.</li>
+<li><strong>Teams</strong> is $10 a developer a month plus AI usage. The page lists it as hosted by Kodus only. It removes the rule and plugin limits and adds custom agents and engineering metrics.</li>
+<li><strong>Enterprise</strong> is priced by sales and can be self-hosted. It adds single sign-on, role-based access control, audit logs and analytics.</li>
+</ul>
+<p>The repository's licence file splits the code in two. Everything outside the enterprise code is AGPL-3.0. Files with <code>.ee.</code> in the name or under an <code>ee/</code> directory fall under a separate Kodus enterprise licence. That licence lets self-hosted Community users run the unmodified enterprise code that Community features need.</p>
+<p>The README says Kodus reviews pull requests on GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo, and connects to a self-managed GitLab or Forgejo. It runs with Docker on a VM with at least 2 CPU cores, 8 GB of RAM and 60 GB of disk. Models come from OpenAI, Anthropic, Google Gemini, Vertex AI or any OpenAI-compatible endpoint, and the README says it can use a model you host yourself. A self-hosted instance sends one anonymous heartbeat a day, which an environment variable turns off.</p>
+<h2 id="kodus-and-celmis-in-one-table"><a class="anchor" href="#kodus-and-celmis-in-one-table" aria-label="Link to this section"></a>Kodus and Celmis in one table</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Kodus</th>
+<th>Celmis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Licence</td>
+<td>AGPL-3.0, with enterprise files under a separate licence</td>
+<td>AGPL-3.0 core, with paid features under their own terms in the same repository</td>
+</tr>
+<tr>
+<td>Hosted edition</td>
+<td>Yes, on Community, Teams and Enterprise</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Free self-hosted edition</td>
+<td>Unlimited users. 10 rules, 3 plugins</td>
+<td>Up to 5 people. Review analytics is a paid feature</td>
+</tr>
+<tr>
+<td>Paid self-hosting</td>
+<td>Enterprise, price from sales</td>
+<td>$15 a seat a month for 6 to 50 seats, $29 for 6 to 200, billed yearly</td>
+</tr>
+<tr>
+<td>Single sign-on</td>
+<td>Enterprise</td>
+<td>Free for 5 people, everyone on Business</td>
+</tr>
+<tr>
+<td>Forges</td>
+<td>GitHub, GitLab, Bitbucket, Azure DevOps, Forgejo</td>
+<td>GitHub, GitLab, Bitbucket Cloud</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Your keys, or an OpenAI-compatible endpoint</td>
+<td>Your keys, or a local OpenAI-compatible server</td>
+</tr>
+<tr>
+<td>Telemetry</td>
+<td>One anonymous daily heartbeat, can be disabled</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Beyond review</td>
+<td>Rules in plain language, tracked issues, metrics, a CLI for local review</td>
+<td>Questions across repositories, dependency audit with an SBOM, fix pull requests, MCP server</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="two-different-shapes-of-product"><a class="anchor" href="#two-different-shapes-of-product" aria-label="Link to this section"></a>Two different shapes of product</h2>
+<p>Kodus is built around the review itself. Teams write Kody Rules in plain language, and unimplemented suggestions from closed pull requests are tracked as issues.</p>
+<p>Celmis is built around an index. It parses every connected repository once with tree-sitter and no model, and stores a symbol graph. Review reads that graph. So do questions that span repositories with file and line citations, a dependency and CVE audit that produces a CycloneDX SBOM, and an <a href="/mcp/">MCP endpoint</a> that coding agents such as Claude Code, Cursor and Codex query.</p>
+<p>The index also records contracts between repositories: the HTTP routes each one serves and calls, and the packages it publishes and imports. This covers Python, TypeScript, JavaScript, Go and Java. A pull request that removes a route or changes its path gets a review that names the consuming repositories with file and line. These links come from contracts and are used in review. They are not a graph of every function call.</p>
+<p>A Celmis review approves only when the repository turns on <code>approve_when_clean</code>. Celmis opens pull requests for fixes and never merges them.</p>
+<h2 id="where-kodus-is-the-better-choice"><a class="anchor" href="#where-kodus-is-the-better-choice" aria-label="Link to this section"></a>Where Kodus is the better choice</h2>
+<ul>
+<li><strong>Your team is larger than five and the budget is zero.</strong> Kodus Community has no user limit. Celmis asks for a licence from the sixth person.</li>
+<li><strong>You use Azure DevOps or Forgejo.</strong> Kodus lists both. Celmis does not support either.</li>
+<li><strong>You want a hosted option to start with.</strong> Kodus offers one on every plan. Celmis has no cloud edition.</li>
+<li><strong>You want review before the pull request.</strong> Kodus documents a CLI that reviews local changes. Celmis reviews pull and merge requests.</li>
+<li><strong>You want engineering metrics.</strong> Kodus lists delivery metrics in its Cockpit on the paid plans.</li>
+</ul>
+<h2 id="where-the-limits-differ"><a class="anchor" href="#where-the-limits-differ" aria-label="Link to this section"></a>Where the limits differ</h2>
+<p>Kodus limits configuration: ten rules and three plugins. Celmis limits head count: five people. Above the free edition, Celmis publishes a seat price for self-hosting and Kodus does not. Twenty people on Celmis Team is $3,600 a year, plus your own model costs.</p>
+<h2 id="what-the-benchmark-says-about-celmis"><a class="anchor" href="#what-the-benchmark-says-about-celmis" aria-label="Link to this section"></a>What the benchmark says about Celmis</h2>
+<p>Celmis is 17th of 50 on the Martian Code Review Bench offline set. Our own site calls that position not flattering. We publish no figure for Kodus here. Run both tools on one of your own pull requests before choosing.</p>
+<h2 id="when-celmis-is-the-wrong-choice"><a class="anchor" href="#when-celmis-is-the-wrong-choice" aria-label="Link to this section"></a>When Celmis is the wrong choice</h2>
+<ul>
+<li>You need only pull-request comments. The index, the audit and the MCP server would run unused.</li>
+<li>You have more than five people and cannot pay for seats.</li>
+<li>Your code is on Azure DevOps, Forgejo or another forge outside GitHub, GitLab and Bitbucket Cloud.</li>
+<li>You want the vendor to host it.</li>
+</ul>
+<h2 id="related-pages"><a class="anchor" href="#related-pages" aria-label="Link to this section"></a>Related pages</h2>
+<p>Plans are on the <a href="/pricing/">pricing page</a>, and other vendors' published prices on the <a href="/compare/">comparison page</a>. The <a href="/pr-agent-alternative/">PR-Agent comparison</a> covers another free open-source reviewer.</p>
+<h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
+<p>Celmis needs Docker with Compose v2 and about 4 GB of free RAM. The <a href="/docs/guide/">guide</a> walks through the install, the forge connection and a dry-run review that posts nothing.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 21 December 2026.</p>
+<ul>
+<li>Kodus pricing: https://kodus.io/en/pricing/</li>
+<li>Kodus repository and README: https://github.com/kodustech/kodus-ai</li>
+<li>Kodus licence file: https://github.com/kodustech/kodus-ai/blob/main/license.md</li>
+<li>Celmis source and benchmark results: https://github.com/Celmis-labs/Celmis</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-kodus-publishes">What Kodus publishes</a></li><li><a class="lvl2" href="#kodus-and-celmis-in-one-table">Kodus and Celmis in one table</a></li><li><a class="lvl2" href="#two-different-shapes-of-product">Two different shapes of product</a></li><li><a class="lvl2" href="#where-kodus-is-the-better-choice">Where Kodus is the better choice</a></li><li><a class="lvl2" href="#where-the-limits-differ">Where the limits differ</a></li><li><a class="lvl2" href="#what-the-benchmark-says-about-celmis">What the benchmark says about Celmis</a></li><li><a class="lvl2" href="#when-celmis-is-the-wrong-choice">When Celmis is the wrong choice</a></li><li><a class="lvl2" href="#related-pages">Related pages</a></li><li><a class="lvl2" href="#try-it">Try it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

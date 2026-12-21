@@ -1,0 +1,8 @@
+{
+ "slug": "pr-review-commands",
+ "path": "pr-review-commands",
+ "title": "Commands for talking to an AI reviewer in a pull request",
+ "blurb": "Every @celmis command for a pull request: start a review, force one, teach a rule, check a Jira task, ask a question, and how GitHub, GitLab, Bitbucket differ.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

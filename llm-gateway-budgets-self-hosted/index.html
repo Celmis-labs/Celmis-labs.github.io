@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-hosted LLM gateway with LiteLLM: keys and budgets — Celmis</title>
+<meta name="description" content="One LiteLLM gateway in front of every model provider, self-hosted: what the Celmis runbook sets up, per-workspace virtual keys, and where budgets live.">
+<link rel="canonical" href="https://celmis.app/llm-gateway-budgets-self-hosted/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-hosted LLM gateway with LiteLLM: keys and budgets — Celmis">
+<meta property="og:description" content="One LiteLLM gateway in front of every model provider, self-hosted: what the Celmis runbook sets up, per-workspace virtual keys, and where budgets live.">
+<meta property="og:url" content="https://celmis.app/llm-gateway-budgets-self-hosted/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted LLM gateway with LiteLLM: keys and budgets","description":"One LiteLLM gateway in front of every model provider, self-hosted: what the Celmis runbook sets up, per-workspace virtual keys, and where budgets live.","url":"https://celmis.app/llm-gateway-budgets-self-hosted/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Self-hosted LLM gateway with LiteLLM: keys and budgets</h1>
+    <p class="docsub">One LiteLLM gateway in front of every model provider, self-hosted: what the Celmis runbook sets up, per-workspace virtual keys, and where budgets live.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>A self-hosted LLM gateway puts one exit door in front of every model provider, so applications hold a scoped virtual key and never the real provider key. Celmis ships an optional LiteLLM proxy for exactly that, and it also works behind a LiteLLM gateway your company already runs. One thing to know first: in Celmis the unit of isolation and of budget is the workspace, not an individual microservice.</p>
+<h2 id="two-ways-to-use-litellm-with-celmis"><a class="anchor" href="#two-ways-to-use-litellm-with-celmis" aria-label="Link to this section"></a>Two ways to use LiteLLM with Celmis</h2>
+<p>They are different features and they are easy to confuse.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Bundled gateway</th>
+<th>Your own LiteLLM proxy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>A LiteLLM container in the Celmis compose file</td>
+<td>An existing company proxy that Celmis calls</td>
+</tr>
+<tr>
+<td>Who sets it up</td>
+<td>The operator, in the server's <code>.env</code></td>
+<td>A workspace admin, in Settings, LLM</td>
+</tr>
+<tr>
+<td>Keys</td>
+<td>Celmis creates a virtual key per workspace</td>
+<td>You give Celmis a virtual key from your proxy</td>
+</tr>
+<tr>
+<td>Budgets and logging</td>
+<td>Celmis's own monthly cap</td>
+<td>The gateway's own keys, budgets and logging</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you already have one gateway for all your services with a budget per service, the second column is your case: Celmis becomes one more consumer with its own key and whatever budget you attach to that key.</p>
+<h2 id="the-bundled-gateway-what-the-runbook-sets-up"><a class="anchor" href="#the-bundled-gateway-what-the-runbook-sets-up" aria-label="Link to this section"></a>The bundled gateway: what the runbook sets up</h2>
+<p>It is off by default and stays off until you turn it on. Two switches control it, and they are independent on purpose:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COMPOSE_PROFILES=gateway</code></td>
+<td>whether the container exists</td>
+</tr>
+<tr>
+<td><code>LITELLM_PROXY_URL=http://litellm:4000</code></td>
+<td>whether the API routes through it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Append this block to <code>.env</code> on the server, beside the values <code>scripts/init-env.sh</code> generated:</p>
+<pre><code class="language-dotenv">COMPOSE_PROFILES=gateway
+
+# Proxy admin key. MUST start with &quot;sk-&quot;.   echo &quot;sk-$(openssl rand -hex 24)&quot;
+LITELLM_MASTER_KEY=sk-...
+
+# Encrypts every provider key the proxy stores.   openssl rand -hex 32
+LITELLM_SALT_KEY=...
+
+LITELLM_DB=litellm
+</code></pre>
+<p>Leave <code>LITELLM_PROXY_URL</code> out on the first deploy. With only the profile set, the proxy runs and the app stays on direct provider calls. That is the recommended order, because you can prove the proxy works before any real traffic depends on it:</p>
+<pre><code class="language-bash">./scripts/verify_gateway.sh
+</code></pre>
+<p>The script makes one real chat completion and one embeddings call through the proxy, checks that the virtual key is refused a deployment outside its allow-list, then deletes everything it made. It exits non-zero on the first thing that is wrong.</p>
+<p>Then add <code>LITELLM_PROXY_URL=http://litellm:4000</code> and redeploy. From then on, the first model call of each workspace provisions that workspace on the proxy: a team, one deployment per surface and a scoped virtual key. Confirm it on a real workspace:</p>
+<pre><code class="language-bash">docker compose logs --tail=100 api | grep litellm_workspace_provisioned
+</code></pre>
+<p>The full procedure, with rollback and troubleshooting, is the <a href="/docs/litellm/">LiteLLM gateway runbook</a>.</p>
+<h2 id="keys-what-changes-when-the-gateway-is-on"><a class="anchor" href="#keys-what-changes-when-the-gateway-is-on" aria-label="Link to this section"></a>Keys: what changes when the gateway is on</h2>
+<p>Without the gateway, the app uses each workspace's provider key directly. With it, the app process no longer holds tenants' real provider keys on the call path. Each workspace gets a virtual key that can only reach that workspace's own deployments.</p>
+<p>Three rules follow from where the real keys now live:</p>
+<ul>
+<li>Do not add a <code>ports:</code> mapping for the proxy. It stores every tenant's real provider key and must stay reachable only from inside the compose network.</li>
+<li><code>LITELLM_SALT_KEY</code> is set once. It encrypts every provider credential the proxy stores. Change it or lose it, and every stored key becomes permanently unreadable.</li>
+<li><code>LITELLM_MASTER_KEY</code> can be rotated. Virtual keys that were already minted keep working.</li>
+</ul>
+<p>The proxy image is pinned to <code>ghcr.io/berriai/litellm-database:v1.96.0</code>, never <code>:latest</code>.</p>
+<h2 id="budgets-where-the-cap-is"><a class="anchor" href="#budgets-where-the-cap-is" aria-label="Link to this section"></a>Budgets: where the cap is</h2>
+<p>This is the section to read if you came for budgets. The bundled gateway is provisioned for isolation. The runbook sets up teams, deployments and scoped keys, and it describes no per-key budget on the proxy.</p>
+<p>The budget is in Celmis itself, per workspace:</p>
+<ul>
+<li>Every model call writes one row to a spend ledger: chat answers, review agents and embeddings alike.</li>
+<li>A workspace can have a monthly cap in US dollars. No cap, or a cap of 0, means unlimited, and that is the default.</li>
+<li>Only a hard-stop budget refuses calls. Without hard stop, the workspace is only reported as over its alert threshold, which defaults to 80%.</li>
+<li>In <code>multi_tenant</code> mode, a budget that cannot be read refuses calls instead of silently removing the cap.</li>
+</ul>
+<p>Spend is broken down by surface, so a batch documentation build does not read as chat. Surfaces named in the source include <code>qa</code>, <code>review</code>, <code>embeddings</code>, <code>vault</code> for documentation builds, <code>agent</code>, <code>deps</code>, <code>automation</code> and <code>pr_chat</code>. The breakdown is on the Usage page, for workspace owners and admins.</p>
+<p>A review that meets an exhausted budget does not fail. It waits on a deferred list, nothing is posted to the pull request, and the workspace's notification channels get one <code>review_model_blocked</code> event.</p>
+<p>Over MCP the same numbers come from <code>get_spend</code> and <code>get_budget</code>.</p>
+<h2 id="using-a-gateway-you-already-run"><a class="anchor" href="#using-a-gateway-you-already-run" aria-label="Link to this section"></a>Using a gateway you already run</h2>
+<p>A workspace admin adds an existing LiteLLM proxy as a provider in Settings, LLM. There is no environment fallback for it. The rules:</p>
+<ul>
+<li>the URL must be <code>https</code> and resolve to public addresses, with no redirects;</li>
+<li>it is saved only after <code>/v1/models</code> answers with that key;</li>
+<li>URL and key are stored encrypted, and model pickers list what the proxy serves.</li>
+</ul>
+<p>A proxy on your LAN needs its host listed by the operator:</p>
+<pre><code class="language-dotenv">LITELLM_PROXY_ALLOWED_HOSTS=[&quot;litellm.corp.internal&quot;]
+</code></pre>
+<h2 id="when-the-proxy-misbehaves"><a class="anchor" href="#when-the-proxy-misbehaves" aria-label="Link to this section"></a>When the proxy misbehaves</h2>
+<p>The bundled gateway fails soft. Any refusal from the proxy is logged without a secret and reported as &quot;no route&quot;, so the call falls back to the workspace's direct provider key. Provisioning is retried at most once a minute per workspace.</p>
+<p>To stop routing, remove <code>LITELLM_PROXY_URL</code> and redeploy. The app is back on the direct path, and the proxy keeps running harmlessly.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not set a budget per microservice. Budgets are per workspace in Celmis, and per key in your own gateway if you configure that there.</li>
+<li>It does not serve your other applications. The bundled proxy is reachable only inside the Celmis compose network and has no exposed admin UI.</li>
+<li>It does not rotate <code>LITELLM_SALT_KEY</code>. Recovery from a lost salt is dropping the proxy database and saving every workspace's provider keys again.</li>
+<li>It does not run as a hosted service. There is no cloud edition.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="do-i-need-the-gateway-to-use-celmis"><a class="anchor" href="#do-i-need-the-gateway-to-use-celmis" aria-label="Link to this section"></a>Do I need the gateway to use Celmis?</h3>
+<p>No. It is optional and off by default. Leave it off and provider keys are used directly.</p>
+<h3 id="can-i-give-each-team-its-own-spending-limit"><a class="anchor" href="#can-i-give-each-team-its-own-spending-limit" aria-label="Link to this section"></a>Can I give each team its own spending limit?</h3>
+<p>Yes, if each team is a workspace. Each workspace has its own monthly cap, and hard stop makes the cap refuse calls.</p>
+<h3 id="is-the-gateway-a-paid-feature"><a class="anchor" href="#is-the-gateway-a-paid-feature" aria-label="Link to this section"></a>Is the gateway a paid feature?</h3>
+<p>No. The licensed features are single sign-on, review analytics and making a repository share. Celmis is free for up to five people, and the paid plans are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Start with the <a href="/docs/guide/#quick-start">guide</a> for the base install. For local models, see <a href="/ai-code-review-local-models/">AI code review with local models</a> and <a href="/air-gapped-ai-code-review/">air-gapped AI code review</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#two-ways-to-use-litellm-with-celmis">Two ways to use LiteLLM with Celmis</a></li><li><a class="lvl2" href="#the-bundled-gateway-what-the-runbook-sets-up">The bundled gateway: what the runbook sets up</a></li><li><a class="lvl2" href="#keys-what-changes-when-the-gateway-is-on">Keys: what changes when the gateway is on</a></li><li><a class="lvl2" href="#budgets-where-the-cap-is">Budgets: where the cap is</a></li><li><a class="lvl2" href="#using-a-gateway-you-already-run">Using a gateway you already run</a></li><li><a class="lvl2" href="#when-the-proxy-misbehaves">When the proxy misbehaves</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#do-i-need-the-gateway-to-use-celmis">Do I need the gateway to use Celmis?</a></li><li><a class="lvl3" href="#can-i-give-each-team-its-own-spending-limit">Can I give each team its own spending limit?</a></li><li><a class="lvl3" href="#is-the-gateway-a-paid-feature">Is the gateway a paid feature?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

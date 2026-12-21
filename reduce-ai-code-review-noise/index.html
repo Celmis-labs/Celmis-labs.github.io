@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to reduce AI code review noise and false positives — Celmis</title>
+<meta name="description" content="AI code review too noisy? The settings that cut it in Celmis: severity floor, comment cap, rule deny-list, learned filter, and what an audit of 79 found.">
+<link rel="canonical" href="https://celmis.app/reduce-ai-code-review-noise/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to reduce AI code review noise and false positives — Celmis">
+<meta property="og:description" content="AI code review too noisy? The settings that cut it in Celmis: severity floor, comment cap, rule deny-list, learned filter, and what an audit of 79 found.">
+<meta property="og:url" content="https://celmis.app/reduce-ai-code-review-noise/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to reduce AI code review noise and false positives","description":"AI code review too noisy? The settings that cut it in Celmis: severity floor, comment cap, rule deny-list, learned filter, and what an audit of 79 found.","url":"https://celmis.app/reduce-ai-code-review-noise/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">How to reduce AI code review noise and false positives</h1>
+    <p class="docsub">AI code review too noisy? The settings that cut it in Celmis: severity floor, comment cap, rule deny-list, learned filter, and what an audit of 79 found.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>An AI code reviewer gets quieter in three places: before the model runs, by giving it the code it needs; after it runs, by filters that are code and not prompt text; and at the pull request, by a severity floor and a cap. Celmis has a setting for each, and a published audit of 79 findings a benchmark scored false shows which of them matter. This page lists the settings in the order worth trying.</p>
+<h2 id="start-with-a-dry-run-and-a-count"><a class="anchor" href="#start-with-a-dry-run-and-a-count" aria-label="Link to this section"></a>Start with a dry run and a count</h2>
+<p>Run the reviewer on a handful of real pull requests without posting:</p>
+<pre><code class="language-bash">docker compose exec api analyzer review &lt;provider&gt; &lt;repo&gt; &lt;pr&gt;
+</code></pre>
+<p><code>--post</code> publishes, so leave it off. Read each finding against the code and sort it into three piles: useful (you would act on it), noise (true but trivial), wrong. The documented rule for what to do next is short:</p>
+<ul>
+<li>one rule produces most of the noise: suppress that rule for the repository;</li>
+<li>one agent does: disable that agent;</li>
+<li>a project convention is missed: teach it with <code>@celmis remember: &lt;rule&gt;</code>.</li>
+</ul>
+<h2 id="the-deterministic-prefilter"><a class="anchor" href="#the-deterministic-prefilter" aria-label="Link to this section"></a>The deterministic prefilter</h2>
+<p>Every review passes a prefilter that uses no model. It runs in a fixed order:</p>
+<ol>
+<li>a rule deny-list;</li>
+<li>exact deduplication by file, line and rule, for the case where several agents hit one line;</li>
+<li>clustering of near-duplicates by file and rule, so one defect repeated down a file becomes one finding that lists every line;</li>
+<li>the same across files at a stricter threshold;</li>
+<li>a confidence floor;</li>
+<li>a severity sort, because the cap below cuts from the end of the list.</li>
+</ol>
+<p>The deny-list ships with six categories, each under two rule prefixes:</p>
+<pre><code class="language-text">tests.no-coverage      defect.no-coverage
+quality.todo           defect.todo
+quality.typing         defect.typing
+quality.duplication    defect.duplication
+quality.maintainability defect.maintainability
+quality.magic_numbers  defect.magic_numbers
+</code></pre>
+<p>On a 14 pull request slice of the benchmark these categories produced six or seven false positives and not one true positive.</p>
+<p>A repository policy can replace the whole set, and an empty list hides nothing. For the whole installation the variable is <code>REVIEW_SUPPRESSED_RULES</code>, a JSON list.</p>
+<h2 id="the-severity-floor-and-the-cap"><a class="anchor" href="#the-severity-floor-and-the-cap" aria-label="Link to this section"></a>The severity floor and the cap</h2>
+<p>Two settings decide what reaches the pull request. Both are inherited: a repository value wins over the workspace default, which wins over the built-in.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Built-in</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>comment_min_severity</code></td>
+<td><code>info</code></td>
+<td>Findings below it are kept for the web app and never reach the pull request</td>
+</tr>
+<tr>
+<td><code>max_inline_comments</code></td>
+<td>20</td>
+<td>Inline comments per review, from 1 to 100</td>
+</tr>
+</tbody>
+</table></div>
+<p>The floor applies to everything a person sees. Since release 3.1.1 a hidden finding is left out of the inline comments and also out of the counts, the breakdown, the verdict and the description. Before that, a review could say &quot;1 warning&quot; above a diff with nothing to read. The bug is described in <a href="/writing/a-review-that-says-nothing-when-there-is-nothing-to-say/">a review that says nothing when there is nothing to say</a>.</p>
+<h2 id="fewer-reviews-fewer-files"><a class="anchor" href="#fewer-reviews-fewer-files" aria-label="Link to this section"></a>Fewer reviews, fewer files</h2>
+<p>Some noise is a review that should not have run.</p>
+<ul>
+<li><code>ignore_globs</code> lists files that are never reviewed.</li>
+<li><code>ignored_title_keywords</code> skips a pull request whose title contains a word such as <code>WIP</code> or <code>[skip review]</code>.</li>
+<li><code>run_on_drafts</code> is off, so drafts are not reviewed.</li>
+<li><code>review_cadence</code> set to <code>auto_pause</code> stops automatic reviews after 3 pushes within 15 minutes. <code>@celmis start-review</code> resumes.</li>
+</ul>
+<h2 id="let-the-teams-reactions-filter"><a class="anchor" href="#let-the-teams-reactions-filter" aria-label="Link to this section"></a>Let the team's reactions filter</h2>
+<p>A reply such as &quot;false positive&quot; or &quot;by design&quot; in a finding's thread, a thumb, or <code>@celmis dismiss</code> becomes a signal. A later finding is left out when enough people dismissed the same thing: one dismissal for an exact repeat, two distinct pairs of pull request and person otherwise. A critical finding is never hidden this way.</p>
+<p>The setting is <code>learning_suppression</code>, and its built-in value is <code>shadow</code>. In shadow mode every finding is still posted and the summary reports how many the filter would have hidden. Leave it there for a few weeks, then switch it to <code>on</code>.</p>
+<h2 id="the-optional-model-veto"><a class="anchor" href="#the-optional-model-veto" aria-label="Link to this section"></a>The optional model veto</h2>
+<p>There is also a second model call that judges findings, <code>REVIEW_VERIFIER_ENABLED</code>. It is off by default, and the reason is a measurement. On the same 14 pull request slice, an earlier version of the veto raised precision from 43.6% to 62.5% and cut recall from 45.3% to 18.9%. It deleted true positives.</p>
+<p>The veto was rebuilt. It now sees repository evidence for each finding, the file around the line and grep hits for the symbols named, and it drops a finding only when that evidence refutes it, with a one-line reason. The source says plainly that this version has not been re-run on the benchmark. It is switched on per repository.</p>
+<h2 id="what-the-audit-of-79-false-positives-found"><a class="anchor" href="#what-the-audit-of-79-false-positives-found" aria-label="Link to this section"></a>What the audit of 79 false positives found</h2>
+<p>On the Martian Code Review Bench offline set one judge scored 79 Celmis findings as false positives. Each was opened in the source at the reviewed commit. Thirty-three are real defects the gold set does not contain, 38 are genuinely wrong, and 8 could not be settled.</p>
+<p>Twenty-four of the 38 wrong findings share four causes:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The named method exists and does the opposite of what the claim assumes</td>
+<td>11</td>
+</tr>
+<tr>
+<td>The identifier is declared in the same file, outside the excerpt shown</td>
+<td>7</td>
+</tr>
+<tr>
+<td>The reasoning starts from a state that cannot occur</td>
+<td>4</td>
+</tr>
+<tr>
+<td>The construct named is not in the file</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of the four is cured by a stricter severity floor. All four are about what the model was shown. The second is the one more context addresses directly, and <code>REVIEW_CODE_CONTEXT_ENABLED</code> (on by default) gives the defect agent the enclosing function of each hunk, call sites and same-file callees.</p>
+<p>The practical lesson: a floor hides wrong findings, context prevents them. Read <a href="/writing/auditing-79-false-positives/">the full audit</a> before deciding where your own noise comes from.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not promise a false-positive rate. The measured precision on the benchmark was 48.0% under the audited judge, and it has not been re-measured since the 3.x changes.</li>
+<li>It does not let the learned filter hide a critical finding, or one proven by a rule that matched text.</li>
+<li>It does not approve on its own. A review approves a clean pull request only when the repository turns on <code>approve_when_clean</code>.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="what-is-the-fastest-way-to-make-the-reviewer-quieter"><a class="anchor" href="#what-is-the-fastest-way-to-make-the-reviewer-quieter" aria-label="Link to this section"></a>What is the fastest way to make the reviewer quieter?</h3>
+<p>Raise <code>comment_min_severity</code> for the repository and lower <code>max_inline_comments</code>. Both take effect on the next review and neither discards the stored findings.</p>
+<h3 id="can-i-turn-off-one-category-of-comments"><a class="anchor" href="#can-i-turn-off-one-category-of-comments" aria-label="Link to this section"></a>Can I turn off one category of comments?</h3>
+<p>Yes. Put its rule id in the repository's suppressed rules, or disable the agent that produces it. The rule id is in the footer of every inline comment.</p>
+<h3 id="should-i-enable-the-model-veto"><a class="anchor" href="#should-i-enable-the-model-veto" aria-label="Link to this section"></a>Should I enable the model veto?</h3>
+<p>Only after a dry run shows wrong findings that survive the prefilter. It costs one more model call per review and its effect on precision has not been measured in its current form.</p>
+<p>Every setting is in the <a href="/docs/guide/">guide</a>, the wider setup in <a href="/self-hosted-ai-code-review/">self-hosted AI code review</a>, and model choice in <a href="/ai-code-review-local-models/">AI code review with local models</a>. The <a href="/compare/">comparison</a> and <a href="/pricing/">pricing</a> pages cover cost. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#start-with-a-dry-run-and-a-count">Start with a dry run and a count</a></li><li><a class="lvl2" href="#the-deterministic-prefilter">The deterministic prefilter</a></li><li><a class="lvl2" href="#the-severity-floor-and-the-cap">The severity floor and the cap</a></li><li><a class="lvl2" href="#fewer-reviews-fewer-files">Fewer reviews, fewer files</a></li><li><a class="lvl2" href="#let-the-teams-reactions-filter">Let the team&#x27;s reactions filter</a></li><li><a class="lvl2" href="#the-optional-model-veto">The optional model veto</a></li><li><a class="lvl2" href="#what-the-audit-of-79-false-positives-found">What the audit of 79 false positives found</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#what-is-the-fastest-way-to-make-the-reviewer-quieter">What is the fastest way to make the reviewer quieter?</a></li><li><a class="lvl3" href="#can-i-turn-off-one-category-of-comments">Can I turn off one category of comments?</a></li><li><a class="lvl3" href="#should-i-enable-the-model-veto">Should I enable the model veto?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

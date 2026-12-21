@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self-hosted alternative to GitHub Copilot code review — Celmis</title>
+<meta name="description" content="Copilot code review runs in GitHub&#x27;s cloud on a model GitHub selects. Celmis is self-hosted, uses your own model keys and is free for five people.">
+<link rel="canonical" href="https://celmis.app/github-copilot-code-review-alternative/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Self-hosted alternative to GitHub Copilot code review — Celmis">
+<meta property="og:description" content="Copilot code review runs in GitHub&#x27;s cloud on a model GitHub selects. Celmis is self-hosted, uses your own model keys and is free for five people.">
+<meta property="og:url" content="https://celmis.app/github-copilot-code-review-alternative/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Self-hosted alternative to GitHub Copilot code review","description":"Copilot code review runs in GitHub's cloud on a model GitHub selects. Celmis is self-hosted, uses your own model keys and is free for five people.","url":"https://celmis.app/github-copilot-code-review-alternative/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Compare</a></p>
+    <h1 class="docttl">Self-hosted alternative to GitHub Copilot code review</h1>
+    <p class="docsub">Copilot code review runs in GitHub&#x27;s cloud on a model GitHub selects. Celmis is self-hosted, uses your own model keys and is free for five people.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>GitHub Copilot code review runs in GitHub's cloud on a model GitHub selects. GitHub's documentation says model switching is not supported for code review, and that Copilot is not currently available for GitHub Enterprise Server. Celmis is a self-hosted alternative for teams that need the reviewer on their own machine and the model calls on their own keys, including a local model. For a team that lives on GitHub.com and already pays for Copilot, the built-in review is the shorter path.</p>
+<p>The facts about Copilot below are paraphrased from GitHub's documentation as read on 21 December 2026. Links are listed at the end.</p>
+<h2 id="how-copilot-code-review-is-offered"><a class="anchor" href="#how-copilot-code-review-is-offered" aria-label="Link to this section"></a>How Copilot code review is offered</h2>
+<p>Copilot code review is part of the paid Copilot plans. The documentation lists it for Copilot Pro, Pro+ and Max, and for Copilot Business and Copilot Enterprise licences. The Free plan does not include it.</p>
+<p>The plans page gives $19 per granted seat a month for Business and $39 for Enterprise. Each seat carries a monthly allowance of AI credits: 1,900 on Business and 3,900 on Enterprise.</p>
+<p>A review is not free within the seat. The documentation says each review of a pull request, or of code in an IDE, consumes AI credits. It gives average estimates per review by effort level: about $0.25 on Lite, $1.50 on Balanced and $10 on Max. The agentic parts run on GitHub Actions runners.</p>
+<p>Reviews follow repository custom instructions, including <code>.github/copilot-instructions.md</code> and <code>AGENTS.md</code>. By default a Copilot review does not count toward required approvals. Copilot approvals can be turned on, and then its approving review counts.</p>
+<h2 id="own-keys-and-own-servers"><a class="anchor" href="#own-keys-and-own-servers" aria-label="Link to this section"></a>Own keys and own servers</h2>
+<p>GitHub documents a bring-your-own-key feature, in public preview, with Anthropic, AWS Bedrock, Google AI Studio, Microsoft Foundry, OpenAI, xAI and OpenAI-compatible providers. That page says it applies to Copilot Chat, Copilot CLI and IDEs. It does not list code review, and the code review page says the model cannot be switched.</p>
+<p>There is no self-hosted Copilot. The plans page states that Copilot is not currently available for GitHub Enterprise Server.</p>
+<h2 id="comparison-table"><a class="anchor" href="#comparison-table" aria-label="Link to this section"></a>Comparison table</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Copilot code review</th>
+<th>Celmis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where the review runs</td>
+<td>GitHub's cloud, with GitHub Actions runners</td>
+<td>Your machine, under <code>docker compose</code></td>
+</tr>
+<tr>
+<td>Self-hosted edition</td>
+<td>None. Not available for GitHub Enterprise Server</td>
+<td>The only edition</td>
+</tr>
+<tr>
+<td>Model for review</td>
+<td>Chosen by GitHub. Switching is not supported</td>
+<td>Your provider and key, or a local OpenAI-compatible server</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>$19 or $39 a seat a month, and each review draws AI credits</td>
+<td>$0 up to 5 people. $15 a seat a month for 6 to 50, $29 for 6 to 200, billed yearly. Model usage goes to your provider</td>
+</tr>
+<tr>
+<td>Forges</td>
+<td>GitHub</td>
+<td>GitHub, GitLab, Bitbucket Cloud</td>
+</tr>
+<tr>
+<td>Approval</td>
+<td>Does not count toward required approvals unless enabled</td>
+<td>Approves only when the repository turns on <code>approve_when_clean</code></td>
+</tr>
+<tr>
+<td>Code completion</td>
+<td>Yes, Copilot's main product</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Other repositories</td>
+<td>The documentation describes context from the repository under review</td>
+<td>Consumers in other repositories named, from route and package contracts</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>A hosted GitHub service</td>
+<td>Public repository, AGPL-3.0 core</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-changes-with-your-own-keys"><a class="anchor" href="#what-changes-with-your-own-keys" aria-label="Link to this section"></a>What changes with your own keys</h2>
+<p>With Celmis the model bill is a line on your own provider account. Celmis adds nothing to it and has no credit system. A workspace can set a monthly spending cap that refuses further calls.</p>
+<p>The provider can be a cloud service or a server you run, such as Ollama, vLLM or llama.cpp, for chat, review and embeddings. With a local server no code leaves the network. Celmis has no telemetry.</p>
+<h2 id="what-celmis-reviews-against"><a class="anchor" href="#what-celmis-reviews-against" aria-label="Link to this section"></a>What Celmis reviews against</h2>
+<p>Celmis indexes all of a team's repositories into a symbol graph, built with tree-sitter and no model. Per repository it also records the HTTP routes served and called and the packages published and imported, in Python, TypeScript and JavaScript, Go and Java.</p>
+<p>In review these contracts link repositories. When a pull request removes a route, changes its method or path, or makes a parameter required, the review names the consumers in other repositories with file and line. It is not a graph of every function call, and a repository without such facts is reported as not checked.</p>
+<p>The index also answers questions across repositories, backs a dependency audit with an SBOM, and serves coding agents over <a href="/mcp/">MCP</a>.</p>
+<h2 id="where-copilot-is-the-better-choice"><a class="anchor" href="#where-copilot-is-the-better-choice" aria-label="Link to this section"></a>Where Copilot is the better choice</h2>
+<ul>
+<li><strong>You already pay for Copilot on GitHub.com.</strong> Review is included in the licence, drawing on credits the seat carries. There is nothing to install.</li>
+<li><strong>You want completion, chat and review from one vendor.</strong> Celmis has no code completion and no IDE autocomplete.</li>
+<li><strong>You want review before the push.</strong> Copilot reviews code in VS Code, Visual Studio, JetBrains IDEs and Xcode. Celmis reviews pull and merge requests.</li>
+<li><strong>You have no one to run a server.</strong> Celmis needs a Docker host and someone to update it.</li>
+<li><strong>You have more than 200 developers.</strong> Copilot Business and Enterprise are priced per seat on a public page. Celmis above 200 seats is agreed individually.</li>
+</ul>
+<h2 id="the-benchmark-stated-plainly"><a class="anchor" href="#the-benchmark-stated-plainly" aria-label="Link to this section"></a>The benchmark, stated plainly</h2>
+<p>Celmis is 17th of 50 on the Martian Code Review Bench offline set. Our own front page calls that not flattering. We give no figure for Copilot. Try both on the same pull request.</p>
+<h2 id="when-celmis-is-the-wrong-choice"><a class="anchor" href="#when-celmis-is-the-wrong-choice" aria-label="Link to this section"></a>When Celmis is the wrong choice</h2>
+<ul>
+<li>Your code is on GitHub.com and may be processed there. Copilot review is then simpler.</li>
+<li>You need an IDE assistant. Celmis is not one.</li>
+<li>You want review only and will not use the index.</li>
+<li>You need a support contract. Celmis support is best effort by email.</li>
+<li>Your forge is Azure DevOps or another host that Celmis does not support.</li>
+</ul>
+<h2 id="cost-for-ten-people"><a class="anchor" href="#cost-for-ten-people" aria-label="Link to this section"></a>Cost for ten people</h2>
+<p>Ten people on Celmis Team pay $1,800 a year for the licence, then their own model provider. Ten Copilot Business seats are $2,280 a year at the published price, with reviews drawing on the included credits. Copilot's sum also buys completion and chat. Plans are on the <a href="/pricing/">pricing page</a>, and other vendors are on the <a href="/compare/">comparison page</a>. See also <a href="/gitlab-duo-alternative/">the GitLab Duo comparison</a>.</p>
+<h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
+<p>Celmis starts with one clone and one <code>docker compose</code> command. The <a href="/docs/guide/">guide</a> covers the install, the GitHub token and a dry-run review that posts nothing.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 21 December 2026.</p>
+<ul>
+<li>GitHub Copilot plans: https://docs.github.com/en/copilot/get-started/plans</li>
+<li>About Copilot code review: https://docs.github.com/en/copilot/concepts/agents/code-review</li>
+<li>Using your own API keys with Copilot: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-your-own-api-keys</li>
+<li>Celmis source and benchmark results: https://github.com/Celmis-labs/Celmis</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#how-copilot-code-review-is-offered">How Copilot code review is offered</a></li><li><a class="lvl2" href="#own-keys-and-own-servers">Own keys and own servers</a></li><li><a class="lvl2" href="#comparison-table">Comparison table</a></li><li><a class="lvl2" href="#what-changes-with-your-own-keys">What changes with your own keys</a></li><li><a class="lvl2" href="#what-celmis-reviews-against">What Celmis reviews against</a></li><li><a class="lvl2" href="#where-copilot-is-the-better-choice">Where Copilot is the better choice</a></li><li><a class="lvl2" href="#the-benchmark-stated-plainly">The benchmark, stated plainly</a></li><li><a class="lvl2" href="#when-celmis-is-the-wrong-choice">When Celmis is the wrong choice</a></li><li><a class="lvl2" href="#cost-for-ten-people">Cost for ten people</a></li><li><a class="lvl2" href="#try-it">Try it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

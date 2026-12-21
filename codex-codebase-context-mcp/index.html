@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give Codex context about all your repositories over MCP — Celmis</title>
+<meta name="description" content="Connect Codex to a self-hosted index of every repository: the plugin package for your server, the install commands, the hook trust step and sign-in.">
+<link rel="canonical" href="https://celmis.app/codex-codebase-context-mcp/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Give Codex context about all your repositories over MCP — Celmis">
+<meta property="og:description" content="Connect Codex to a self-hosted index of every repository: the plugin package for your server, the install commands, the hook trust step and sign-in.">
+<meta property="og:url" content="https://celmis.app/codex-codebase-context-mcp/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Give Codex context about all your repositories over MCP","description":"Connect Codex to a self-hosted index of every repository: the plugin package for your server, the install commands, the hook trust step and sign-in.","url":"https://celmis.app/codex-codebase-context-mcp/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Give Codex context about all your repositories over MCP</h1>
+    <p class="docsub">Connect Codex to a self-hosted index of every repository: the plugin package for your server, the install commands, the hook trust step and sign-in.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Codex works in the checkout it was started in and searches it with the shell. To give it context about all your repositories, connect it to an MCP server that answers from an index of every one of them. Celmis ships a Codex plugin package for this: the MCP server entry, two skills and hooks, built for your own server's address, with sign-in in the browser.</p>
+<h2 id="get-the-package-for-your-server"><a class="anchor" href="#get-the-package-for-your-server" aria-label="Link to this section"></a>Get the package for your server</h2>
+<p>A package carries the address of one Celmis server in its <code>mcp.json</code>. The Agent Plugins standard allows no variable in that address, so the package is built per server. There are two ways to get it.</p>
+<p>Download it from your own server. No sign-in is needed, because the zip holds only the skills, the hook script, the manifests and the server's own address, never a token:</p>
+<pre><code class="language-text">https://celmis.example.com/backend/client-plugins/codex.zip
+</code></pre>
+<p>Or build it from a clone of the product repository:</p>
+<pre><code class="language-bash">python packaging/build_plugins.py --client codex --url https://celmis.example.com/backend --out ./celmis-codex --marketplace
+</code></pre>
+<p><code>--url</code> is the address the web app's MCP settings show, without <code>/mcp/</code>. The server refuses to build a package for an address that is not https and answers 409.</p>
+<h2 id="install-it-in-codex"><a class="anchor" href="#install-it-in-codex" aria-label="Link to this section"></a>Install it in Codex</h2>
+<p>The <code>codex</code> package comes as a marketplace folder, which is what Codex's install command takes:</p>
+<pre><code class="language-bash">unzip celmis-code-codex.zip            # gives celmis-marketplace/
+codex plugin marketplace add ./celmis-marketplace
+codex                                   # then type /plugins, install celmis-code, start a new session
+</code></pre>
+<p>Then sign in. A plugin may ask during install or at first use. If the Celmis tools answer that you are not signed in, run <code>codex mcp login &lt;server&gt;</code>. The server name a plugin's server gets is unconfirmed in Codex's documentation, so use the name Codex shows for it.</p>
+<p>The sign-in itself happens in the browser on your Celmis server. You sign in as usual, pick a workspace and press Allow. The client gets an access token for one hour and a refresh token that rotates on every use.</p>
+<h2 id="review-and-trust-the-hooks"><a class="anchor" href="#review-and-trust-the-hooks" aria-label="Link to this section"></a>Review and trust the hooks</h2>
+<p>This step is specific to Codex and easy to miss. Codex does not run a plugin hook until you have reviewed and trusted it:</p>
+<ul>
+<li>in the CLI, type <code>/hooks</code>;</li>
+<li>in the desktop app, open Settings, Hooks.</li>
+</ul>
+<p>A changed script needs a new review. The hooks need <code>python3</code> on the <code>PATH</code> and a POSIX shell. On Windows this is unconfirmed, because the package sets no <code>commandWindows</code>.</p>
+<p>There is one more caveat, stated as found. One Codex document says plugin hooks work only for plugins installed manually in the desktop app, and another does not mention the limit. If the hooks do not run, the skills and the MCP server still work.</p>
+<p>What the hooks do in Codex:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session start</td>
+<td>One note: the tools, how to sign in, which checkout this is</td>
+</tr>
+<tr>
+<td>Before a search</td>
+<td>On <code>Bash</code>, a one-time nudge when <code>rg</code>, <code>grep</code> or <code>git grep</code> looks for a symbol</td>
+</tr>
+<tr>
+<td>After a Celmis tool</td>
+<td>The dirty-guard: names the files an answer cites that differ in your checkout</td>
+</tr>
+</tbody>
+</table></div>
+<p>Codex's search is the shell, not a Grep tool. So the nudge reads the command line of <code>rg</code>, <code>grep</code> and <code>git grep</code> and says nothing about other commands.</p>
+<h2 id="what-the-codex-package-has-and-lacks"><a class="anchor" href="#what-the-codex-package-has-and-lacks" aria-label="Link to this section"></a>What the Codex package has and lacks</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>In the Codex package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manifest</td>
+<td><code>plugin.json</code> plus <code>extensions.com.openai.interface</code></td>
+</tr>
+<tr>
+<td>Skills <code>celmis-search</code> and <code>celmis-docs</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td>MCP server <code>celmis</code> (<code>mcp.json</code>)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Subagent <code>celmis-explore</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td>Marketplace file</td>
+<td><code>.agents/plugins/marketplace.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no subagent for Codex. Its custom agents are TOML files in <code>~/.codex/agents/</code>, and its documentation does not say a plugin may bundle one. Codex also documents no tool allowlist for an agent, so the Claude Code plugin's list of allowed tools has no equivalent.</p>
+<p>These facts about Codex were read in its published documentation on 9 December 2026.</p>
+<h2 id="what-codex-gains"><a class="anchor" href="#what-codex-gains" aria-label="Link to this section"></a>What Codex gains</h2>
+<p>The <code>celmis-search</code> skill teaches the order: <code>repos</code>, <code>find</code>, <code>outline</code>, <code>read_symbol</code>, <code>refs</code>. With it, Codex can answer questions that a shell search of one checkout cannot:</p>
+<ul>
+<li>which repositories exist and how fresh each index is (<code>repos</code>);</li>
+<li>where a symbol is defined across all of them (<code>find</code>);</li>
+<li>the body of one function, read from the indexed commit (<code>read_symbol</code>);</li>
+<li>who calls it (<code>refs</code>);</li>
+<li>how another service connects to its database or authorises requests, as code to copy with variable names and never values (<code>howto</code>);</li>
+<li>what the team's own checklists and API examples say about the task at hand (<code>brief</code>, then <code>skills</code>).</li>
+</ul>
+<p>The <code>celmis-docs</code> skill tells the agent to read a service's documentation before a change and to keep it current in the same commit as the code.</p>
+<p>Every answer begins with the revision it describes:</p>
+<pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
+</code></pre>
+<p>Answers are short by design. A <code>find</code>, <code>outline</code>, <code>read_symbol</code>, <code>refs</code> or <code>grep</code> answer is typically 40 to 150 tokens, with a hard ceiling of about 4,000. The full tool list is on the <a href="/mcp/">MCP page</a>. The case for a code index next to an agent is made in <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
+<h2 id="if-sign-in-is-refused"><a class="anchor" href="#if-sign-in-is-refused" aria-label="Link to this section"></a>If sign-in is refused</h2>
+<p>The server must allow browser connections. That is the case when <code>CELMIS_MCP_SELF_SERVICE</code> is on, when a superadmin issued a grant for you, or when you may issue tokens. Otherwise the consent page says to ask an administrator.</p>
+<p>Where browser connections stay off, a client needs a token in its own MCP settings. Tokens are per person and name the repositories they reach:</p>
+<pre><code class="language-bash">docker compose exec api analyzer mcp issue-token \
+  --user dev@example.com --workspace acme --repos 'acme/shop-*' --days 30
+</code></pre>
+<p>The Celmis documentation does not describe token setup for Codex, so follow Codex's own MCP documentation.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not see uncommitted work. Line numbers belong to the indexed commit, and the dirty-guard names files that differ locally.</li>
+<li>It does not resolve calls between repositories. Across repositories <code>refs</code> matches the name, a heuristic. Contract links between repositories are used in <a href="/breaking-change-detection-across-repositories/">pull-request review</a>.</li>
+<li>It does not guarantee the hooks run. They depend on Codex's trust step and on a POSIX shell.</li>
+<li>It does not widen access. A repository you may not read is absent, and secret files are never searched.</li>
+<li>It does not exist as a hosted service. You run Celmis under <code>docker compose</code> on one machine first.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="does-the-codex-plugin-need-a-token"><a class="anchor" href="#does-the-codex-plugin-need-a-token" aria-label="Link to this section"></a>Does the Codex plugin need a token?</h3>
+<p>No. No package has a token, a header or an auth setting. Codex signs in to the server in the browser.</p>
+<h3 id="why-do-the-hooks-not-fire"><a class="anchor" href="#why-do-the-hooks-not-fire" aria-label="Link to this section"></a>Why do the hooks not fire?</h3>
+<p>Codex runs a plugin hook only after you review and trust it under <code>/hooks</code> or Settings, Hooks. A changed script needs a new review, and the skills and MCP server work without the hooks.</p>
+<h3 id="is-this-in-the-free-edition"><a class="anchor" href="#is-this-in-the-free-edition" aria-label="Link to this section"></a>Is this in the free edition?</h3>
+<p>Yes. The MCP server is in the free edition for up to five people, and paid plans are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Install the server with the <a href="/docs/guide/#quick-start">guide</a>. The same setup exists for <a href="/claude-code-codebase-context-mcp/">Claude Code</a> and <a href="/cursor-codebase-context-mcp/">Cursor</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#get-the-package-for-your-server">Get the package for your server</a></li><li><a class="lvl2" href="#install-it-in-codex">Install it in Codex</a></li><li><a class="lvl2" href="#review-and-trust-the-hooks">Review and trust the hooks</a></li><li><a class="lvl2" href="#what-the-codex-package-has-and-lacks">What the Codex package has and lacks</a></li><li><a class="lvl2" href="#what-codex-gains">What Codex gains</a></li><li><a class="lvl2" href="#if-sign-in-is-refused">If sign-in is refused</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-the-codex-plugin-need-a-token">Does the Codex plugin need a token?</a></li><li><a class="lvl3" href="#why-do-the-hooks-not-fire">Why do the hooks not fire?</a></li><li><a class="lvl3" href="#is-this-in-the-free-edition">Is this in the free edition?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

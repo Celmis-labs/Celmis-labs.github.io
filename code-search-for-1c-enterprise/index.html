@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code search and code intelligence for 1C:Enterprise (BSL) — Celmis</title>
+<meta name="description" content="What Celmis reads from a 1C:Enterprise configuration: BSL modules, calls, metadata objects and data flow, plus a static check for external files.">
+<link rel="canonical" href="https://celmis.app/code-search-for-1c-enterprise/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Code search and code intelligence for 1C:Enterprise (BSL) — Celmis">
+<meta property="og:description" content="What Celmis reads from a 1C:Enterprise configuration: BSL modules, calls, metadata objects and data flow, plus a static check for external files.">
+<meta property="og:url" content="https://celmis.app/code-search-for-1c-enterprise/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Code search and code intelligence for 1C:Enterprise (BSL)","description":"What Celmis reads from a 1C:Enterprise configuration: BSL modules, calls, metadata objects and data flow, plus a static check for external files.","url":"https://celmis.app/code-search-for-1c-enterprise/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Code search and code intelligence for 1C:Enterprise (BSL)</h1>
+    <p class="docsub">What Celmis reads from a 1C:Enterprise configuration: BSL modules, calls, metadata objects and data flow, plus a static check for external files.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Celmis reads a 1C:Enterprise configuration dump into the same code graph it builds for other languages: BSL modules, their procedures and functions, the calls between them, the metadata objects, and which methods read and write each register, catalog and document. You can then search it, ask questions about it with file and line citations, and query it from a coding agent over MCP. It runs on your own server, and 1C joined the graph in release 3.1.10.</p>
+<h2 id="what-is-parsed"><a class="anchor" href="#what-is-parsed" aria-label="Link to this section"></a>What is parsed</h2>
+<p><strong>Modules.</strong> <code>.bsl</code> modules and OneScript <code>.os</code> files. Procedures and functions become symbols, with:</p>
+<ul>
+<li>Russian or English keywords, case-insensitive;</li>
+<li>the <code>Async</code> prefix and the <code>Export</code> flag;</li>
+<li>the compiler directives above the header, such as <code>&amp;AtServer</code>;</li>
+<li>the comment block above the header as the docstring.</li>
+</ul>
+<p>A method is named <code>&lt;Module&gt;.&lt;Method&gt;</code>. The module name comes from where the file sits in the dump, and both layouts are understood:</p>
+<pre><code class="language-text">Designer dump   &lt;Type&gt;/&lt;Object&gt;/Ext/&lt;Kind&gt;.bsl          Catalogs.Items.ObjectModule
+                CommonModules/&lt;Name&gt;/Ext/Module.bsl     &lt;Name&gt;
+EDT layout      src/&lt;Type&gt;/&lt;Object&gt;/&lt;Kind&gt;.bsl
+                src/CommonModules/&lt;Name&gt;/Module.bsl
+anything else   the file stem
+</code></pre>
+<p><strong>Calls.</strong> Calls inside a module, <code>CommonModule.Method(</code> and <code>Manager.Object.Method(</code> become call edges. BSL names are matched case-insensitively.</p>
+<p><strong>Metadata.</strong> Each object of a Designer configuration dump, such as <code>Catalogs/&lt;Object&gt;.xml</code>, documents, registers, reports, enums and subsystems, is a symbol named <code>&lt;Type&gt;.&lt;Object&gt;</code>. Its docstring holds the object's synonyms in every language of the file, plus its fields. A module is linked to the object it belongs to, a method to each data object its code or query text names, and a subsystem to its content.</p>
+<p><strong>Data flow.</strong> Since release 3.1.13 the graph has READS and WRITES edges from a method to the registers, catalogs and documents its statements touch, each with the statement's line. Reads come from query tables (FROM and JOIN; a virtual table or a tabular section counts as its object) and manager calls. Writes come from register movements, record sets, objects written through a variable, and constants set.</p>
+<p>One detail differs from the other languages. BSL has no tree-sitter grammar in the language pack Celmis uses, so the BSL reader works on the text line by line. No model takes part in building the graph either way.</p>
+<h2 id="index-a-configuration-and-check-what-was-read"><a class="anchor" href="#index-a-configuration-and-check-what-was-read" aria-label="Link to this section"></a>Index a configuration and check what was read</h2>
+<p>Connect the repository that holds the dump like any other, or upload it as an archive. Then see what parsed:</p>
+<pre><code class="language-bash">docker compose exec api analyzer graph-stats &lt;repo&gt;
+</code></pre>
+<p>A repository indexed before 3.1.10 gets the 1C graph on its next full index. One indexed before 3.1.13 needs a reindex for data flow.</p>
+<h2 id="search-it"><a class="anchor" href="#search-it" aria-label="Link to this section"></a>Search it</h2>
+<p>The search tools answer for a method, an object, and the <code>CommonModule.Method</code> spelling a caller writes.</p>
+<ul>
+<li><code>find</code> matches a synonym too.</li>
+<li><code>read_symbol</code> and <code>refs</code> take a short or a full name. <code>Post</code> alone is every method of that name. <code>Documents.Acme.ObjectModule.Post</code> is that one method.</li>
+<li><code>refs</code> takes four extra modes for data: <code>reads</code> and <code>writes</code> go from a method to objects, <code>readers</code> and <code>writers</code> from an object to methods. A file the caller may not see shows on neither end.</li>
+</ul>
+<p>These tools are part of the MCP endpoint, so a coding agent can use them. See <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
+<h2 id="ask-questions-in-the-users-words"><a class="anchor" href="#ask-questions-in-the-users-words" aria-label="Link to this section"></a>Ask questions in the users' words</h2>
+<p>Questions work from the web chat, from <code>ask</code> over MCP, and from the command line:</p>
+<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot;
+</code></pre>
+<p>Over a 1C repository the question's words are matched against every symbol's name, docstring and signature, so against metadata synonyms too. They are matched as stems that ignore case endings and the differences between Russian and Ukrainian spelling. When a model is reachable, one short call restates the words in the language of the repository's identifiers. A question in one language can therefore reach code named in another.</p>
+<p>The matched method bodies go first into the prompt as line-ranged excerpts. A matched object or module is expanded into its methods, and the best methods' callees are followed within a character budget. Rows are filtered by the asker's access before they are scored.</p>
+<h2 id="check-a-file-that-is-in-no-repository"><a class="anchor" href="#check-a-file-that-is-in-no-repository" aria-label="Link to this section"></a>Check a file that is in no repository</h2>
+<p>A 1C task often arrives with one file: an external report somebody changed, or a <code>Form.bin</code> from a colleague's dump. The tool <code>inspect_external</code> checks such a file against a configuration. It accepts <code>.erf</code>, <code>.epf</code> and <code>Form.bin</code>.</p>
+<p>It first hands out a one-time upload link, valid 15 minutes, and the command for it:</p>
+<pre><code class="language-bash">curl -sS -F &quot;file=@Report.erf&quot; &lt;link&gt;
+</code></pre>
+<p>The upload answers a handle. Then:</p>
+<pre><code class="language-text">inspect_external(file=&quot;&lt;handle&gt;&quot;)
+inspect_external(file=&quot;&lt;handle&gt;&quot;, repo=&quot;&lt;configuration&gt;&quot;)
+</code></pre>
+<p>The first call says what the file holds: its kind, name, synonym, modules, ordinary forms with their event handlers, and templates.</p>
+<p>The second adds a comparison with the configuration:</p>
+<ul>
+<li>the counterpart object by name, and a diff by procedure of the object module and each form module;</li>
+<li>change markers, meaning task ids like <code>ABC-123</code> in comments with their dates, and a verdict: same, older, newer, diverged, or a guess by dates;</li>
+<li>static checks: block balance, calls of the module's own procedures and of common modules (exists, exported, number of arguments), metadata objects named in code and queries, enum values and predefined items, query fields, form handlers, templates and areas.</li>
+</ul>
+<p>The web app has the same check as a &quot;Check a file&quot; tab on the chats page and the agent page. The report downloads as PDF, DOCX or Markdown. Every table, number, name and code excerpt comes from the check. A model is optional and only words the explanations.</p>
+<p>An upload is kept 24 hours, at most 20 per person and 20 MB each, readable by its uploader only, and never indexed.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not run 1C code. Every answer of <code>inspect_external</code> says &quot;static check: nothing was run&quot;, and a clean report is not proof that the code works.</li>
+<li>It does not check managed forms or data composition schemas yet.</li>
+<li>It does not read a compiled or protected module. Such a module is reported as having no code.</li>
+<li>It does not document metadata objects for the EDT format. The documentation describes metadata symbols for a Designer dump, and module names for both layouts.</li>
+<li>It does not link a 1C configuration to other repositories by contract. Contract links cover HTTP routes and packages in Python, TypeScript and JavaScript, Go and Java. Across repositories, lookups match names. See <a href="/cross-repository-code-search/">cross-repository code search</a>.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="can-i-ask-about-an-object-by-the-name-users-see"><a class="anchor" href="#can-i-ask-about-an-object-by-the-name-users-see" aria-label="Link to this section"></a>Can I ask about an object by the name users see?</h3>
+<p>Yes. Synonyms from the metadata are part of each object's symbol, so search and questions match them.</p>
+<h3 id="which-dump-format-should-i-commit"><a class="anchor" href="#which-dump-format-should-i-commit" aria-label="Link to this section"></a>Which dump format should I commit?</h3>
+<p>Module code is read from both a Designer dump and an EDT project. Metadata objects with synonyms and fields are documented for the Designer dump.</p>
+<h3 id="is-1c-support-a-paid-feature"><a class="anchor" href="#is-1c-support-a-paid-feature" aria-label="Link to this section"></a>Is 1C support a paid feature?</h3>
+<p>No. It is listed with the other parsed languages, and the licensed features are single sign-on, review analytics and making a repository share. Celmis is free for up to five people, and plans are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Installation is in the <a href="/docs/guide/#quick-start">guide</a>. The wider picture is on <a href="/code-intelligence-platform/">code intelligence platform</a>, and a closed network setup on <a href="/air-gapped-ai-code-review/">air-gapped AI code review</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-is-parsed">What is parsed</a></li><li><a class="lvl2" href="#index-a-configuration-and-check-what-was-read">Index a configuration and check what was read</a></li><li><a class="lvl2" href="#search-it">Search it</a></li><li><a class="lvl2" href="#ask-questions-in-the-users-words">Ask questions in the users&#x27; words</a></li><li><a class="lvl2" href="#check-a-file-that-is-in-no-repository">Check a file that is in no repository</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#can-i-ask-about-an-object-by-the-name-users-see">Can I ask about an object by the name users see?</a></li><li><a class="lvl3" href="#which-dump-format-should-i-commit">Which dump format should I commit?</a></li><li><a class="lvl3" href="#is-1c-support-a-paid-feature">Is 1C support a paid feature?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

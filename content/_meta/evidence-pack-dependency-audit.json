@@ -1,0 +1,8 @@
+{
+ "slug": "evidence-pack-dependency-audit",
+ "path": "evidence-pack-dependency-audit",
+ "title": "A verifiable evidence pack for a dependency audit",
+ "blurb": "What is in a Celmis evidence pack, the offline verifier and its exit codes, and the limit: hashes prove consistency unless the manifest hash is published.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

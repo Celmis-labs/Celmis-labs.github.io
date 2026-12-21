@@ -1,0 +1,8 @@
+{
+ "slug": "self-hosted-code-review-sso",
+ "path": "self-hosted-code-review-sso",
+ "title": "Self-hosted AI code review with SSO (OIDC, Keycloak)",
+ "blurb": "Single sign-on in self-hosted Celmis: OIDC with Keycloak or any provider, the settings, free for five people, the plan above that, and the honest limits.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

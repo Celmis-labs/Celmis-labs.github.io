@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give Claude Code context about all your repositories (MCP) — Celmis</title>
+<meta name="description" content="Connect Claude Code to a self-hosted index of every repository: one command and a browser sign-in, or the celmis-code plugin with skills and hooks.">
+<link rel="canonical" href="https://celmis.app/claude-code-codebase-context-mcp/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Give Claude Code context about all your repositories (MCP) — Celmis">
+<meta property="og:description" content="Connect Claude Code to a self-hosted index of every repository: one command and a browser sign-in, or the celmis-code plugin with skills and hooks.">
+<meta property="og:url" content="https://celmis.app/claude-code-codebase-context-mcp/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Give Claude Code context about all your repositories (MCP)","description":"Connect Claude Code to a self-hosted index of every repository: one command and a browser sign-in, or the celmis-code plugin with skills and hooks.","url":"https://celmis.app/claude-code-codebase-context-mcp/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Give Claude Code context about all your repositories (MCP)</h1>
+    <p class="docsub">Connect Claude Code to a self-hosted index of every repository: one command and a browser sign-in, or the celmis-code plugin with skills and hooks.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Claude Code sees the repository it was started in. To give it context about all your repositories, connect it to an MCP server that holds an index of every one of them. With Celmis that is one command and a browser sign-in, or a plugin that also adds two skills, a subagent and three hooks.</p>
+<h2 id="option-1-one-command"><a class="anchor" href="#option-1-one-command" aria-label="Link to this section"></a>Option 1: one command</h2>
+<p>The address is your own Celmis server's. The web app shows it under Settings, MCP. On the bundled deployment it ends in <code>/backend/mcp/</code>.</p>
+<pre><code class="language-bash">claude mcp add --transport http celmis https://celmis.example.com/backend/mcp/
+</code></pre>
+<p>Then, inside Claude Code:</p>
+<ol>
+<li>Type <code>/mcp</code>.</li>
+<li>Choose <code>celmis</code>.</li>
+<li>Press Authenticate. The browser opens.</li>
+<li>Sign in as usual, pick the workspace and press Allow.</li>
+</ol>
+<p>To have the connection in every project, add <code>--scope user</code> to the command. No token is copied.</p>
+<p>If the consent page says the connection is not allowed, the server's administrator has not opened browser connections for you. It opens when <code>CELMIS_MCP_SELF_SERVICE</code> is on, when a superadmin issued a grant for you, or when you may issue tokens yourself.</p>
+<h2 id="option-2-the-celmis-code-plugin"><a class="anchor" href="#option-2-the-celmis-code-plugin" aria-label="Link to this section"></a>Option 2: the celmis-code plugin</h2>
+<p>The plugin connects the same endpoint and teaches Claude Code how to use it. Add the marketplace first, then install, one command at a time, at the Claude Code prompt:</p>
+<pre><code class="language-text">/plugin marketplace add Celmis-labs/Celmis
+</code></pre>
+<pre><code class="language-text">/plugin install celmis-code@celmis
+</code></pre>
+<p>The same two commands work from a plain terminal as <code>claude plugin marketplace add Celmis-labs/Celmis</code> and <code>claude plugin install celmis-code@celmis</code>.</p>
+<p>Installing from a terminal does not ask for the server address. If nothing asked, run this inside Claude Code:</p>
+<pre><code class="language-text">/plugin configure celmis-code@celmis
+</code></pre>
+<p>It asks for two values. Give the address with <code>https://</code>, no trailing slash and no <code>/mcp</code>, for example <code>https://celmis.example.com/backend</code>. Leave the token field empty: the browser sign-in needs no token. Restart Claude Code, run <code>/mcp</code>, choose <code>celmis</code> and press Authenticate.</p>
+<p>Do not also run <code>claude mcp add</code> when you use the plugin. The agent then gets two Celmis servers.</p>
+<h2 id="what-the-plugin-adds-and-where-it-keeps-things"><a class="anchor" href="#what-the-plugin-adds-and-where-it-keeps-things" aria-label="Link to this section"></a>What the plugin adds, and where it keeps things</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill <code>celmis-search</code></td>
+<td>The order of work: <code>repos</code>, <code>find</code>, <code>outline</code>, <code>read_symbol</code>, <code>refs</code>, with <code>grep</code> for literals and <code>brief</code> then <code>skills</code> at the start of a task</td>
+</tr>
+<tr>
+<td>Skill <code>celmis-docs</code></td>
+<td>Read a service's documentation before a change and update its cards in the same commit</td>
+</tr>
+<tr>
+<td>Subagent <code>celmis-explore</code></td>
+<td>Open-ended exploration that keeps search output out of the main conversation</td>
+</tr>
+<tr>
+<td>Hooks</td>
+<td>A start-up note, a one-time nudge when a Grep looks like a symbol search, and the dirty-guard</td>
+</tr>
+</tbody>
+</table></div>
+<p>The dirty-guard solves a real problem. An index answer describes a commit, and your checkout may differ. The hook compares the two and adds <code>[stale-locally] &lt;file&gt;</code> to an answer when a cited file has local changes, so the agent reads that file from disk.</p>
+<p>The address is not a secret. Claude Code writes it under <code>pluginConfigs</code> in <code>~/.claude/settings.json</code>. A token, if you give one, is declared sensitive: it goes to the macOS Keychain, or to <code>~/.claude/.credentials.json</code> on Linux and Windows. A project's own <code>pluginConfigs</code> is ignored on purpose, so a cloned repository cannot point the plugin at another server.</p>
+<p>Check the connection with three requests, one at a time:</p>
+<pre><code class="language-text">call celmis repos
+call celmis skills
+call celmis brief for: &lt;your task&gt;
+</code></pre>
+<h2 id="what-claude-code-can-ask-after-connecting"><a class="anchor" href="#what-claude-code-can-ask-after-connecting" aria-label="Link to this section"></a>What Claude Code can ask after connecting</h2>
+<p>A client that asks for no scopes gets read access. The consent page also offers the write scopes your role allows; <code>write:docs</code> is ticked there and the others are not, so untick it for a strictly read-only session. The code-reading tools are short and budgeted:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repos</code></td>
+<td>which repositories you can read, at what level, how fresh</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>ranked symbol search across your repositories</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td>the symbols of a file or a directory</td>
+</tr>
+<tr>
+<td><code>read_symbol</code></td>
+<td>one symbol's body from the indexed commit</td>
+</tr>
+<tr>
+<td><code>refs</code></td>
+<td>callers, callees or importers</td>
+</tr>
+<tr>
+<td><code>grep</code></td>
+<td>a literal or regex in committed text</td>
+</tr>
+<tr>
+<td><code>ask</code></td>
+<td>a written answer from the question pipeline, which costs one model call</td>
+</tr>
+<tr>
+<td><code>howto</code></td>
+<td>the code to copy for &quot;do it like service X&quot;, with variable names and never values</td>
+</tr>
+<tr>
+<td><code>brief</code>, <code>skills</code></td>
+<td>the workspace's own skills, checklists and API examples for a pasted task</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every answer starts with a line that names the commit it describes:</p>
+<pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
+</code></pre>
+<p>Answers are cut to a token budget. The tool list is about 1,500 tokens, and a <code>find</code>, <code>outline</code>, <code>read_symbol</code>, <code>refs</code> or <code>grep</code> answer is typically 40 to 150 tokens. On three real services, the same three requests cost about 85% fewer tokens than grepping and reading whole files.</p>
+<p>The full list of 64 tools and what a write scope opens is on the <a href="/mcp/">MCP page</a>. Why an index differs from a memory server is covered in <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
+<h2 id="when-you-need-a-token-instead"><a class="anchor" href="#when-you-need-a-token-instead" aria-label="Link to this section"></a>When you need a token instead</h2>
+<p>A token is the fallback for a server without browser connections, and for CI. It belongs to one person and names the repositories it reaches. A superadmin issues it under Administration, MCP tokens, or on the server:</p>
+<pre><code class="language-bash">docker compose exec api analyzer mcp issue-token \
+  --user dev@example.com --workspace acme --repos 'acme/shop-*' --days 30
+</code></pre>
+<p>With the plugin, enter it only in the masked prompt of <code>/plugin configure</code>, never in a shell command. A refused token answers HTTP 401 with the sentence &quot;The token was not accepted: it is unknown, revoked or expired&quot;.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not see uncommitted work. Answers come from the indexed commit, which is why the <code>idx:</code> line and the dirty-guard exist.</li>
+<li>It does not resolve calls between repositories. Across repositories <code>refs</code> matches the name, which is a heuristic, and the answer says how many repositories it looked in. Contract links are used by <a href="/breaking-change-detection-across-repositories/">pull-request review</a>.</li>
+<li>It does not widen anyone's access. A repository you may not read is absent, and naming it answers like a repository that does not exist.</li>
+<li>It does not return secrets. Files such as <code>.env</code> and keys are never searched, and <code>howto</code> returns names, not values.</li>
+<li>It does not run in a vendor's cloud. There is no hosted edition, so you need a Celmis server under <code>docker compose</code> first.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="do-i-need-a-token-to-connect-claude-code-to-celmis"><a class="anchor" href="#do-i-need-a-token-to-connect-claude-code-to-celmis" aria-label="Link to this section"></a>Do I need a token to connect Claude Code to Celmis?</h3>
+<p>No. Run the <code>claude mcp add</code> command, type <code>/mcp</code> and press Authenticate, and the sign-in happens in the browser. A token is only for servers without browser connections and for headless use.</p>
+<h3 id="is-the-plugin-required"><a class="anchor" href="#is-the-plugin-required" aria-label="Link to this section"></a>Is the plugin required?</h3>
+<p>No. The one command is enough to connect. The plugin adds the two skills, the subagent and the hooks.</p>
+<h3 id="what-does-it-cost"><a class="anchor" href="#what-does-it-cost" aria-label="Link to this section"></a>What does it cost?</h3>
+<p>The MCP server is part of the free edition for up to five people. Paid plans start at $15 per seat a month, billed yearly, on the <a href="/pricing/">pricing page</a>.</p>
+<p>Server installation is in the <a href="/docs/guide/#quick-start">guide</a>. The same setup for other clients is on the pages for <a href="/cursor-codebase-context-mcp/">Cursor</a> and <a href="/codex-codebase-context-mcp/">Codex</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#option-1-one-command">Option 1: one command</a></li><li><a class="lvl2" href="#option-2-the-celmis-code-plugin">Option 2: the celmis-code plugin</a></li><li><a class="lvl2" href="#what-the-plugin-adds-and-where-it-keeps-things">What the plugin adds, and where it keeps things</a></li><li><a class="lvl2" href="#what-claude-code-can-ask-after-connecting">What Claude Code can ask after connecting</a></li><li><a class="lvl2" href="#when-you-need-a-token-instead">When you need a token instead</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#do-i-need-a-token-to-connect-claude-code-to-celmis">Do I need a token to connect Claude Code to Celmis?</a></li><li><a class="lvl3" href="#is-the-plugin-required">Is the plugin required?</a></li><li><a class="lvl3" href="#what-does-it-cost">What does it cost?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>
