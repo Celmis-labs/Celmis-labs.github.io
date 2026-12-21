@@ -95,7 +95,8 @@ licence file. Source: https://github.com/Celmis-labs/Celmis
   thread, `remember` rules, learning from the findings a team dismisses, incremental
   review of each push, and a Jira task's acceptance criteria checked in the summary.
   A finding below the repository's comment level never reaches the pull request, and a
-  review with nothing at or above it approves. Comments are the problem, the reason and
+  review with nothing at or above it stays quiet; it approves only when the
+  repository turns on `approve_when_clean`. Comments are the problem, the reason and
   the fix, written in the repository's language.
 - **Dependencies, SBOM and evidence** — CycloneDX SBOM plus findings, a timeline
   and a manifest of sha256 digests. Those digests prove the archive is internally
@@ -115,7 +116,7 @@ licence file. Source: https://github.com/Celmis-labs/Celmis
   installation. The session edits the checkout; the Celmis runner commits, pushes a
   branch and opens a pull request. A human reviews and merges — it opens a pull request,
   it does not merge one. Measured once at 220 seconds from start to open PR.
-- **Alerts, and fixing from wherever you read them** — a signed per-workspace webhook
+- **Alerts, and fixing from wherever you read them** — a per-workspace webhook with its own secret token
   takes alerts from Grafana, whose unified alerting format is parsed as-is, or from
   anything else that can POST JSON. Each alert fans out to the workspace's bound
   channels — Slack, Discord, Google Chat or a plain webhook — and the binding routes it
