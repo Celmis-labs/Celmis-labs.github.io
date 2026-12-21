@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SonarQube and Celmis: self-hosted AI review next to static analysis — Celmis</title>
+<meta name="description" content="Sonar&#x27;s docs point AI pull request review to a separate product. Celmis is a self-hosted AI reviewer that runs next to SonarQube, not in place of its static analysis.">
+<link rel="canonical" href="https://celmis.app/sonarqube-ai-code-review-self-hosted/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SonarQube and Celmis: self-hosted AI review next to static analysis — Celmis">
+<meta property="og:description" content="Sonar&#x27;s docs point AI pull request review to a separate product. Celmis is a self-hosted AI reviewer that runs next to SonarQube, not in place of its static analysis.">
+<meta property="og:url" content="https://celmis.app/sonarqube-ai-code-review-self-hosted/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"SonarQube and Celmis: self-hosted AI review next to static analysis","description":"Sonar's docs point AI pull request review to a separate product. Celmis is a self-hosted AI reviewer that runs next to SonarQube, not in place of its static analysis.","url":"https://celmis.app/sonarqube-ai-code-review-self-hosted/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Compare</a></p>
+    <h1 class="docttl">SonarQube and Celmis: self-hosted AI review next to static analysis</h1>
+    <p class="docsub">Sonar&#x27;s docs point AI pull request review to a separate product. Celmis is a self-hosted AI reviewer that runs next to SonarQube, not in place of its static analysis.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>SonarQube Server is Sonar's self-managed static analysis product. Its own documentation describes AI CodeFix for suggesting fixes to issues it finds, and points to a separate product, Gitar, for AI pull request review. Celmis is a self-hosted AI reviewer for pull requests that does not replace static analysis, so the two can run side by side.</p>
+<p>Everything below about SonarQube is a short paraphrase of Sonar's own pages as read on 21 December 2026. The links are at the bottom.</p>
+<h2 id="what-sonar-publishes"><a class="anchor" href="#what-sonar-publishes" aria-label="Link to this section"></a>What Sonar publishes</h2>
+<p>The plans and pricing page describes SonarQube Server as Sonar's self-managed static analysis solution. Server editions are priced per instance per year, based on lines of code. No Server prices are listed on that page. Community Build is described as open source, for developers and small teams.</p>
+<p>The AI capabilities page for SonarQube Server covers three things:</p>
+<ul>
+<li><strong>AI CodeFix</strong> uses an LLM to suggest fixes for issues found during analysis. The instance admin picks the provider: Sonar's hosted models, the customer's own Azure OpenAI or AWS Bedrock model, or a self-hosted gateway.</li>
+<li><strong>AI pull request review</strong> is pointed to Gitar, which the page describes as a separate Sonar product for AI-powered pull request review and CI failure analysis. The page does not say Gitar is included in any SonarQube Server edition.</li>
+<li><strong>Agents.</strong> Hunter Agent and Remediation Agent are available in the Enterprise and Data Center editions, each with a separate subscription, and run as separate containers on the customer's infrastructure. The self-hosted SonarQube MCP Server works with Server 2025.1 and later, whatever the edition.</li>
+</ul>
+<p>The AI CodeFix setup page adds limits. It is available only in the Enterprise and Data Center editions, for Java, JavaScript, TypeScript, Python, HTML, CSS, C# and C++, and only for a select set of rules. With Azure OpenAI, AWS Bedrock or a self-hosted OpenAI-compatible gateway (Ollama, LiteLLM and vLLM are named as examples) the instance needs no internet access, only a route to the model endpoint. Sonar-hosted models need internet access to api.sonarqube.io.</p>
+<h2 id="side-by-side"><a class="anchor" href="#side-by-side" aria-label="Link to this section"></a>Side by side</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>SonarQube Server</th>
+<th>Celmis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main job</td>
+<td>Static analysis of code, with AI suggestions for fixing issues it found</td>
+<td>Reviewing pull requests with an LLM, plus questions, dependency audit and fixes over one index</td>
+</tr>
+<tr>
+<td>Where it runs</td>
+<td>Self-managed</td>
+<td>Your machine only, under <code>docker compose</code>. No hosted edition</td>
+</tr>
+<tr>
+<td>AI pull request review</td>
+<td>Described as a separate product, Gitar</td>
+<td>The core feature. Your own provider key or a local model server (Ollama, vLLM, llama.cpp)</td>
+</tr>
+<tr>
+<td>Rule-based code analysis</td>
+<td>Yes, that is the product</td>
+<td>No. Celmis does not claim to be a general rule-based static analyser</td>
+</tr>
+<tr>
+<td>Price</td>
+<td>Per instance per year by lines of code. Not listed on the page</td>
+<td>$0 for up to 5 people. $15 or $29 a seat a month, billed yearly</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Community Build is open source</td>
+<td>Public repository, AGPL-3.0 core</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Self-hosted MCP Server for Server 2025.1 and later</td>
+<td>An MCP server with 64 tools over one index of all your repositories</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-celmis-does-differently"><a class="anchor" href="#what-celmis-does-differently" aria-label="Link to this section"></a>What Celmis does differently</h2>
+<p>Celmis indexes all of a team's repositories once into a symbol graph, built with tree-sitter and no model. Review is one reader of that index. The others are questions across repositories with file and line citations, a dependency audit that produces a CycloneDX SBOM, and fixes opened as pull requests. Supported forges are GitHub, GitLab and Bitbucket, through a token, or any repository by clone URL.</p>
+<p>The model does the reviewing. The deterministic checks are a short, fixed list decided by reading files with no model: <code>install_script</code>, <code>python_build_hooks</code>, <code>cargo_build_script</code>, <code>non_registry</code>, <code>suspect_name</code>, <code>lock_drift</code> and <code>cross_repo_drift</code>. They concern dependency provenance, not code style or bugs. CVE scanning is handed to OSV-Scanner plus the ecosystem auditors: pip-audit, npm audit, govulncheck and cargo audit.</p>
+<p>Across repositories, Celmis links code through contracts: HTTP routes served and called, and packages published and imported, for Python, TypeScript and JavaScript, Go and Java. Review uses these. It is not a graph of every function call.</p>
+<p>The review is meant to be quiet. Findings below the repository's comment level never reach the pull request. A review approves only when the repository turns on <code>approve_when_clean</code>. Celmis opens pull requests and never merges them.</p>
+<h2 id="where-sonarqube-is-the-better-choice"><a class="anchor" href="#where-sonarqube-is-the-better-choice" aria-label="Link to this section"></a>Where SonarQube is the better choice</h2>
+<ul>
+<li><strong>You need static analysis.</strong> Rules, quality gates and issue tracking on code are what SonarQube is for. Celmis has no equivalent rule set.</li>
+<li><strong>You want fix suggestions tied to analysis rules.</strong> AI CodeFix works on issues Sonar itself found. Celmis does not claim that.</li>
+<li><strong>You need a vendor.</strong> Sonar sells editions with support. Celmis support is best-effort email.</li>
+</ul>
+<h2 id="when-celmis-is-the-wrong-choice"><a class="anchor" href="#when-celmis-is-the-wrong-choice" aria-label="Link to this section"></a>When Celmis is the wrong choice</h2>
+<ul>
+<li>You need rule-based analysis of code quality or security. Keep SonarQube for that, or add it.</li>
+<li>You do not want to run a server or look after a Postgres and a vector store.</li>
+<li>You want a hosted service. Celmis has none.</li>
+<li>You need a support contract with a guaranteed response time.</li>
+</ul>
+<h2 id="cost-for-a-team-of-ten"><a class="anchor" href="#cost-for-a-team-of-ten" aria-label="Link to this section"></a>Cost for a team of ten</h2>
+<p>Ten people on Celmis Team is $1,800 a year, plus what your model provider charges. SonarQube Server prices depend on lines of code and are not published on the page above, so this page does not compare them. The <a href="/pricing/">pricing page</a> has the Celmis plans.</p>
+<h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
+<p>Install takes one clone, one setup script and one <code>docker compose</code> command on a machine with Docker and about 4 GB of free RAM. The <a href="/docs/guide/">guide</a> covers install, connecting a forge and the first review. To connect a model you run yourself, see <a href="/ai-code-review-local-models/">AI code review with local models</a>.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 21 December 2026.</p>
+<ul>
+<li>Sonar plans and pricing: https://www.sonarsource.com/plans-and-pricing/</li>
+<li>SonarQube Server AI capabilities: https://docs.sonarsource.com/sonarqube-server/ai-capabilities</li>
+<li>Enable AI CodeFix: https://docs.sonarsource.com/sonarqube-server/2026.6/instance-administration/ai-features/enable-ai-codefix</li>
+<li>Celmis source: https://github.com/Celmis-labs/Celmis</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-sonar-publishes">What Sonar publishes</a></li><li><a class="lvl2" href="#side-by-side">Side by side</a></li><li><a class="lvl2" href="#what-celmis-does-differently">What Celmis does differently</a></li><li><a class="lvl2" href="#where-sonarqube-is-the-better-choice">Where SonarQube is the better choice</a></li><li><a class="lvl2" href="#when-celmis-is-the-wrong-choice">When Celmis is the wrong choice</a></li><li><a class="lvl2" href="#cost-for-a-team-of-ten">Cost for a team of ten</a></li><li><a class="lvl2" href="#try-it">Try it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>
