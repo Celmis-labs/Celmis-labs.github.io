@@ -71,7 +71,7 @@
 <li>the site URL, for example <code>https://acme.atlassian.net</code>;</li>
 <li>the Atlassian account e-mail and an API token for it.</li>
 </ul>
-<p>The credential is verified when it is saved, by a read of the account and the visible projects. The token is stored encrypted and is never returned by any endpoint. The connection list says only that a credential exists and which account it belongs to.</p>
+<p>The credential is verified when it is saved, by a read of the account. The token is stored encrypted and is never returned by any endpoint. The connection list says only that a credential exists and which account it belongs to.</p>
 <p>The client is built to be dull. It is read-only. It follows no redirects, because a redirect means the site URL is wrong, and following it is how a token would leave its host. It can reach only the connection's own host. Every failure is turned into a sentence that names the host and the status, never the token.</p>
 <h2 id="how-a-pull-request-names-its-task"><a class="anchor" href="#how-a-pull-request-names-its-task" aria-label="Link to this section"></a>How a pull request names its task</h2>
 <p>A task key looks like <code>PROJ-123</code>. Celmis looks for it in this order:</p>
@@ -83,7 +83,7 @@
 </ol>
 <p>It reads at most three tasks. Keys such as <code>UTF-8</code> or <code>SHA-256</code> are not taken for projects. A key counts when its project is allow-listed in <code>task_project_keys</code>, or when the connected site confirms the project exists. A browse link counts only when it is on the connection's own host.</p>
 <h2 id="the-requirements-check"><a class="anchor" href="#the-requirements-check" aria-label="Link to this section"></a>The requirements check</h2>
-<p>Acceptance criteria are numbered AC1, AC2 and so on, from a list in the task or from a custom field you name. After a review that read them, the closing comment can carry a checklist:</p>
+<p>Acceptance criteria are numbered AC1, AC2 and so on, from a list in the task or from a custom field you name. After a review that read them, the closing comment can carry a checklist. Here it is in plain text. The comment itself shows check marks and warning signs in place of the words:</p>
 <pre><code class="language-text">### Requirements check: PROJ-123 Export the report as CSV (In Review)
 - met   AC1 The export has a header row (src/export.py:41)
 - part  AC2 Amounts use two decimals: partly met
@@ -166,7 +166,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Note the fifth row. Reading the task is on by default, but the business-logic agent runs automatically only after you set <code>business_logic_auto</code> to <code>when_task_found</code>. Until then the check runs on request.</p>
+<p>Note the fifth row. Reading the task is on by default, but the business-logic agent runs automatically only after you set <code>business_logic_auto</code> to <code>when_task_found</code> or add <code>business_logic</code> to <code>enabled_agents</code>. Until then the check runs on request.</p>
 <h2 id="on-demand-from-a-comment"><a class="anchor" href="#on-demand-from-a-comment" aria-label="Link to this section"></a>On demand, from a comment</h2>
 <p>Anyone who may command the reviewer can ask for the check in the pull request:</p>
 <pre><code class="language-text">@celmis -v business-logic PROJ-123
@@ -193,9 +193,9 @@
 <h3 id="does-celmis-change-the-status-of-a-jira-issue-after-a-review"><a class="anchor" href="#does-celmis-change-the-status-of-a-jira-issue-after-a-review" aria-label="Link to this section"></a>Does Celmis change the status of a Jira issue after a review?</h3>
 <p>No. The client is read-only and never writes a comment, a transition or a field.</p>
 <h3 id="does-the-requirements-check-cost-extra-model-calls"><a class="anchor" href="#does-the-requirements-check-cost-extra-model-calls" aria-label="Link to this section"></a>Does the requirements check cost extra model calls?</h3>
-<p>In <code>checklist</code> mode it adds one short call per review that read a task. In <code>findings</code> mode it costs nothing extra.</p>
+<p>In <code>checklist</code> mode it adds one short call per review that read a task with acceptance criteria and ran the business-logic agent. In <code>findings</code> mode it costs nothing extra.</p>
 <h3 id="does-it-work-with-jira-data-center"><a class="anchor" href="#does-it-work-with-jira-data-center" aria-label="Link to this section"></a>Does it work with Jira Data Center?</h3>
-<p>Yes, when the operator lists the host in <code>JIRA_ALLOWED_HOSTS</code>. Without that, only Atlassian Cloud sites are accepted.</p>
+<p>Its host is accepted only when the operator lists it in <code>JIRA_ALLOWED_HOSTS</code>. Without that, only Atlassian Cloud sites are accepted. The client speaks the Jira Cloud REST API v3 with an e-mail and an API token, so check that your Data Center answers it.</p>
 <p>The setup around this is in the <a href="/docs/guide/">guide</a> and in <a href="/self-hosted-ai-code-review/">self-hosted AI code review</a>. Plans are on the <a href="/pricing/">pricing page</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
 
       <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>

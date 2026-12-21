@@ -104,7 +104,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>The handle can be changed with <code>REVIEW_BOT_HANDLE</code>. The alias <code>/celmis</code> is always accepted too.</p>
+<p>The handle can be changed with <code>REVIEW_BOT_HANDLE</code>. The <code>/</code> form of the handle, <code>/celmis</code> by default, is always accepted too.</p>
 <p>A command word counts as a command only when nothing but recognised flags follows it on the line. So this is a question, not a review request:</p>
 <pre><code class="language-text">@celmis review this function for races
 </code></pre>
@@ -117,7 +117,7 @@
 @celmis remember --org: every API is versioned
 </code></pre>
 <p>The flag goes before the colon. <code>--org</code> makes the rule workspace-wide. <code>--dir=src/api</code> limits it to a directory. <code>--dir</code> alone, written on a line of a file, takes that file's directory.</p>
-<p>A rule is active at once only when a trusted person wrote it: the owner of the provider token, or a name on <code>memory_trusted_commenters</code>. Anything else is stored as pending and waits for approval on the Memories page. This is a defence against text a stranger can put in a comment.</p>
+<p>A rule is active at once only when a trusted person wrote it: the owner of the provider token, a Celmis user with an editor, admin or owner role, or a name on <code>memory_trusted_commenters</code>. Anything else is stored as pending and waits for approval on the Memories page. This is a defence against text a stranger can put in a comment.</p>
 <p>There is no <code>@celmis pause</code> command. Pausing is a button on the pull-requests page, and <code>@celmis start-review</code> resumes.</p>
 <h2 id="questions"><a class="anchor" href="#questions" aria-label="Link to this section"></a>Questions</h2>
 <p>Text after the handle that is not a command word is answered by the model. The model sees the comment, the replies under it, the diff of the file the comment is anchored on (or a digest of the whole change for a comment elsewhere) and the team's memories.</p>
@@ -158,7 +158,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Where the answer lands.</strong> The reply is a thread reply on GitHub and GitLab and a child comment on Bitbucket.</p>
+<p><strong>Where the answer lands.</strong> The reply is a thread reply on GitHub and GitLab and a child comment on Bitbucket. A question in the main GitHub conversation gets a new comment that opens by quoting the asker's name.</p>
 <p><strong>Thumbs.</strong> A thumb reaction on a comment is read as feedback at the next review of the same pull request. This is not available on Bitbucket. A reply in the thread works everywhere.</p>
 <p>A webhook installed by an earlier version does not deliver comments. The Repositories page marks it &quot;needs repair&quot;, and one admin-only button re-subscribes all of them:</p>
 <pre><code class="language-text">POST /api/repos/webhooks/repair-outdated
@@ -194,17 +194,17 @@
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>Setting</th>
-<th>Built-in</th>
+<th>Environment variable</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>command_replies_per_pr_per_hour</code></td>
+<td><code>REVIEW_COMMAND_REPLIES_PER_PR_PER_HOUR</code></td>
 <td>20</td>
 </tr>
 <tr>
-<td><code>commands_per_actor_per_hour</code></td>
+<td><code>REVIEW_COMMANDS_PER_ACTOR_PER_HOUR</code></td>
 <td>30</td>
 </tr>
 </tbody>
@@ -214,7 +214,7 @@
 <ul>
 <li>It does not merge, close or rebase a pull request. No documented command does.</li>
 <li>It does not read commands inside code blocks, inline code or quoted lines.</li>
-<li>It does not answer itself. A comment with one of its markers, or from a bot account, is its own.</li>
+<li>It does not answer itself. A comment with one of its markers is its own, and a comment from any bot account is ignored.</li>
 <li>It does not accept a stranger's <code>remember:</code> as an active rule. It waits as pending.</li>
 <li>It does not approve because somebody asked. A review approves a clean pull request only when the repository turns on <code>approve_when_clean</code>.</li>
 <li>It does not write to Jira. See <a href="/jira-context-for-code-review/">Jira context for code review</a>.</li>

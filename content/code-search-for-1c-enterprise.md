@@ -49,11 +49,7 @@ These tools are part of the MCP endpoint, so a coding agent can use them. See [a
 
 ## Ask questions in the users' words
 
-Questions work from the web chat, from `ask` over MCP, and from the command line:
-
-```bash
-docker compose exec api analyzer ask "<question>"
-```
+Questions work from the web chat and from `ask` over MCP.
 
 Over a 1C repository the question's words are matched against every symbol's name, docstring and signature, so against metadata synonyms too. They are matched as stems that ignore case endings and the differences between Russian and Ukrainian spelling. When a model is reachable, one short call restates the words in the language of the repository's identifiers. A question in one language can therefore reach code named in another.
 

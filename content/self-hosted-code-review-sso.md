@@ -10,7 +10,7 @@ Google sign-in is a separate, optional setting with its own variables. Password 
 
 ## Configure it
 
-SSO is off unless the issuer, the client id and the secret are all set. Both the `api` and the `web` containers read these names, and the bundled compose file passes them to both.
+SSO is off unless the issuer, the client id and the secret are all set. The `web` container reads all four names. The `api` container reads the issuer and the client id, and the bundled compose file passes each one where it is needed.
 
 ```dotenv
 AUTH_OIDC_ISSUER=https://sso.example.com/realms/celmis
@@ -37,7 +37,7 @@ Company directories often never set `email_verified`. There are three settings f
 
 | Variable | Effect |
 |---|---|
-| `OIDC_TRUSTED_EMAIL_DOMAINS` | Addresses on these domains may create an account without `email_verified`. They never link an existing account or redeem its invites |
+| `OIDC_TRUSTED_EMAIL_DOMAINS` | Addresses on these domains may create an account without `email_verified`. They do not link an existing account or redeem its invites unless the next setting is on |
 | `OIDC_LINK_TRUSTED_DOMAINS=true` | Opt-in. An address on the list may also link an account that has never signed in, and redeem invites at that first sign-in |
 | `OIDC_REQUIRE_VERIFIED_EMAIL=false` | An account may be created for every address the provider sends |
 
@@ -61,7 +61,7 @@ AUTH_PASSWORD_LOGIN=false
 
 That turns off e-mail and password sign-in and sign-up, on the web and in the API. The recovery account keeps working. It is the way back in when the identity provider is down, and on the login page it sits behind "Administrator sign-in". Every use of it is written to the audit log.
 
-Sign-out also ends the identity provider's session, through OpenID Connect RP-Initiated Logout. Register `<NEXTAUTH_URL>/login` as a valid post-logout redirect URI at the provider, or set `AUTH_OIDC_POST_LOGOUT_REDIRECT_URI`. Without it some providers show an error page after sign-out.
+Sign-out also ends the identity provider's session, through OpenID Connect RP-Initiated Logout. Register `<NEXTAUTH_URL>/login` as a valid post-logout redirect URI at the provider. A different address can be set with `AUTH_OIDC_POST_LOGOUT_REDIRECT_URI` on the `web` container, but the bundled compose file does not pass it from `.env`. Without it some providers show an error page after sign-out.
 
 ## What deprovisioning really does
 

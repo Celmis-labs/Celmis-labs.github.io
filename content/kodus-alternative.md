@@ -67,13 +67,13 @@ Plans are on the [pricing page](/pricing/), and other vendors' published prices 
 
 ## Try it
 
-Celmis needs Docker with Compose v2 and about 4 GB of free RAM. The [guide](/docs/guide/) walks through the install, the forge connection and a dry-run review that posts nothing.
+Celmis needs Docker with Compose v2 and about 4 GB of free RAM. The [guide](/docs/guide/) walks through the install and the forge connection. `analyzer review` posts nothing unless you add `--post`.
 
 ## Sources
 
 Read on 21 December 2026.
 
-- Kodus pricing: https://kodus.io/en/pricing/
+- Kodus pricing: https://kodus.io/pricing/
 - Kodus repository and README: https://github.com/kodustech/kodus-ai
 - Kodus licence file: https://github.com/kodustech/kodus-ai/blob/main/license.md
 - Celmis source and benchmark results: https://github.com/Celmis-labs/Celmis

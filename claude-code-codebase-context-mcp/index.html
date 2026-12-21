@@ -88,7 +88,7 @@
 <p>Installing from a terminal does not ask for the server address. If nothing asked, run this inside Claude Code:</p>
 <pre><code class="language-text">/plugin configure celmis-code@celmis
 </code></pre>
-<p>It asks for two values. Give the address with <code>https://</code>, no trailing slash and no <code>/mcp</code>, for example <code>https://celmis.example.com/backend</code>. Leave the token field empty: the browser sign-in needs no token. Restart Claude Code, run <code>/mcp</code>, choose <code>celmis</code> and press Authenticate.</p>
+<p>It asks for two values. Give the address with <code>https://</code>, no trailing slash and no <code>/mcp</code>, for example <code>https://celmis.example.com/backend</code>. Leave the token field empty: the browser sign-in needs no token. Without a token, the start-up note says the tools are not available and the Grep nudge stays off. The tools and the dirty-guard still work after sign-in. Restart Claude Code, run <code>/mcp</code>, choose <code>celmis</code> and press Authenticate.</p>
 <p>Do not also run <code>claude mcp add</code> when you use the plugin. The agent then gets two Celmis servers.</p>
 <h2 id="what-the-plugin-adds-and-where-it-keeps-things"><a class="anchor" href="#what-the-plugin-adds-and-where-it-keeps-things" aria-label="Link to this section"></a>What the plugin adds, and where it keeps things</h2>
 <div class="tablewrap"><table>
@@ -175,14 +175,14 @@ call celmis brief for: &lt;your task&gt;
 <p>Every answer starts with a line that names the commit it describes:</p>
 <pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
 </code></pre>
-<p>Answers are cut to a token budget. The tool list is about 1,500 tokens, and a <code>find</code>, <code>outline</code>, <code>read_symbol</code>, <code>refs</code> or <code>grep</code> answer is typically 40 to 150 tokens. On three real services, the same three requests cost about 85% fewer tokens than grepping and reading whole files.</p>
+<p>Answers are cut to a token budget. The list of the code-reading tools alone is about 1,500 tokens, and a <code>find</code>, <code>outline</code>, <code>read_symbol</code>, <code>refs</code> or <code>grep</code> answer is typically 40 to 150 tokens. On three real services, the same three requests cost about 85% fewer tokens than grepping and reading whole files.</p>
 <p>The full list of 64 tools and what a write scope opens is on the <a href="/mcp/">MCP page</a>. Why an index differs from a memory server is covered in <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
 <h2 id="when-you-need-a-token-instead"><a class="anchor" href="#when-you-need-a-token-instead" aria-label="Link to this section"></a>When you need a token instead</h2>
 <p>A token is the fallback for a server without browser connections, and for CI. It belongs to one person and names the repositories it reaches. A superadmin issues it under Administration, MCP tokens, or on the server:</p>
 <pre><code class="language-bash">docker compose exec api analyzer mcp issue-token \
   --user dev@example.com --workspace acme --repos 'acme/shop-*' --days 30
 </code></pre>
-<p>With the plugin, enter it only in the masked prompt of <code>/plugin configure</code>, never in a shell command. A refused token answers HTTP 401 with the sentence &quot;The token was not accepted: it is unknown, revoked or expired&quot;.</p>
+<p>The plugin does not send a token to the server. For a token connection, write your own server entry with a <code>headersHelper</code>, as the plugin's README shows, and disable the plugin's entry. Never put a token in a shell command. A refused token answers HTTP 401 with the sentence &quot;The token was not accepted: it is unknown, revoked or expired&quot;.</p>
 <h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
 <ul>
 <li>It does not see uncommitted work. Answers come from the indexed commit, which is why the <code>idx:</code> line and the dirty-guard exist.</li>

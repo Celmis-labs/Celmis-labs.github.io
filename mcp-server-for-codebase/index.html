@@ -115,7 +115,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Beside these sit <code>ask</code> for a written answer, <code>howto</code> for &quot;how does this service do auth&quot;, and <code>brief</code> and <code>skills</code> for the team's own checklists and examples. The full list is on the <a href="/mcp/">MCP reference page</a>.</p>
+<p>Beside these sit <code>ask</code> for a written answer, <code>howto</code> for &quot;how does this service do auth&quot;, and <code>brief</code> and <code>skills</code> for the team's own checklists and examples. More of them are on the <a href="/mcp/">MCP reference page</a>.</p>
 <h2 id="a-worked-example"><a class="anchor" href="#a-worked-example" aria-label="Link to this section"></a>A worked example</h2>
 <p>Connect Claude Code with one command. The address is your own server's:</p>
 <pre><code class="language-bash">claude mcp add --transport http celmis &lt;address&gt;/mcp/
@@ -136,7 +136,7 @@
 <h2 id="sign-in-and-access"><a class="anchor" href="#sign-in-and-access" aria-label="Link to this section"></a>Sign-in and access</h2>
 <p>There are two ways in.</p>
 <ul>
-<li><strong>Browser sign-in.</strong> The client opens the browser, the person signs in and allows the connection. The client receives an access token that lasts an hour and a refresh token that rotates on every use. Nothing is copied by hand. A workspace administrator decides who may connect this way.</li>
+<li><strong>Browser sign-in.</strong> The client opens the browser, the person signs in and allows the connection. The client receives an access token that lasts an hour and a refresh token that rotates on every use. Nothing is copied by hand. The superadmin decides who may connect this way.</li>
 <li><strong>A personal token</strong>, for CI and other places without a browser. A superadmin issues it for one person, with an explicit list of repositories and an expiry.</li>
 </ul>
 <p>In both cases the agent has the rights of a person, not of the server. A repository that person may not read does not exist for the agent: naming it answers like a name that is not there. Paths denied by an access rule never appear in any tool. Secret files such as <code>.env</code> and keys are never searched. Every call is audited.</p>
@@ -149,7 +149,7 @@
 <ul>
 <li>It does not remember conversations. There is no memory tool in it.</li>
 <li>It does not give the agent a second copy of your repositories. There is one index, and the web app, the reviewer and the agent all read it.</li>
-<li>It does not resolve calls between repositories. Across repositories, <code>refs</code> and <code>find_consumers</code> match the name in each repository. That is a heuristic, and the answer says so. The contract links, routes and packages, are used by pull-request review.</li>
+<li>It does not resolve calls between repositories. Across repositories, <code>refs</code> and <code>find_consumers</code> match the name in each repository. That is a heuristic, and the <code>refs</code> answer says so. The contract links, routes and packages, are used by pull-request review.</li>
 <li>It does not run in a vendor's cloud. There is no hosted edition. You run it under <code>docker compose</code> on one machine, and the endpoint is yours.</li>
 <li>It does not see uncommitted work. It reads the indexed commit.</li>
 <li>It does not merge anything. Even with a write scope, the fix flow ends at an open pull request.</li>
@@ -160,7 +160,7 @@
 <h3 id="do-i-need-a-token-to-connect-claude-code-or-cursor"><a class="anchor" href="#do-i-need-a-token-to-connect-claude-code-or-cursor" aria-label="Link to this section"></a>Do I need a token to connect Claude Code or Cursor?</h3>
 <p>No. A browser sign-in is enough, and a token is for CI and other headless use.</p>
 <h3 id="can-i-limit-an-agent-to-some-repositories"><a class="anchor" href="#can-i-limit-an-agent-to-some-repositories" aria-label="Link to this section"></a>Can I limit an agent to some repositories?</h3>
-<p>Yes. A personal token names the repositories it may read, exactly or by pattern such as <code>acme/shop-*</code>. A browser sign-in follows the person's own access rules.</p>
+<p>Yes. A personal token names the repositories it may read, exactly or by pattern such as <code>acme/shop-*</code>. A browser sign-in follows the list the superadmin granted that person, or else the person's own access rules.</p>
 <h3 id="what-does-it-cost"><a class="anchor" href="#what-does-it-cost" aria-label="Link to this section"></a>What does it cost?</h3>
 <p>The MCP server is in the free edition, which admits five people. Above that, licences are $15 or $29 per seat a month, billed yearly, on the <a href="/pricing/">pricing page</a>.</p>
 <p>Setup for each client is in the <a href="/docs/guide/">guide</a> and on the <a href="/mcp/">MCP page</a>.</p>

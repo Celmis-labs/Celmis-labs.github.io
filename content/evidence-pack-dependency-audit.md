@@ -14,7 +14,7 @@ How the audit and the SBOM are produced is on the page about [self-hosted SBOM a
 
 The manifest also carries `product`, `generated_at`, `run_id`, `algorithm`, `files` and a format version.
 
-Packs are built deterministically: fixed archive timestamps, sorted entries, sorted-key JSON. Two exports of the same audit run produce identical bytes.
+Packs are built deterministically: fixed archive timestamps, sorted entries, sorted-key JSON. The same contents with the same timestamp produce identical bytes. Each export records the time it was made, so two exports of the same run have different manifest hashes. Publish the hash of the file you actually send.
 
 ## The sender's side: export and publish one number
 
@@ -66,11 +66,11 @@ Run without `--manifest-sha256`, the command prints the manifest's hash and says
 | 1 | Checked, and problems were found |
 | 2 | Could not check |
 
-The split between 1 and 2 is deliberate. Exit 1 says "I checked and it is wrong". Exit 2 says "I could not check". An archive that cannot be read is a 2. So is a `--manifest-sha256` value that is not 64 hex characters.
+The split between 1 and 2 is deliberate. Exit 1 says "I checked and it is wrong". Exit 2 says "I could not check". A file that cannot be opened is a 2, and so is an archive over the size limits. So is a `--manifest-sha256` value that is not 64 hex characters.
 
 A hash that lost characters to a line wrap is a typing mistake. Reported as a mismatch, it would tell somebody their pack was altered.
 
-A pack made by a newer Celmis than the verifier is handled the same way. The manifest declares its format version, and the verifier answers "upgrade the verifier", not "this has been altered". Those are opposite answers, and the second is an accusation.
+A pack made by a newer Celmis than the verifier exits 1, but it is not reported as tampering. The manifest declares its format version, and the verifier answers "upgrade the verifier", not "this has been altered". Those are opposite answers, and the second is an accusation.
 
 For a CI step, `--json` prints `ok`, `problems`, `files`, `run_id`, `generated_at`, `algorithm`, `manifest_version`, `manifest_sha256` and `manifest_sha256_checked`.
 
@@ -86,7 +86,7 @@ The unforgeability lives in the second channel, not in the archive. With the man
 
 An auditor runs this tool on a laptop, on a file that arrived by email, from a party they are checking because they do not trust them.
 
-- **No dependencies.** It uses only `hashlib`, `io`, `json` and `zipfile` from the standard library, and opens no socket.
+- **No dependencies.** It uses only the Python standard library and opens no socket.
 - **Size limits.** A zip declares each member's size before you read it. The verifier refuses an archive over 256 MiB, one member over 32 MiB, and more than 64 MiB uncompressed in total. A real pack is kilobytes. Members are hashed a megabyte at a time, and a stream that outgrows its own declared size is refused.
 - **Its own hashes are published elsewhere.** Every published file's sha256 is recorded in `packaging/pypi/DIGESTS.md` in the git repository, not only on the package index that serves the files. That is the same argument the tool makes about a manifest, applied to itself.
 

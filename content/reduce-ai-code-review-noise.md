@@ -5,7 +5,7 @@ An AI code reviewer gets quieter in three places: before the model runs, by givi
 Run the reviewer on a handful of real pull requests without posting:
 
 ```bash
-docker compose exec api analyzer review <provider> <repo> <pr>
+docker compose exec api analyzer review <provider>:<repo>#<pr>
 ```
 
 `--post` publishes, so leave it off. Read each finding against the code and sort it into three piles: useful (you would act on it), noise (true but trivial), wrong. The documented rule for what to do next is short:
@@ -58,7 +58,7 @@ Some noise is a review that should not have run.
 - `ignore_globs` lists files that are never reviewed.
 - `ignored_title_keywords` skips a pull request whose title contains a word such as `WIP` or `[skip review]`.
 - `run_on_drafts` is off, so drafts are not reviewed.
-- `review_cadence` set to `auto_pause` stops automatic reviews after 3 pushes within 15 minutes. `@celmis start-review` resumes.
+- `review_cadence` set to `auto_pause` pauses automatic reviews when a pull request gets 3 pushes within 15 minutes. The third push is not reviewed. `@celmis start-review` resumes.
 
 ## Let the team's reactions filter
 

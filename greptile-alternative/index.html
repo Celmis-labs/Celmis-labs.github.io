@@ -128,7 +128,7 @@
 </tbody>
 </table></div>
 <h2 id="the-index-and-what-else-reads-it"><a class="anchor" href="#the-index-and-what-else-reads-it" aria-label="Link to this section"></a>The index, and what else reads it</h2>
-<p>Celmis builds its symbol graph with tree-sitter and no model, across 24 languages. Pull-request review is one use of it. The same index answers questions that span repositories, with a file and line citation on every claim. It feeds a dependency and CVE audit that produces a CycloneDX SBOM. It serves coding agents over <a href="/mcp/">MCP</a>: 64 tools on one endpoint, 47 of them read-only, under the same access rules as the web interface.</p>
+<p>Celmis builds its symbol graph without a model, mostly with tree-sitter, across 24 languages. Pull-request review is one use of it. The same index answers questions that span repositories, with file and line citations. It feeds a dependency and CVE audit that produces a CycloneDX SBOM. It serves coding agents over <a href="/mcp/">MCP</a>: 64 tools on one endpoint, 47 of them read-only, under the same access rules as the web interface.</p>
 <p>Links between repositories come from contracts. Celmis records the HTTP routes a repository serves and calls, and the packages it publishes and imports, in Python, TypeScript and JavaScript, Go and Java. A pull request that removes a route or makes a parameter required gets a review that names the consumers in the other repositories. Elsewhere, cross-repository lookups are matched by name and labelled as heuristic. Celmis does not claim a resolved graph of every call between repositories.</p>
 <h2 id="local-models-and-closed-networks"><a class="anchor" href="#local-models-and-closed-networks" aria-label="Link to this section"></a>Local models and closed networks</h2>
 <p>Greptile's documentation says self-hosting is for teams that need data sovereignty, air-gapped environments or custom model providers. The same page lists outbound HTTPS to the model and forge providers as a requirement, and the providers it names are cloud services. If you need a fully closed network, ask Greptile how that is arranged.</p>
@@ -138,7 +138,7 @@
 <li><strong>You do not want to run anything.</strong> Greptile has a hosted service with a 14-day trial. Celmis has no cloud edition at all.</li>
 <li><strong>Your code is on Gitea or Perforce.</strong> Greptile lists both. Celmis does not.</li>
 <li><strong>You have more than 100 developers and want Kubernetes.</strong> Greptile documents Helm charts and horizontal scaling. Celmis runs on one machine under <code>docker compose</code>.</li>
-<li><strong>You want a vendor relationship.</strong> Greptile's Enterprise plan includes a dedicated support channel and custom terms. Celmis support is best effort by email.</li>
+<li><strong>You want a vendor relationship.</strong> Greptile's Enterprise plan includes a dedicated support channel and custom terms. Celmis support is best effort by email on Team and Business.</li>
 <li><strong>You use AWS Bedrock, Azure OpenAI or Vertex AI.</strong> Greptile names them. Celmis's requirements name other providers.</li>
 </ul>
 <p>On the Martian Code Review Bench offline set, Celmis is 17th of 50, a position our own site calls not flattering. Martian's published evaluations hold several Greptile rows, so you can compare them yourself. Review quality on that set is no reason to pick Celmis over Greptile.</p>
@@ -158,7 +158,7 @@
 <ul>
 <li>Greptile pricing: https://www.greptile.com/pricing</li>
 <li>Greptile introduction: https://www.greptile.com/docs/introduction</li>
-<li>Greptile self-hosting overview: https://www.greptile.com/docs/self-hosting/overview</li>
+<li>Greptile self-hosting deployment options: https://www.greptile.com/docs/self-hosting/deployment-options</li>
 <li>Martian Code Review Bench, offline results: https://github.com/withmartian/code-review-benchmark</li>
 <li>Celmis source: https://github.com/Celmis-labs/Celmis</li>
 </ul>

@@ -26,8 +26,8 @@ The pricing page lists one plan, Enterprise, starting at $16K as a minimum annua
 
 Celmis reads a team's repositories once and keeps a symbol graph of them, built with tree-sitter and no model, in 24 languages. On top of that index:
 
-- **Search and reading.** `find` ranks symbols, `outline` shows a file, `read_symbol` returns one body, `refs` lists callers and `grep` finds literals and config keys. Search and `grep` cover every readable repository, 41 per call with a cursor.
-- **Questions.** An answer spans repositories and carries a file and line citation for each claim.
+- **Search and reading.** `find` ranks symbols, `outline` shows a file, `read_symbol` returns one body, `refs` lists callers and `grep` finds literals and config keys. `grep` covers every readable repository, 41 per call with a cursor. `find` searches up to 41 per call and says when it cut.
+- **Questions.** An answer spans repositories and carries file and line citations.
 - **Pull-request review** on GitHub, GitLab and Bitbucket, which names the consumers in other repositories when a route or a function they depend on is removed or changed.
 - **Dependency audit** with a CycloneDX SBOM.
 - **The same index over [MCP](/mcp/)**, so an agent in Claude Code, Cursor or Codex reads it under the same access rules.
@@ -36,7 +36,7 @@ Celmis reads a team's repositories once and keeps a symbol graph of them, built 
 
 This is the part to read before you replace anything.
 
-Sourcegraph's precise code navigation connects definitions and references by symbol identity. It can tell two methods with the same name apart, and it follows indexed dependencies across repositories when the indexes carry compatible package identities and versions. Celmis does not do that across repositories. Its `refs` and `find_consumers` tools match by name outside the repository and label the result as heuristic. Its strong cross-repository links come from contracts only: HTTP routes served and called, packages published and imported, in Python, TypeScript and JavaScript, Go and Java. Those links are used in review.
+Sourcegraph's precise code navigation connects definitions and references by symbol identity. It can tell two methods with the same name apart, and it follows indexed dependencies across repositories when the indexes carry compatible package identities and versions. Celmis does not do that across repositories. Its `refs` and `find_consumers` tools match by name outside the repository, and `refs` labels its result as heuristic. Its strong cross-repository links come from contracts only: HTTP routes served and called, packages published and imported, in Python, TypeScript and JavaScript, Go and Java. Those links are used in review.
 
 Celmis has nothing like Batch Changes. It can open a fix as a pull request from an alert or a dependency finding, one at a time, and a person merges it. It does not run a change across hundreds of repositories and track it.
 

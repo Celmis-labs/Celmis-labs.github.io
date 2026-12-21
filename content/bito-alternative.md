@@ -35,7 +35,7 @@ The pages we read do not say where the model calls go, and they do not list the 
 
 In Bito's documentation the thing you run is the review agent. The access key it needs is issued by Bito's service.
 
-In Celmis everything runs on your machine: the web application, the reviewer, the index, Postgres and the vector store. There is no telemetry. The only outbound calls go to the model provider you configure. That can be a cloud provider with your key or a local server such as Ollama, vLLM or llama.cpp. With a local server, an installation works in a closed network.
+In Celmis everything runs on your machine: the web application, the reviewer, the index, Postgres and the vector store. There is no telemetry. Outbound calls go to your Git host, to OSV.dev and the package registries for the dependency audit, and to the model provider you configure. That can be a cloud provider with your key or a local server such as Ollama, vLLM or llama.cpp. With a local server, an installation works in a closed network.
 
 ## Codebase context: two approaches
 
@@ -71,7 +71,7 @@ The [pricing page](/pricing/) has the Celmis plans. The [comparison page](/compa
 
 ## Try it
 
-One clone and one `docker compose` command bring up Celmis on a machine with Docker and about 4 GB of free RAM. The [guide](/docs/guide/) covers the install, the model key and the first review.
+A clone, one setup script and one `docker compose` command bring up Celmis on a machine with Docker and about 4 GB of free RAM. The [guide](/docs/guide/) covers the install, the model key and the first review.
 
 ## Sources
 

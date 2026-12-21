@@ -54,15 +54,15 @@ The check runs as part of the review. The gate is a separate switch, `breaking_c
 With the gate on, the review sets a commit status on the head of the pull request:
 
 ```text
-celmis/breaking-change   failure   a contract change has strong consumers
-celmis/breaking-change   success   otherwise
+celmis/breaking-change   failure   N breaking change(s) with consumers in other repositories
+celmis/breaking-change   success   No breaking change with consumers found
 ```
 
 Then make it required on the code host:
 
 - **GitHub.** Settings, Branches, the rule for the target branch, "Require status checks to pass", add `celmis/breaking-change`.
 - **GitLab.** The status appears on the merge request, but GitLab has no branch rule that requires an arbitrary commit status. Use "Pipelines must succeed" only if the status is part of your pipeline, or an external status check (Ultimate) that reads it. Otherwise it is advisory.
-- **Bitbucket Cloud.** Repository settings, Branch restrictions, "Check last commit for at least 1 successful build".
+- **Bitbucket Cloud.** Repository settings, Branch restrictions, "Minimum number of successful builds for the last commit with no failed builds", set to 1.
 
 The token that posts comments must also be allowed to write commit statuses. If it is not, the review says so and carries on.
 
@@ -103,4 +103,4 @@ Not by a branch rule, because GitLab cannot require an arbitrary commit status. 
 
 Because a required check that fails on a stale index would block every merge. The description says how many repositories were not checked, and strong consumers still turn it red.
 
-The review settings are described in the [guide](/docs/guide/), the wider review setup in [self-hosted AI code review](/self-hosted-ai-code-review/), and plans on the [pricing page](/pricing/). More pages like this are under [guides](/guides/).
+The review settings are described in the [review settings reference](https://github.com/Celmis-labs/Celmis/blob/main/docs/REVIEW_SETTINGS.md#breaking-changes-across-repositories), the wider review setup in [self-hosted AI code review](/self-hosted-ai-code-review/), and plans on the [pricing page](/pricing/). More pages like this are under [guides](/guides/).

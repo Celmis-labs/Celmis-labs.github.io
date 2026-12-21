@@ -43,7 +43,7 @@ The reviewer also keeps memory between pull requests: `remember` rules, learning
 - **You have more than five people and no budget.** PR-Agent has no seat limit. The free Celmis build admits five people.
 - **You prefer a permissive licence.** MIT lets you embed and modify PR-Agent with few conditions. The AGPL asks more of anyone who offers a modified Celmis over a network.
 - **You use Azure DevOps or Gitea.** PR-Agent supports both. Celmis does not.
-- **You want a hosted product or the stronger benchmark result.** Qodo is a cloud service. Martian's published offline evaluations include several Qodo rows. Celmis is 17th of 50 there, which our site calls not flattering. PR-Agent has no row of its own in that set.
+- **You want a hosted product or the stronger benchmark result.** Qodo is a cloud service. Martian's published offline evaluations include several Qodo rows. Our own run, added to Martian's 49 published rows, puts Celmis 17th of 50, which our site calls not flattering. PR-Agent has no row of its own in that set.
 
 ## When Celmis is the wrong choice
 

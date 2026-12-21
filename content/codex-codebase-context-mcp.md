@@ -16,7 +16,7 @@ Or build it from a clone of the product repository:
 python packaging/build_plugins.py --client codex --url https://celmis.example.com/backend --out ./celmis-codex --marketplace
 ```
 
-`--url` is the address the web app's MCP settings show, without `/mcp/`. The server refuses to build a package for an address that is not https and answers 409.
+`--url` is the address the web app's MCP settings show, without `/mcp/`. The server refuses to build a package for an address that is not https, except localhost, and answers 409.
 
 ## Install it in Codex
 
@@ -51,7 +51,7 @@ What the hooks do in Codex:
 | Before a search | On `Bash`, a one-time nudge when `rg`, `grep` or `git grep` looks for a symbol |
 | After a Celmis tool | The dirty-guard: names the files an answer cites that differ in your checkout |
 
-Codex's search is the shell, not a Grep tool. So the nudge reads the command line of `rg`, `grep` and `git grep` and says nothing about other commands.
+Codex's search is the shell, not a Grep tool. So the nudge reads the command line of `rg`, `grep`, `egrep`, `fgrep`, `git grep`, `ag` and `ack` and says nothing about other commands.
 
 ## What the Codex package has and lacks
 

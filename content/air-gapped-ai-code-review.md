@@ -1,13 +1,13 @@
-**Celmis can review code in a network with no internet access, because its only outbound calls are to the model provider and that provider can be a server inside your network.** It sends no telemetry, and a licence is checked offline. There is no single air-gapped install guide yet: the pieces are documented separately, and this page puts them in one place and marks what is not documented.
+**Celmis can review code in a network with no internet access, because the model and embedding servers it sends code to can be servers inside your network.** It sends no telemetry, and a licence is checked offline. There is no single air-gapped install guide yet: the pieces are documented separately, and this page puts them in one place and marks what is not documented.
 
 ## What leaves the machine by default
 
-A default install is self-hosted but not offline. Two kinds of call go out:
+A default install is self-hosted but not offline. Two kinds of call carry your code out:
 
 - **Chat and review** call the hosted provider whose key you pasted.
 - **Embeddings** default to `EMBEDDING_PROVIDER=gemini`. Indexing sends source code to the embedding server, so with the default that server is Google's.
 
-Everything else stays on the machine. The symbol graph is built with tree-sitter and no model. Postgres and Qdrant are bundled containers. The audit log is a local file.
+Dependency checks also call OSV and the package registries. When a pull request changes dependencies, the review checks them against OSV, and offline that check is reported as failed. Everything else stays on the machine. The symbol graph is built with tree-sitter and no model. Postgres and Qdrant are bundled containers. The audit log is a local file.
 
 So an air-gapped install is a default install with both kinds of call pointed inward.
 

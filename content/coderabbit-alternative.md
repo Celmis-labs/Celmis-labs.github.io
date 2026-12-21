@@ -29,7 +29,7 @@ In review, the index is used to look past the repository being changed. Celmis r
 
 The review is meant to be quiet. Findings below the repository's comment level never reach the pull request. A review approves only when the repository turns on `approve_when_clean`. Celmis opens pull requests and never merges them.
 
-The only outbound calls are to the model provider you configure. That can be a local server such as Ollama, vLLM or llama.cpp, which is what makes an install without internet access possible.
+Outbound calls go to the model provider you configure, to your forge, and to OSV and the package registries for the dependency audit. The model can be a local server such as Ollama, vLLM or llama.cpp. An install without internet access empties the list of allowed outbound hosts and opens the local network, so only servers inside it are reached.
 
 ## Where CodeRabbit is the better choice
 
@@ -57,7 +57,7 @@ Ten people on Celmis Team is $1,800 a year, plus what your model provider charge
 
 ## Try it
 
-Install takes one clone and one `docker compose` command on a machine with Docker and about 4 GB of free RAM. The [guide](/docs/guide/) covers install, connecting a forge and the first review.
+Install takes one clone, one setup script and one `docker compose` command on a machine with Docker and about 4 GB of free RAM. The [guide](/docs/guide/) covers install, connecting a forge and the first review.
 
 ## Sources
 

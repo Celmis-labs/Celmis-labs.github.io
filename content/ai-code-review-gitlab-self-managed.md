@@ -6,7 +6,7 @@ A token and a role.
 
 **The simple token.** In GitLab, open your avatar, Edit profile, Personal access tokens, and generate a legacy token with the `api` scope. `read_api` is not enough: it can read repositories but cannot post merge request comments.
 
-**The narrow token.** A fine-grained token limited to chosen groups or projects also works. To index and search code it needs Project Read, Repository Read, Branch Read, Commit Read and Code Download. For reviews add Merge Request Read, Create, Update and Approve, Work Item Read and Create (merge request comments), Commit Status Create, and Webhook Create, Read and Delete. If GitLab later answers 403, a permission is missing.
+**The narrow token.** A fine-grained token limited to chosen groups or projects also works. It needs User Read and Project Read on the User tab. To index and search code it also needs Project Read, Repository Read, Branch Read, Commit Read and Code Download on the chosen groups or projects. For reviews add Merge Request Read, Create, Update and Approve, Work Item Read and Create (merge request comments), Commit Status Create, and Webhook Create, Read and Delete. If GitLab later answers 403, a permission is missing.
 
 **The role.** Installing the review webhook needs the Maintainer or Owner role on the project.
 
@@ -65,15 +65,15 @@ The reviewer also answers in the thread. Comment events make these work:
 
 Anything else after `@celmis` is a question about the change, answered as a thread reply. A hook installed before comment commands existed is marked "needs repair" on the Repositories page, and one button re-subscribes it.
 
-Where several projects are indexed in one workspace, the review also names consumers in other repositories when a merge request removes or changes a route, a function or a parameter. That covers contracts, HTTP routes and packages, in Python, TypeScript and JavaScript, Go and Java. The settings are in the [review section of the guide](/docs/guide/#pull-request-review).
+Where several projects are indexed in one workspace, the review also names consumers in other repositories when a merge request removes a route, a function or a parameter, makes a parameter required, or changes a route's method or path. That covers contracts, HTTP routes and packages, in Python, TypeScript and JavaScript, Go and Java. The settings are in the [review section of the guide](/docs/guide/#pull-request-review).
 
 ## What it does not do
 
 - **No required check for breaking changes on GitLab.** The opt-in status `celmis/breaking-change` appears on the merge request, but GitLab has no branch rule that requires an arbitrary commit status. The review settings document says to treat it as advisory, unless you wire it into a pipeline or use an external status check, which is an Ultimate feature.
 - **No approval by default.** The review approves a clean merge request only when the repository turns on `approve_when_clean`, and the token needs the Approve permission.
 - **No merging.** Celmis opens merge requests for fixes and never merges them.
-- **No review job in your pipeline.** Review is driven by the webhook, the Review button, an `@celmis` comment or the CLI, not by a CI job.
-- **No reach without a route.** Celmis does not tunnel into your network. The server must reach GitLab, and GitLab must reach the server.
+- **No review job in your pipeline.** Review is driven by the webhook, polling, the Review button, an `@celmis` comment or the CLI, not by a CI job.
+- **No reach without a route.** Celmis does not tunnel into your network. The server must reach GitLab. For webhooks GitLab must also reach the server. Polling works without that.
 
 ## Questions
 

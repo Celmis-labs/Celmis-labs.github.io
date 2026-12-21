@@ -129,15 +129,15 @@
 <h2 id="what-celmis-covers"><a class="anchor" href="#what-celmis-covers" aria-label="Link to this section"></a>What Celmis covers</h2>
 <p>Celmis reads a team's repositories once and keeps a symbol graph of them, built with tree-sitter and no model, in 24 languages. On top of that index:</p>
 <ul>
-<li><strong>Search and reading.</strong> <code>find</code> ranks symbols, <code>outline</code> shows a file, <code>read_symbol</code> returns one body, <code>refs</code> lists callers and <code>grep</code> finds literals and config keys. Search and <code>grep</code> cover every readable repository, 41 per call with a cursor.</li>
-<li><strong>Questions.</strong> An answer spans repositories and carries a file and line citation for each claim.</li>
+<li><strong>Search and reading.</strong> <code>find</code> ranks symbols, <code>outline</code> shows a file, <code>read_symbol</code> returns one body, <code>refs</code> lists callers and <code>grep</code> finds literals and config keys. <code>grep</code> covers every readable repository, 41 per call with a cursor. <code>find</code> searches up to 41 per call and says when it cut.</li>
+<li><strong>Questions.</strong> An answer spans repositories and carries file and line citations.</li>
 <li><strong>Pull-request review</strong> on GitHub, GitLab and Bitbucket, which names the consumers in other repositories when a route or a function they depend on is removed or changed.</li>
 <li><strong>Dependency audit</strong> with a CycloneDX SBOM.</li>
 <li><strong>The same index over <a href="/mcp/">MCP</a></strong>, so an agent in Claude Code, Cursor or Codex reads it under the same access rules.</li>
 </ul>
 <h2 id="what-celmis-does-not-cover"><a class="anchor" href="#what-celmis-does-not-cover" aria-label="Link to this section"></a>What Celmis does not cover</h2>
 <p>This is the part to read before you replace anything.</p>
-<p>Sourcegraph's precise code navigation connects definitions and references by symbol identity. It can tell two methods with the same name apart, and it follows indexed dependencies across repositories when the indexes carry compatible package identities and versions. Celmis does not do that across repositories. Its <code>refs</code> and <code>find_consumers</code> tools match by name outside the repository and label the result as heuristic. Its strong cross-repository links come from contracts only: HTTP routes served and called, packages published and imported, in Python, TypeScript and JavaScript, Go and Java. Those links are used in review.</p>
+<p>Sourcegraph's precise code navigation connects definitions and references by symbol identity. It can tell two methods with the same name apart, and it follows indexed dependencies across repositories when the indexes carry compatible package identities and versions. Celmis does not do that across repositories. Its <code>refs</code> and <code>find_consumers</code> tools match by name outside the repository, and <code>refs</code> labels its result as heuristic. Its strong cross-repository links come from contracts only: HTTP routes served and called, packages published and imported, in Python, TypeScript and JavaScript, Go and Java. Those links are used in review.</p>
 <p>Celmis has nothing like Batch Changes. It can open a fix as a pull request from an alert or a dependency finding, one at a time, and a person merges it. It does not run a change across hundreds of repositories and track it.</p>
 <p>Celmis has no code insights dashboards and no code monitoring.</p>
 <p>Celmis runs on one machine. One installation is documented as running with 39 repositories. Nothing in its documentation speaks to thousands.</p>

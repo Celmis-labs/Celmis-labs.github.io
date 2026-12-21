@@ -10,7 +10,7 @@ Legacy code is often in a language nobody on the team writes any more. So check 
 docker compose exec api analyzer graph-stats <repo>
 ```
 
-Twenty-four languages parse into the graph, 1C:Enterprise among them, plus infrastructure files such as Dockerfile, docker-compose, Helm, Kubernetes manifests, Terraform and CI workflows. A file in a language without a parser is reported, not silently skipped.
+Twenty-four languages parse into the graph, 1C:Enterprise among them, plus infrastructure files such as Dockerfile, docker-compose, Helm, Kubernetes manifests, Terraform and CI workflows. `graph-stats` shows how many symbols and edges were read, by kind. In pull-request review, a changed file in a language without a parser is reported, not silently skipped.
 
 ## Step 2: ask, and read the citations
 
@@ -23,7 +23,7 @@ There are three places to ask:
 - a coding agent over MCP, with the `ask` tool.
 
 ```bash
-docker compose exec api analyzer ask "<question>"
+docker compose exec api analyzer ask "<question>" --repo <repo>
 ```
 
 Because infrastructure files are in the same index, a question can cross from a function to the service definition that runs it.
@@ -54,7 +54,7 @@ Two limits are stated in the same place. The check reports, it does not rewrite:
 Asking is good for one question. A new team member also needs something to read. Celmis generates technical documentation from the code: module PRDs, feature documents and integration guides.
 
 ```bash
-docker compose exec api analyzer generate
+docker compose exec api analyzer generate <owner/name>
 ```
 
 Each generated document carries a provenance block in its front matter:

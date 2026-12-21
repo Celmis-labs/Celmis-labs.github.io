@@ -98,7 +98,7 @@
 </tbody>
 </table></div>
 <p>The manifest also carries <code>product</code>, <code>generated_at</code>, <code>run_id</code>, <code>algorithm</code>, <code>files</code> and a format version.</p>
-<p>Packs are built deterministically: fixed archive timestamps, sorted entries, sorted-key JSON. Two exports of the same audit run produce identical bytes.</p>
+<p>Packs are built deterministically: fixed archive timestamps, sorted entries, sorted-key JSON. The same contents with the same timestamp produce identical bytes. Each export records the time it was made, so two exports of the same run have different manifest hashes. Publish the hash of the file you actually send.</p>
 <h2 id="the-senders-side-export-and-publish-one-number"><a class="anchor" href="#the-senders-side-export-and-publish-one-number" aria-label="Link to this section"></a>The sender's side: export and publish one number</h2>
 <p>Export the pack from a running installation:</p>
 <pre><code class="language-text">GET /api/deps/{run_id}/evidence
@@ -149,9 +149,9 @@ celmis --version
 </tr>
 </tbody>
 </table></div>
-<p>The split between 1 and 2 is deliberate. Exit 1 says &quot;I checked and it is wrong&quot;. Exit 2 says &quot;I could not check&quot;. An archive that cannot be read is a 2. So is a <code>--manifest-sha256</code> value that is not 64 hex characters.</p>
+<p>The split between 1 and 2 is deliberate. Exit 1 says &quot;I checked and it is wrong&quot;. Exit 2 says &quot;I could not check&quot;. A file that cannot be opened is a 2, and so is an archive over the size limits. So is a <code>--manifest-sha256</code> value that is not 64 hex characters.</p>
 <p>A hash that lost characters to a line wrap is a typing mistake. Reported as a mismatch, it would tell somebody their pack was altered.</p>
-<p>A pack made by a newer Celmis than the verifier is handled the same way. The manifest declares its format version, and the verifier answers &quot;upgrade the verifier&quot;, not &quot;this has been altered&quot;. Those are opposite answers, and the second is an accusation.</p>
+<p>A pack made by a newer Celmis than the verifier exits 1, but it is not reported as tampering. The manifest declares its format version, and the verifier answers &quot;upgrade the verifier&quot;, not &quot;this has been altered&quot;. Those are opposite answers, and the second is an accusation.</p>
 <p>For a CI step, <code>--json</code> prints <code>ok</code>, <code>problems</code>, <code>files</code>, <code>run_id</code>, <code>generated_at</code>, <code>algorithm</code>, <code>manifest_version</code>, <code>manifest_sha256</code> and <code>manifest_sha256_checked</code>.</p>
 <h2 id="the-honest-limit"><a class="anchor" href="#the-honest-limit" aria-label="Link to this section"></a>The honest limit</h2>
 <p><code>MANIFEST.json</code> records a hash for every other file and none for itself, because a file cannot contain its own hash. So <code>celmis verify</code> on its own catches a truncated download, a byte flipped in transit, and a file swapped or added by somebody who did not know the format.</p>
@@ -160,7 +160,7 @@ celmis --version
 <h2 id="checking-the-checker"><a class="anchor" href="#checking-the-checker" aria-label="Link to this section"></a>Checking the checker</h2>
 <p>An auditor runs this tool on a laptop, on a file that arrived by email, from a party they are checking because they do not trust them.</p>
 <ul>
-<li><strong>No dependencies.</strong> It uses only <code>hashlib</code>, <code>io</code>, <code>json</code> and <code>zipfile</code> from the standard library, and opens no socket.</li>
+<li><strong>No dependencies.</strong> It uses only the Python standard library and opens no socket.</li>
 <li><strong>Size limits.</strong> A zip declares each member's size before you read it. The verifier refuses an archive over 256 MiB, one member over 32 MiB, and more than 64 MiB uncompressed in total. A real pack is kilobytes. Members are hashed a megabyte at a time, and a stream that outgrows its own declared size is refused.</li>
 <li><strong>Its own hashes are published elsewhere.</strong> Every published file's sha256 is recorded in <code>packaging/pypi/DIGESTS.md</code> in the git repository, not only on the package index that serves the files. That is the same argument the tool makes about a manifest, applied to itself.</li>
 </ul>

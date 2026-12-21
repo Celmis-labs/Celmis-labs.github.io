@@ -99,7 +99,7 @@
 <li><strong>Understand.</strong> Questions across repositories, answered with file and line citations, in the web app or from a coding agent over MCP.</li>
 <li><strong>Review.</strong> Pull-request review on GitHub, GitLab and Bitbucket that names consumers of a changed route or function in the workspace's other repositories.</li>
 <li><strong>Secure.</strong> A dependency and CVE audit, a CycloneDX SBOM and an evidence pack.</li>
-<li><strong>Fix.</strong> An alert or a dependency finding starts an embedded Claude Code session on the operator's own Anthropic API key. The runner opens a pull request. A person merges it.</li>
+<li><strong>Fix.</strong> From an alert or a dependency finding, a person presses Fix from here to open an embedded Claude Code session on the operator's own Anthropic API key. The runner opens a pull request. A person merges it.</li>
 </ul>
 <p>The symbol graph is built with tree-sitter and no model. Twenty-four languages parse into it, 1C:Enterprise among them. The model provider is the operator's own and can be a local model server.</p>
 <p>It runs under <code>docker compose</code> on one machine. There is no hosted edition. The core is AGPL-3.0, free for five people. Above that, Team is $15 per seat a month and Business is $29, billed yearly. See <a href="/pricing/">pricing</a> and <a href="/compare/">how the self-hosted price compares</a>.</p>
@@ -113,7 +113,7 @@ docker compose --env-file .env up -d
 <p>After a repository is indexed, one command says what the index holds:</p>
 <pre><code class="language-bash">docker compose exec api analyzer graph-stats &lt;repo&gt;
 </code></pre>
-<p>It lists what parsed, per language. A file in a language without a parser is reported, not skipped in silence.</p>
+<p>It counts the symbols and edges in the graph, by kind. In a review, a changed file in a language without a parser is named, not skipped in silence.</p>
 <h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
 <ul>
 <li>It has no cloud version. If you want a vendor to run it for you, Celmis is the wrong choice.</li>
@@ -129,7 +129,7 @@ docker compose --env-file .env up -d
 <h3 id="does-a-code-intelligence-platform-need-a-language-model"><a class="anchor" href="#does-a-code-intelligence-platform-need-a-language-model" aria-label="Link to this section"></a>Does a code intelligence platform need a language model?</h3>
 <p>Not to build the index. In Celmis the symbol graph is built by tree-sitter with no model, and the dependency audit is deterministic. A model writes answers and review comments from what the index returns.</p>
 <h3 id="can-it-run-without-sending-code-to-a-vendor"><a class="anchor" href="#can-it-run-without-sending-code-to-a-vendor" aria-label="Link to this section"></a>Can it run without sending code to a vendor?</h3>
-<p>Celmis is self-hosted, and the only outbound calls are to the model provider the operator configures. With a local model server for chat and embeddings, an installation can run without internet access.</p>
+<p>Celmis is self-hosted. Beyond the git host it works with, code goes only to the model provider the operator configures. The dependency audit also asks OSV and the package registries about package names and versions. With a local model server for chat and embeddings, an installation can run without internet access.</p>
 <h3 id="how-many-repositories-can-one-index-hold"><a class="anchor" href="#how-many-repositories-can-one-index-hold" aria-label="Link to this section"></a>How many repositories can one index hold?</h3>
 <p>Celmis sets no limit on the number of repositories. One installation runs with 39.</p>
 <h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>

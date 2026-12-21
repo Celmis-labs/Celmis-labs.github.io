@@ -1,4 +1,4 @@
-To search and ask questions across multiple repositories, index all of them into one place and query that index, not each checkout in turn. Celmis does this on your own server: a question is answered from several repositories at once, and every claim in the answer carries a file and a line. Between repositories it follows contracts in pull-request review and matches names in questions, and it says which of the two it used.
+To search and ask questions across multiple repositories, index all of them into one place and query that index, not each checkout in turn. Celmis does this on your own server: a question is answered from several repositories at once, and every claim in the answer carries a file and a line. Between repositories it follows contracts in pull-request review and matches names in questions.
 
 ## Why one index and not many checkouts
 
@@ -20,17 +20,17 @@ Two rules apply to every answer:
 - **Access.** An answer quotes only code the asker may read. A repository the asker cannot see is absent, and denied paths inside a visible repository are refused at the source.
 - **Secrets.** Secret files such as `.env`, keys and `secrets/` are hidden from every tool, whatever the access rules say.
 
-The same question can be asked from three places: the chat in the web app, the command line, and a coding agent over [MCP](/mcp/).
+A question can be asked from three places: the chat in the web app, the command line (one repository at a time), and a coding agent over [MCP](/mcp/).
 
 ## A worked example
 
 From the server, one question with a cited answer:
 
 ```bash
-docker compose exec api analyzer ask "<question>"
+docker compose exec api analyzer ask "<question>" --repo <repo>
 ```
 
-From a coding agent, the search tools are `find` for symbols and `grep` for literals and config keys. Both cover every repository the caller can read, 41 repositories per call, and page with a cursor. Every answer from these tools has the same documented shape. The first line says which revision the line numbers belong to:
+From a coding agent, the search tools are `find` for symbols and `grep` for literals and config keys. `grep` covers every repository the caller can read, 41 per call, and its cursor continues into the next 41. `find` searches the first 41, says so, and takes `repo=` for the others. Every answer from these tools has the same documented shape. The first line says which revision the line numbers belong to:
 
 ```text
 idx: <repo> <branch>@<sha> <age> fresh|STALE|unknown
@@ -68,9 +68,9 @@ There are two mechanisms here, and they are not equally exact.
 | Surface | How it crosses a repository boundary | How exact |
 |---|---|---|
 | Pull-request review | contracts: routes and packages | resolved, with strong and weak links |
-| Questions, `refs`, `find_consumers` | the name, looked up in each repository | heuristic, labelled as such |
+| Questions, `refs`, `find_consumers` | the name, looked up in each repository | heuristic; only `refs` labels it |
 
-So a question about another repository is a name match per repository. It finds the function with that name. It does not prove that this call reaches that definition. The `refs` tool searches at most 20 repositories for mentions and says how many it looked in.
+So a question about another repository is a name match per repository. It finds the function with that name. It does not prove that this call reaches that definition. The `refs` tool looks for mentions in at most five other repositories of its group, or 20 counting shared ones, and says when it left some out.
 
 This is the reason the two are kept apart. A name match is good enough to read code and find your way. It is not good enough to block a merge, so the merge gate uses contracts only.
 
@@ -81,15 +81,15 @@ The longer story of one question that spanned a gateway and a payments service i
 - It does not build a call graph between repositories. Contracts are resolved. Function calls across a boundary are not.
 - It does not record contract facts for every language. Routes and packages are read for Python, TypeScript and JavaScript, Go and Java. The symbol graph itself parses 24 languages.
 - It does not search a repository nobody connected. Unconnected code does not exist for it.
-- It does not answer from a hosted service. There is no cloud edition. The index and the answers stay on the machine you run, and the only outbound calls go to the model provider you configure.
+- It does not answer from a hosted service. There is no cloud edition. The index and the answers stay on the machine you run, and outbound calls go to the services you configure, such as the model provider and the Git host, and to OSV for the dependency audit.
 - It does not read your local, uncommitted changes. Line numbers refer to the indexed commit.
-- It does not hide what it skipped. A file in a language without a parser is reported by `analyzer graph-stats`.
+- It does not hide what it skipped. A changed file in a language without a parser is named as such in the review.
 
 ## FAQ
 
 ### How many repositories can I search at once?
 
-There is no limit on connected repositories. Search and `grep` over MCP cover every readable repository, 41 per call, and a cursor pages through the rest.
+There is no limit on connected repositories. `grep` over MCP covers every readable repository, 41 per call, and a cursor pages through the rest. `find` searches the first 41 and says when it cut.
 
 ### Are the citations checked?
 
@@ -101,6 +101,6 @@ Yes. Access is set per repository as none, metadata or code, and deny globs win 
 
 ### Does it need a model to index?
 
-No. The symbol graph is built with tree-sitter. A model is used to write the answer, and it can be a local one.
+Not for the symbol graph, which is built with tree-sitter. The embeddings need an embedding model, and it can be a local one. A model also writes the answer, and it can be local too.
 
 Install steps and the full feature list are in the [guide](/docs/guide/). Prices are on the [pricing page](/pricing/): free for five people, then $15 or $29 per seat a month.

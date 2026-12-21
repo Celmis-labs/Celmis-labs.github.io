@@ -8,7 +8,7 @@ A review bot reads private code. With a hosted product the diff, and often a cop
 - the index it builds of your repositories,
 - the database that keeps findings, settings and the audit log.
 
-In Celmis the only outbound calls are to the model provider the operator configures. There is no telemetry, and a licence is a signed token checked offline at start-up. If the model is also a server of yours, nothing leaves. That setup is covered in [AI code review with local models](/ai-code-review-local-models/).
+In Celmis the outbound calls go to services the operator configures, such as the model provider and the code host. The dependency audit also queries public package registries and the OSV database. There is no telemetry, and a licence is a signed token checked offline at start-up. If the model and the code host are also servers of yours and the outbound allowlist is emptied, nothing leaves. That setup is covered in [AI code review with local models](/ai-code-review-local-models/).
 
 ## Seven things to check before you choose one
 
@@ -34,7 +34,7 @@ docker compose --env-file .env up -d
 docker compose ps
 ```
 
-`init-env.sh` writes `.env` and fills every secret. It is idempotent, so running it again after a pull fills only the new blanks. The first boot pulls three images and applies migrations, and `docker compose ps` shows when the services are healthy.
+`init-env.sh` writes `.env` and fills every secret. It is idempotent, so running it again after a pull fills only the new blanks. The first boot pulls six images and applies migrations, and `docker compose ps` shows when the services are healthy.
 
 Open `http://localhost`. Nothing is compiled on your machine. The three Celmis images are pulled for `linux/amd64` and `linux/arm64`. On a clean server this took 197 seconds from `git clone` to six healthy services. The full walk-through is in the [quick start](/docs/guide/#quick-start).
 
@@ -43,12 +43,12 @@ Open `http://localhost`. Nothing is compiled on your machine. The three Celmis i
 1. Under **Settings, LLM Setup**, paste one provider key. It is encrypted before it reaches the database.
 2. Under **Connections**, add a GitHub, GitLab or Bitbucket token. Use a machine account. A personal token reaches every repository you can see.
 3. Under **Repositories, Add**, pick repositories or paste a clone URL. Indexing is queued and shown on the same page.
-4. Turn on auto-review for a repository and install its webhook from the Repositories page. Automatic install needs `PUBLIC_BASE_URL` set in `.env`. Without it you add the webhook by hand with the values the page shows.
+4. Turn on auto-review for a repository. It finds new pull requests by polling, so a webhook is optional. Installing one from the Repositories page makes review instant. Automatic install needs `PUBLIC_BASE_URL` set in `.env`. Without it you add the webhook by hand with the values the page shows.
 
 Before the reviewer comments in public, run it without posting:
 
 ```bash
-docker compose exec api analyzer review <provider> <repo> <pr>
+docker compose exec api analyzer review <provider>:<repo>#<pr>
 ```
 
 `--post` publishes. The documented rollout advice is to dry-run a handful of pull requests, count the findings you would act on, and only then let it comment. The steps are in the [guide](/docs/guide/#connect-a-repository).

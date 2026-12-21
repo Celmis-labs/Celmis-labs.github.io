@@ -70,7 +70,7 @@ Without it the connection test reports that egress to the host is blocked, and e
 
 ## Local embeddings
 
-Add this block to `.env`. The example is Ollama serving `nomic-embed-text` on the host:
+Add this block to `.env`. The example, taken from `.env.example`, is Ollama serving `nomic-embed-text`. Inside the containers `127.0.0.1` is the container itself, so for Ollama on the host set `EMBEDDING_BASE_URL` to `http://host.docker.internal:11434/v1`:
 
 ```bash
 EMBEDDING_PROVIDER=openai_compatible
@@ -129,4 +129,4 @@ Not for chat, review or embeddings once all of them point at your servers. The q
 
 ### Is running on local models a paid feature?
 
-No. It is part of the free AGPL-3.0 core, and the plans on the [pricing page](/pricing/) differ only by seats, analytics, single sign-on and sharing.
+No. It is part of the free AGPL-3.0 core, and the plans on the [pricing page](/pricing/) differ by seats, analytics, single sign-on, sharing, help with deployment and support.

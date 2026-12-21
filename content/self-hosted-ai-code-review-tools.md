@@ -70,7 +70,7 @@ Costs at 10, 30 and 100 developers are on [the comparison page](/compare/). The 
 
 ## Try it
 
-To try the Celmis entry, follow [the guide](/docs/guide/): one clone, one `docker compose` command, about 4 GB of free RAM.
+To try the Celmis entry, follow [the guide](/docs/guide/): one clone, one script that writes the environment file, one `docker compose` command, about 4 GB of free RAM.
 
 ## Sources
 
@@ -85,7 +85,7 @@ Vendor pages as read on 21 December 2026.
 - CodeRabbit: https://www.coderabbit.ai/pricing and https://docs.coderabbit.ai/self-hosted/github
 - Greptile: https://www.greptile.com/docs/self-hosting/overview
 - Qodo: https://www.qodo.ai/pricing/
-- Sourcery: https://www.sourcery.ai/pricing and https://docs.sourcery.ai/trust/self-hosted-sourcery/
+- Sourcery: https://www.sourcery.ai/pricing, https://www.sourcery.ai/security and https://docs.sourcery.ai/trust/self-hosted-sourcery/
 - GitLab Duo Self-Hosted: https://docs.gitlab.com/administration/gitlab_duo_self_hosted/
 - Sourcegraph: https://sourcegraph.com/pricing
 - Graphite: https://graphite.com/docs/github-enterprise-server

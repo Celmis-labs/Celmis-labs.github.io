@@ -12,7 +12,7 @@ You talk to the Celmis reviewer by writing a comment in the pull request that st
 | `@celmis -v business-logic PROJ-123` | Checks the change against a Jira task, by key or by a link to it |
 | `@celmis <anything else>` | A question about the change, answered in the same thread |
 
-The handle can be changed with `REVIEW_BOT_HANDLE`. The alias `/celmis` is always accepted too.
+The handle can be changed with `REVIEW_BOT_HANDLE`. The `/` form of the handle, `/celmis` by default, is always accepted too.
 
 A command word counts as a command only when nothing but recognised flags follows it on the line. So this is a question, not a review request:
 
@@ -36,7 +36,7 @@ Fenced code, inline code and quoted lines are never read. A comment that quotes 
 
 The flag goes before the colon. `--org` makes the rule workspace-wide. `--dir=src/api` limits it to a directory. `--dir` alone, written on a line of a file, takes that file's directory.
 
-A rule is active at once only when a trusted person wrote it: the owner of the provider token, or a name on `memory_trusted_commenters`. Anything else is stored as pending and waits for approval on the Memories page. This is a defence against text a stranger can put in a comment.
+A rule is active at once only when a trusted person wrote it: the owner of the provider token, a Celmis user with an editor, admin or owner role, or a name on `memory_trusted_commenters`. Anything else is stored as pending and waits for approval on the Memories page. This is a defence against text a stranger can put in a comment.
 
 There is no `@celmis pause` command. Pausing is a button on the pull-requests page, and `@celmis start-review` resumes.
 
@@ -73,7 +73,7 @@ The commands are identical. Three things differ.
 | GitLab | Note events (`note_events`) |
 | Bitbucket Cloud | `pullrequest:comment_created`, `pullrequest:comment_updated` |
 
-**Where the answer lands.** The reply is a thread reply on GitHub and GitLab and a child comment on Bitbucket.
+**Where the answer lands.** The reply is a thread reply on GitHub and GitLab and a child comment on Bitbucket. A question in the main GitHub conversation gets a new comment that opens by quoting the asker's name.
 
 **Thumbs.** A thumb reaction on a comment is read as feedback at the next review of the same pull request. This is not available on Bitbucket. A reply in the thread works everywhere.
 
@@ -101,10 +101,10 @@ Two more switches sit next to it. `commands_enabled` off means the handle is ign
 
 Every command is recorded in a ledger. A redelivered or edited comment runs once. Two hourly limits apply:
 
-| Setting | Built-in |
+| Environment variable | Default |
 |---|---|
-| `command_replies_per_pr_per_hour` | 20 |
-| `commands_per_actor_per_hour` | 30 |
+| `REVIEW_COMMAND_REPLIES_PER_PR_PER_HOUR` | 20 |
+| `REVIEW_COMMANDS_PER_ACTOR_PER_HOUR` | 30 |
 
 A refusal is announced once per window. A refused command from a stranger does not use up the pull request's budget.
 
@@ -112,7 +112,7 @@ A refusal is announced once per window. A refused command from a stranger does n
 
 - It does not merge, close or rebase a pull request. No documented command does.
 - It does not read commands inside code blocks, inline code or quoted lines.
-- It does not answer itself. A comment with one of its markers, or from a bot account, is its own.
+- It does not answer itself. A comment with one of its markers is its own, and a comment from any bot account is ignored.
 - It does not accept a stranger's `remember:` as an active rule. It waits as pending.
 - It does not approve because somebody asked. A review approves a clean pull request only when the repository turns on `approve_when_clean`.
 - It does not write to Jira. See [Jira context for code review](/jira-context-for-code-review/).

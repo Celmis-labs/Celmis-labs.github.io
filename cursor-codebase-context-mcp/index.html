@@ -75,7 +75,7 @@
 <p>Every running Celmis serves a plugin package built for its own address. No sign-in is needed to download it, because the zip holds only public content and the server's address, never a token.</p>
 <pre><code class="language-text">https://celmis.example.com/backend/client-plugins/cursor.zip
 </code></pre>
-<p>The server refuses to build a package for an address that is not https. It can also be built from a clone of the product repository with <code>packaging/build_plugins.py</code>.</p>
+<p>The server refuses to build a package for an address that is not https, except on localhost. It can also be built from a clone of the product repository with <code>packaging/build_plugins.py</code>.</p>
 <p>The package comes as a marketplace folder, <code>celmis-marketplace/</code>, with the plugin in <code>plugins/celmis-code/</code>. In Cursor a plugin comes from a marketplace, which is a Git repository holding <code>.cursor-plugin/marketplace.json</code>. So the steps are:</p>
 <ol>
 <li>Unzip the package.</li>
@@ -123,7 +123,7 @@
 <p>The hooks are one script, standard library only. It always exits 0 and prints nothing when anything goes wrong, because a hook must never be the reason a session stops. In Cursor it does three things:</p>
 <ul>
 <li><strong>Session start.</strong> One note as <code>additional_context</code>: the tools, how to sign in, which checkout this is.</li>
-<li><strong>Before a search.</strong> On <code>Grep</code> and <code>Shell</code>, a one-time nudge when the search looks like a symbol lookup. It is sent as the <code>agent_message</code> of an allow answer, which never blocks. Cursor treats a permission hook with no answer as a block, so the hook always answers.</li>
+<li><strong>Before a search.</strong> On <code>Grep</code> and <code>Shell</code>, a one-time nudge when the search looks like a symbol lookup. It is sent as the <code>agent_message</code> of an allow answer, which never blocks. Whether Cursor shows that message to the agent is unconfirmed. Cursor treats a permission hook with no answer as a block, so the hook always answers.</li>
 <li><strong>After a Celmis tool.</strong> The dirty-guard. It reads the <code>idx:</code> line and the hits of an answer and, when the answer is about the repository you have open, names the hit files that differ locally, so the agent reads them from disk.</li>
 </ul>
 <h2 id="what-does-not-port-from-the-claude-code-plugin"><a class="anchor" href="#what-does-not-port-from-the-claude-code-plugin" aria-label="Link to this section"></a>What does not port from the Claude Code plugin</h2>
@@ -138,7 +138,7 @@
 <pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
 </code></pre>
 <p>Line numbers refer to that revision. <code>STALE</code> means the remote has moved on since the index was built.</p>
-<p>One call searches at most 41 repositories and pages through the rest with a cursor. The complete tool list is on the <a href="/mcp/">MCP page</a>, and the reasoning behind a codebase server is in <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
+<p>One call searches at most 41 repositories. <code>grep</code> pages through the rest with a cursor, and <code>find</code> says how many it searched and takes <code>repo=</code> to target one. The complete tool list is on the <a href="/mcp/">MCP page</a>, and the reasoning behind a codebase server is in <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
 <h2 id="if-the-browser-says-the-connection-is-not-allowed"><a class="anchor" href="#if-the-browser-says-the-connection-is-not-allowed" aria-label="Link to this section"></a>If the browser says the connection is not allowed</h2>
 <p>Browser sign-in follows the same gate as self-service tokens. It opens for a person when one of these is true:</p>
 <ul>
@@ -156,7 +156,7 @@
 <li>It does not replace Cursor's own index of the open folder. For files you are editing, local search is right, and the dirty-guard says so.</li>
 <li>It does not resolve calls between repositories. Across repositories <code>refs</code> is a word search, stopped at 20 repositories, and the answer says it is a heuristic. Contract links are used in <a href="/breaking-change-detection-across-repositories/">pull-request review</a>.</li>
 <li>It does not give the agent more than you have. A repository you may not read is absent in every tool.</li>
-<li>It does not run in a vendor's cloud. There is no hosted edition. The server runs under <code>docker compose</code> on one machine of yours, and only <code>ask</code> calls the model provider you configured.</li>
+<li>It does not run in a vendor's cloud. There is no hosted edition. The server runs under <code>docker compose</code> on one machine of yours, and model calls go only to the providers you configured.</li>
 </ul>
 <h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
 <h3 id="is-there-a-one-click-install-for-cursor"><a class="anchor" href="#is-there-a-one-click-install-for-cursor" aria-label="Link to this section"></a>Is there a one-click install for Cursor?</h3>

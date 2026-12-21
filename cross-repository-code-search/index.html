@@ -64,7 +64,7 @@
   </div>
   <div class="doclayout">
     <article class="prose">
-<p>To search and ask questions across multiple repositories, index all of them into one place and query that index, not each checkout in turn. Celmis does this on your own server: a question is answered from several repositories at once, and every claim in the answer carries a file and a line. Between repositories it follows contracts in pull-request review and matches names in questions, and it says which of the two it used.</p>
+<p>To search and ask questions across multiple repositories, index all of them into one place and query that index, not each checkout in turn. Celmis does this on your own server: a question is answered from several repositories at once, and every claim in the answer carries a file and a line. Between repositories it follows contracts in pull-request review and matches names in questions.</p>
 <h2 id="why-one-index-and-not-many-checkouts"><a class="anchor" href="#why-one-index-and-not-many-checkouts" aria-label="Link to this section"></a>Why one index and not many checkouts</h2>
 <p>A grep has one repository open. A question about a system rarely stays in one. &quot;Who calls this endpoint&quot;, &quot;where is this topic name set&quot;, &quot;which service owns this table&quot; all cross a boundary.</p>
 <p>Celmis reads every connected repository once. Indexing builds two things from the same checkout:</p>
@@ -80,12 +80,12 @@
 <li><strong>Access.</strong> An answer quotes only code the asker may read. A repository the asker cannot see is absent, and denied paths inside a visible repository are refused at the source.</li>
 <li><strong>Secrets.</strong> Secret files such as <code>.env</code>, keys and <code>secrets/</code> are hidden from every tool, whatever the access rules say.</li>
 </ul>
-<p>The same question can be asked from three places: the chat in the web app, the command line, and a coding agent over <a href="/mcp/">MCP</a>.</p>
+<p>A question can be asked from three places: the chat in the web app, the command line (one repository at a time), and a coding agent over <a href="/mcp/">MCP</a>.</p>
 <h2 id="a-worked-example"><a class="anchor" href="#a-worked-example" aria-label="Link to this section"></a>A worked example</h2>
 <p>From the server, one question with a cited answer:</p>
-<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot;
+<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot; --repo &lt;repo&gt;
 </code></pre>
-<p>From a coding agent, the search tools are <code>find</code> for symbols and <code>grep</code> for literals and config keys. Both cover every repository the caller can read, 41 repositories per call, and page with a cursor. Every answer from these tools has the same documented shape. The first line says which revision the line numbers belong to:</p>
+<p>From a coding agent, the search tools are <code>find</code> for symbols and <code>grep</code> for literals and config keys. <code>grep</code> covers every repository the caller can read, 41 per call, and its cursor continues into the next 41. <code>find</code> searches the first 41, says so, and takes <code>repo=</code> for the others. Every answer from these tools has the same documented shape. The first line says which revision the line numbers belong to:</p>
 <pre><code class="language-text">idx: &lt;repo&gt; &lt;branch&gt;@&lt;sha&gt; &lt;age&gt; fresh|STALE|unknown
 </code></pre>
 <p>A list that was cut ends with a line that says how much is left and how to get it:</p>
@@ -122,11 +122,11 @@
 <tr>
 <td>Questions, <code>refs</code>, <code>find_consumers</code></td>
 <td>the name, looked up in each repository</td>
-<td>heuristic, labelled as such</td>
+<td>heuristic; only <code>refs</code> labels it</td>
 </tr>
 </tbody>
 </table></div>
-<p>So a question about another repository is a name match per repository. It finds the function with that name. It does not prove that this call reaches that definition. The <code>refs</code> tool searches at most 20 repositories for mentions and says how many it looked in.</p>
+<p>So a question about another repository is a name match per repository. It finds the function with that name. It does not prove that this call reaches that definition. The <code>refs</code> tool looks for mentions in at most five other repositories of its group, or 20 counting shared ones, and says when it left some out.</p>
 <p>This is the reason the two are kept apart. A name match is good enough to read code and find your way. It is not good enough to block a merge, so the merge gate uses contracts only.</p>
 <p>The longer story of one question that spanned a gateway and a payments service is in <a href="/writing/one-question-two-repositories/">the introduction to Celmis</a>.</p>
 <h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
@@ -134,19 +134,19 @@
 <li>It does not build a call graph between repositories. Contracts are resolved. Function calls across a boundary are not.</li>
 <li>It does not record contract facts for every language. Routes and packages are read for Python, TypeScript and JavaScript, Go and Java. The symbol graph itself parses 24 languages.</li>
 <li>It does not search a repository nobody connected. Unconnected code does not exist for it.</li>
-<li>It does not answer from a hosted service. There is no cloud edition. The index and the answers stay on the machine you run, and the only outbound calls go to the model provider you configure.</li>
+<li>It does not answer from a hosted service. There is no cloud edition. The index and the answers stay on the machine you run, and outbound calls go to the services you configure, such as the model provider and the Git host, and to OSV for the dependency audit.</li>
 <li>It does not read your local, uncommitted changes. Line numbers refer to the indexed commit.</li>
-<li>It does not hide what it skipped. A file in a language without a parser is reported by <code>analyzer graph-stats</code>.</li>
+<li>It does not hide what it skipped. A changed file in a language without a parser is named as such in the review.</li>
 </ul>
 <h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
 <h3 id="how-many-repositories-can-i-search-at-once"><a class="anchor" href="#how-many-repositories-can-i-search-at-once" aria-label="Link to this section"></a>How many repositories can I search at once?</h3>
-<p>There is no limit on connected repositories. Search and <code>grep</code> over MCP cover every readable repository, 41 per call, and a cursor pages through the rest.</p>
+<p>There is no limit on connected repositories. <code>grep</code> over MCP covers every readable repository, 41 per call, and a cursor pages through the rest. <code>find</code> searches the first 41 and says when it cut.</p>
 <h3 id="are-the-citations-checked"><a class="anchor" href="#are-the-citations-checked" aria-label="Link to this section"></a>Are the citations checked?</h3>
 <p>Yes. Citations rendered as links are re-checked against the files on disk: the file must exist, the line must be inside it and quoted code must appear there. Failures are reported beside the answer.</p>
 <h3 id="can-another-team-ask-questions-about-our-repository-without-reading-all-of-it"><a class="anchor" href="#can-another-team-ask-questions-about-our-repository-without-reading-all-of-it" aria-label="Link to this section"></a>Can another team ask questions about our repository without reading all of it?</h3>
 <p>Yes. Access is set per repository as none, metadata or code, and deny globs win even at code level. The other team gets answers, and the denied files are refused at the source.</p>
 <h3 id="does-it-need-a-model-to-index"><a class="anchor" href="#does-it-need-a-model-to-index" aria-label="Link to this section"></a>Does it need a model to index?</h3>
-<p>No. The symbol graph is built with tree-sitter. A model is used to write the answer, and it can be a local one.</p>
+<p>Not for the symbol graph, which is built with tree-sitter. The embeddings need an embedding model, and it can be a local one. A model also writes the answer, and it can be local too.</p>
 <p>Install steps and the full feature list are in the <a href="/docs/guide/">guide</a>. Prices are on the <a href="/pricing/">pricing page</a>: free for five people, then $15 or $29 per seat a month.</p>
 
       <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>

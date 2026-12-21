@@ -140,7 +140,7 @@
 </table></div>
 <h2 id="what-quotself-hostedquot-covers-in-each-product"><a class="anchor" href="#what-quotself-hostedquot-covers-in-each-product" aria-label="Link to this section"></a>What &quot;self-hosted&quot; covers in each product</h2>
 <p>In Bito's documentation the thing you run is the review agent. The access key it needs is issued by Bito's service.</p>
-<p>In Celmis everything runs on your machine: the web application, the reviewer, the index, Postgres and the vector store. There is no telemetry. The only outbound calls go to the model provider you configure. That can be a cloud provider with your key or a local server such as Ollama, vLLM or llama.cpp. With a local server, an installation works in a closed network.</p>
+<p>In Celmis everything runs on your machine: the web application, the reviewer, the index, Postgres and the vector store. There is no telemetry. Outbound calls go to your Git host, to OSV.dev and the package registries for the dependency audit, and to the model provider you configure. That can be a cloud provider with your key or a local server such as Ollama, vLLM or llama.cpp. With a local server, an installation works in a closed network.</p>
 <h2 id="codebase-context-two-approaches"><a class="anchor" href="#codebase-context-two-approaches" aria-label="Link to this section"></a>Codebase context: two approaches</h2>
 <p>Bito sells codebase understanding as AI Architect, a knowledge graph of the codebase with its own usage-based pricing that the page asks you to contact sales for. Cross-repository impact analysis in review is listed on the Enterprise plan.</p>
 <p>Celmis includes its index in every plan. The index is a symbol graph built with tree-sitter and no model. It also stores contracts between repositories, meaning the HTTP routes served and called and the packages published and imported, for Python, TypeScript and JavaScript, Go and Java. Review uses those contracts to name the consumers of a route that a pull request removes or changes. It is not a graph of every function call.</p>
@@ -165,7 +165,7 @@
 <h2 id="prices-in-one-place"><a class="anchor" href="#prices-in-one-place" aria-label="Link to this section"></a>Prices in one place</h2>
 <p>The <a href="/pricing/">pricing page</a> has the Celmis plans. The <a href="/compare/">comparison page</a> sets Bito's published figures beside those of other vendors. See also the <a href="/coderabbit-alternative/">CodeRabbit</a> and <a href="/greptile-alternative/">Greptile</a> comparisons.</p>
 <h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
-<p>One clone and one <code>docker compose</code> command bring up Celmis on a machine with Docker and about 4 GB of free RAM. The <a href="/docs/guide/">guide</a> covers the install, the model key and the first review.</p>
+<p>A clone, one setup script and one <code>docker compose</code> command bring up Celmis on a machine with Docker and about 4 GB of free RAM. The <a href="/docs/guide/">guide</a> covers the install, the model key and the first review.</p>
 <h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
 <p>Read on 21 December 2026.</p>
 <ul>

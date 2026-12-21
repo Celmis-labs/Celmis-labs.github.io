@@ -72,7 +72,7 @@
 <li>the index it builds of your repositories,</li>
 <li>the database that keeps findings, settings and the audit log.</li>
 </ul>
-<p>In Celmis the only outbound calls are to the model provider the operator configures. There is no telemetry, and a licence is a signed token checked offline at start-up. If the model is also a server of yours, nothing leaves. That setup is covered in <a href="/ai-code-review-local-models/">AI code review with local models</a>.</p>
+<p>In Celmis the outbound calls go to services the operator configures, such as the model provider and the code host. The dependency audit also queries public package registries and the OSV database. There is no telemetry, and a licence is a signed token checked offline at start-up. If the model and the code host are also servers of yours and the outbound allowlist is emptied, nothing leaves. That setup is covered in <a href="/ai-code-review-local-models/">AI code review with local models</a>.</p>
 <h2 id="seven-things-to-check-before-you-choose-one"><a class="anchor" href="#seven-things-to-check-before-you-choose-one" aria-label="Link to this section"></a>Seven things to check before you choose one</h2>
 <p>This is the list we would use on any product, ours included.</p>
 <ol>
@@ -92,17 +92,17 @@ cd celmis
 docker compose --env-file .env up -d
 docker compose ps
 </code></pre>
-<p><code>init-env.sh</code> writes <code>.env</code> and fills every secret. It is idempotent, so running it again after a pull fills only the new blanks. The first boot pulls three images and applies migrations, and <code>docker compose ps</code> shows when the services are healthy.</p>
+<p><code>init-env.sh</code> writes <code>.env</code> and fills every secret. It is idempotent, so running it again after a pull fills only the new blanks. The first boot pulls six images and applies migrations, and <code>docker compose ps</code> shows when the services are healthy.</p>
 <p>Open <code>http://localhost</code>. Nothing is compiled on your machine. The three Celmis images are pulled for <code>linux/amd64</code> and <code>linux/arm64</code>. On a clean server this took 197 seconds from <code>git clone</code> to six healthy services. The full walk-through is in the <a href="/docs/guide/#quick-start">quick start</a>.</p>
 <h2 id="from-a-running-stack-to-the-first-review"><a class="anchor" href="#from-a-running-stack-to-the-first-review" aria-label="Link to this section"></a>From a running stack to the first review</h2>
 <ol>
 <li>Under <strong>Settings, LLM Setup</strong>, paste one provider key. It is encrypted before it reaches the database.</li>
 <li>Under <strong>Connections</strong>, add a GitHub, GitLab or Bitbucket token. Use a machine account. A personal token reaches every repository you can see.</li>
 <li>Under <strong>Repositories, Add</strong>, pick repositories or paste a clone URL. Indexing is queued and shown on the same page.</li>
-<li>Turn on auto-review for a repository and install its webhook from the Repositories page. Automatic install needs <code>PUBLIC_BASE_URL</code> set in <code>.env</code>. Without it you add the webhook by hand with the values the page shows.</li>
+<li>Turn on auto-review for a repository. It finds new pull requests by polling, so a webhook is optional. Installing one from the Repositories page makes review instant. Automatic install needs <code>PUBLIC_BASE_URL</code> set in <code>.env</code>. Without it you add the webhook by hand with the values the page shows.</li>
 </ol>
 <p>Before the reviewer comments in public, run it without posting:</p>
-<pre><code class="language-bash">docker compose exec api analyzer review &lt;provider&gt; &lt;repo&gt; &lt;pr&gt;
+<pre><code class="language-bash">docker compose exec api analyzer review &lt;provider&gt;:&lt;repo&gt;#&lt;pr&gt;
 </code></pre>
 <p><code>--post</code> publishes. The documented rollout advice is to dry-run a handful of pull requests, count the findings you would act on, and only then let it comment. The steps are in the <a href="/docs/guide/#connect-a-repository">guide</a>.</p>
 <h2 id="what-celmis-reads-beyond-the-diff"><a class="anchor" href="#what-celmis-reads-beyond-the-diff" aria-label="Link to this section"></a>What Celmis reads beyond the diff</h2>

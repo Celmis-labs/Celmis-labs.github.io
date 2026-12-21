@@ -132,7 +132,7 @@
 </code></pre>
 <p>Without it the connection test reports that egress to the host is blocked, and embedding errors read <code>egress_blocked</code>. The switch opens the LAN and only the LAN. The cloud metadata address stays refused.</p>
 <h2 id="local-embeddings"><a class="anchor" href="#local-embeddings" aria-label="Link to this section"></a>Local embeddings</h2>
-<p>Add this block to <code>.env</code>. The example is Ollama serving <code>nomic-embed-text</code> on the host:</p>
+<p>Add this block to <code>.env</code>. The example, taken from <code>.env.example</code>, is Ollama serving <code>nomic-embed-text</code>. Inside the containers <code>127.0.0.1</code> is the container itself, so for Ollama on the host set <code>EMBEDDING_BASE_URL</code> to <code>http://host.docker.internal:11434/v1</code>:</p>
 <pre><code class="language-bash">EMBEDDING_PROVIDER=openai_compatible
 EMBEDDING_BASE_URL=http://127.0.0.1:11434/v1
 EMBEDDING_API_KEY=
@@ -176,7 +176,7 @@ EGRESS_ALLOW_PRIVATE_NETWORK=1
 <h3 id="do-i-still-need-a-cloud-api-key"><a class="anchor" href="#do-i-still-need-a-cloud-api-key" aria-label="Link to this section"></a>Do I still need a cloud API key?</h3>
 <p>Not for chat, review or embeddings once all of them point at your servers. The quick start lists a provider key as a requirement because the default install uses a hosted model and Gemini embeddings.</p>
 <h3 id="is-running-on-local-models-a-paid-feature"><a class="anchor" href="#is-running-on-local-models-a-paid-feature" aria-label="Link to this section"></a>Is running on local models a paid feature?</h3>
-<p>No. It is part of the free AGPL-3.0 core, and the plans on the <a href="/pricing/">pricing page</a> differ only by seats, analytics, single sign-on and sharing.</p>
+<p>No. It is part of the free AGPL-3.0 core, and the plans on the <a href="/pricing/">pricing page</a> differ by seats, analytics, single sign-on, sharing, help with deployment and support.</p>
 
       <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
     </article>

@@ -29,7 +29,7 @@ There is no self-hosted Copilot. The plans page states that Copilot is not curre
 | Forges | GitHub | GitHub, GitLab, Bitbucket Cloud |
 | Approval | Does not count toward required approvals unless enabled | Approves only when the repository turns on `approve_when_clean` |
 | Code completion | Yes, Copilot's main product | None |
-| Other repositories | The documentation describes context from the repository under review | Consumers in other repositories named, from route and package contracts |
+| Other repositories | Can search related public repositories on GitHub.com, in public preview | Consumers in other repositories named, from route and package contracts |
 | Source | A hosted GitHub service | Public repository, AGPL-3.0 core |
 
 ## What changes with your own keys
@@ -72,13 +72,13 @@ Ten people on Celmis Team pay $1,800 a year for the licence, then their own mode
 
 ## Try it
 
-Celmis starts with one clone and one `docker compose` command. The [guide](/docs/guide/) covers the install, the GitHub token and a dry-run review that posts nothing.
+Celmis starts with one clone, one setup script and one `docker compose` command. The [guide](/docs/guide/) covers the install, the GitHub token and a dry-run review that posts nothing.
 
 ## Sources
 
 Read on 21 December 2026.
 
 - GitHub Copilot plans: https://docs.github.com/en/copilot/get-started/plans
-- About Copilot code review: https://docs.github.com/en/copilot/concepts/agents/code-review
-- Using your own API keys with Copilot: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-your-own-api-keys
+- About Copilot code review: https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review
+- Enabling custom models for Copilot: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/enable-custom-models
 - Celmis source and benchmark results: https://github.com/Celmis-labs/Celmis

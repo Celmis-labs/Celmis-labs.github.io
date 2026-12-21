@@ -39,7 +39,7 @@ Installing from a terminal does not ask for the server address. If nothing asked
 /plugin configure celmis-code@celmis
 ```
 
-It asks for two values. Give the address with `https://`, no trailing slash and no `/mcp`, for example `https://celmis.example.com/backend`. Leave the token field empty: the browser sign-in needs no token. Restart Claude Code, run `/mcp`, choose `celmis` and press Authenticate.
+It asks for two values. Give the address with `https://`, no trailing slash and no `/mcp`, for example `https://celmis.example.com/backend`. Leave the token field empty: the browser sign-in needs no token. Without a token, the start-up note says the tools are not available and the Grep nudge stays off. The tools and the dirty-guard still work after sign-in. Restart Claude Code, run `/mcp`, choose `celmis` and press Authenticate.
 
 Do not also run `claude mcp add` when you use the plugin. The agent then gets two Celmis servers.
 
@@ -86,7 +86,7 @@ Every answer starts with a line that names the commit it describes:
 idx: <repo> <branch>@<sha> <age> fresh|STALE|unknown
 ```
 
-Answers are cut to a token budget. The tool list is about 1,500 tokens, and a `find`, `outline`, `read_symbol`, `refs` or `grep` answer is typically 40 to 150 tokens. On three real services, the same three requests cost about 85% fewer tokens than grepping and reading whole files.
+Answers are cut to a token budget. The list of the code-reading tools alone is about 1,500 tokens, and a `find`, `outline`, `read_symbol`, `refs` or `grep` answer is typically 40 to 150 tokens. On three real services, the same three requests cost about 85% fewer tokens than grepping and reading whole files.
 
 The full list of 64 tools and what a write scope opens is on the [MCP page](/mcp/). Why an index differs from a memory server is covered in [an MCP server for your codebase](/mcp-server-for-codebase/).
 
@@ -99,7 +99,7 @@ docker compose exec api analyzer mcp issue-token \
   --user dev@example.com --workspace acme --repos 'acme/shop-*' --days 30
 ```
 
-With the plugin, enter it only in the masked prompt of `/plugin configure`, never in a shell command. A refused token answers HTTP 401 with the sentence "The token was not accepted: it is unknown, revoked or expired".
+The plugin does not send a token to the server. For a token connection, write your own server entry with a `headersHelper`, as the plugin's README shows, and disable the plugin's entry. Never put a token in a shell command. A refused token answers HTTP 401 with the sentence "The token was not accepted: it is unknown, revoked or expired".
 
 ## What it does not do
 

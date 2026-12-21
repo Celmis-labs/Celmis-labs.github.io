@@ -8,9 +8,9 @@ Two artefacts come out of every audit run. Neither needs a model key.
 
 - `specVersion` is `1.5`, and the format is JSON;
 - each component has a name, a version, a `purl`, and a scope of `required` or `optional` for development dependencies;
-- each component records the manifest it came from and how the version was known: `lock`, `pin`, `resolved` or `range`. `range` means the version is the floor of a range, not what is installed;
+- each component records its ecosystem. How the version was known (`lock`, `pin`, `resolved` or `range`) is in the audit report, not yet in the SBOM. `range` means the version is the floor of a range, not what is installed;
 - vulnerabilities sit in the same document, each with an id, a severity, a pointer to the affected component and, where one exists, a recommended version;
-- the root component is the repository at its indexed commit, and the serial number is derived from the repository and the commit. Two exports of the same commit are the same document.
+- the root component is the repository at the commit the audit read, and the serial number is derived from the repository and the commit. Two exports of the same commit are the same document.
 
 A scan that found nothing still writes an empty `vulnerabilities` list and the property `celmis:vulnerability-scan` with the value `performed`. Without a scan the property says `not-performed`. A reader can tell "checked and clean" from "not checked".
 
@@ -31,7 +31,7 @@ Celmis reads manifests and lock files, so transitive dependencies are covered wh
 You can start a run in four ways:
 
 - from the web app;
-- a sentence in the box for work across repositories, such as "audit everything under acme-ai not audited in thirty days". Celmis lists the repositories this resolves to and waits for a second press;
+- a sentence in the box for work across repositories, such as "audit every repository under acme-ai". Celmis lists the repositories this resolves to and waits for a second press;
 - the MCP tool `start_dep_audit`, which needs a write scope;
 - the HTTP API, `POST /api/deps/audit`.
 
@@ -63,7 +63,7 @@ The `--manifest-sha256` value needs a sentence. The digests in `MANIFEST.json` p
 
 An ecosystem nobody scanned reports zero vulnerabilities exactly like a clean one. So coverage is shown next to the findings: which auditor produced each result, and what went unchecked and why. A missing lock file is a typical reason, because the tree cannot be resolved without it.
 
-The audit also has caps on lock files, manifests and entries, so that it ends. When a cap cuts a list, the run summary records `truncated` for that repository, and the SBOM and the pack can say the list was short.
+The audit also has caps on lock files, manifests and entries, so that it ends. When a cap cuts a list, the run summary records `truncated` for that repository, and the exported audit report names that repository. The SBOM and the pack do not carry that flag yet.
 
 Beside CVE scanning there are deterministic checks that read files and use no model, among them `install_script` for packages that run code at install time, `non_registry` for dependencies pulled from a git URL or a tarball, `suspect_name` for typosquats and `lock_drift` for a lock file that no longer matches its manifest.
 

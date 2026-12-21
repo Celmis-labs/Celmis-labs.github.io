@@ -70,7 +70,7 @@
 <p>Legacy code is often in a language nobody on the team writes any more. So check what parsed before you trust an answer:</p>
 <pre><code class="language-bash">docker compose exec api analyzer graph-stats &lt;repo&gt;
 </code></pre>
-<p>Twenty-four languages parse into the graph, 1C:Enterprise among them, plus infrastructure files such as Dockerfile, docker-compose, Helm, Kubernetes manifests, Terraform and CI workflows. A file in a language without a parser is reported, not silently skipped.</p>
+<p>Twenty-four languages parse into the graph, 1C:Enterprise among them, plus infrastructure files such as Dockerfile, docker-compose, Helm, Kubernetes manifests, Terraform and CI workflows. <code>graph-stats</code> shows how many symbols and edges were read, by kind. In pull-request review, a changed file in a language without a parser is reported, not silently skipped.</p>
 <h2 id="step-2-ask-and-read-the-citations"><a class="anchor" href="#step-2-ask-and-read-the-citations" aria-label="Link to this section"></a>Step 2: ask, and read the citations</h2>
 <p>Group the repositories of one system into a project and ask the project. The answer streams as it is written and quotes code from as many repositories as the project holds.</p>
 <p>There are three places to ask:</p>
@@ -79,7 +79,7 @@
 <li>the command line, <code>analyzer ask</code> for one question or <code>analyzer chat</code> for a session;</li>
 <li>a coding agent over MCP, with the <code>ask</code> tool.</li>
 </ul>
-<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot;
+<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot; --repo &lt;repo&gt;
 </code></pre>
 <p>Because infrastructure files are in the same index, a question can cross from a function to the service definition that runs it.</p>
 <p>Answers quote only code the asker is allowed to see. That is what makes it safe to give the chat to a new joiner, a project manager or a contractor. Secret files such as <code>.env</code> and keys are never read into a question sent to the model.</p>
@@ -124,7 +124,7 @@
 <p>Two limits are stated in the same place. The check reports, it does not rewrite: answers are streamed, so the text has reached you before it can be checked, and the verdict is shown next to the message. And the snippet check is deliberately conservative. It flags a block only when not one of its substantive lines occurs in the file. A partial quote or a re-indented quote passes. Only wholesale invention fails.</p>
 <h2 id="step-3-generate-documentation-you-can-date"><a class="anchor" href="#step-3-generate-documentation-you-can-date" aria-label="Link to this section"></a>Step 3: generate documentation you can date</h2>
 <p>Asking is good for one question. A new team member also needs something to read. Celmis generates technical documentation from the code: module PRDs, feature documents and integration guides.</p>
-<pre><code class="language-bash">docker compose exec api analyzer generate
+<pre><code class="language-bash">docker compose exec api analyzer generate &lt;owner/name&gt;
 </code></pre>
 <p>Each generated document carries a provenance block in its front matter:</p>
 <div class="tablewrap"><table>

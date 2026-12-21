@@ -35,7 +35,7 @@ Supported model families include Claude, GPT, Llama 3, Mistral and Qwen, served 
 
 ## What Celmis adds next to GitLab
 
-Celmis indexes every repository you connect into one symbol graph, built with tree-sitter and no model. For each repository it records the HTTP routes it serves and calls and the packages it publishes and imports, in Python, TypeScript and JavaScript, Go and Java. When a merge request removes a route, changes its method or path, or makes a parameter required, the review names every consumer in the workspace's other repositories with file and line. An opt-in commit status, `celmis/breaking-change`, fails when strong consumers exist. This covers contracts. It is not a graph of every function call.
+Celmis indexes every repository you connect into one symbol graph, built with tree-sitter and no model. For each repository it records the HTTP routes it serves and calls and the packages it publishes and imports, in Python, TypeScript and JavaScript, Go and Java. When a merge request removes a route, changes its method or path, or makes a parameter required, the review names consumers in the workspace's other repositories with file and line, up to ten per change. An opt-in commit status, `celmis/breaking-change`, fails when strong consumers exist. This covers contracts. It is not a graph of every function call.
 
 The index does not stop at GitLab. A team with some services in GitLab and others in GitHub or Bitbucket gets one index over all of them, and the same questions, review and dependency audit everywhere.
 

@@ -48,7 +48,7 @@ Celmis puts the four jobs on one index, on your own machine.
 - **Understand.** Questions across repositories, answered with file and line citations, in the web app or from a coding agent over MCP.
 - **Review.** Pull-request review on GitHub, GitLab and Bitbucket that names consumers of a changed route or function in the workspace's other repositories.
 - **Secure.** A dependency and CVE audit, a CycloneDX SBOM and an evidence pack.
-- **Fix.** An alert or a dependency finding starts an embedded Claude Code session on the operator's own Anthropic API key. The runner opens a pull request. A person merges it.
+- **Fix.** From an alert or a dependency finding, a person presses Fix from here to open an embedded Claude Code session on the operator's own Anthropic API key. The runner opens a pull request. A person merges it.
 
 The symbol graph is built with tree-sitter and no model. Twenty-four languages parse into it, 1C:Enterprise among them. The model provider is the operator's own and can be a local model server.
 
@@ -72,7 +72,7 @@ After a repository is indexed, one command says what the index holds:
 docker compose exec api analyzer graph-stats <repo>
 ```
 
-It lists what parsed, per language. A file in a language without a parser is reported, not skipped in silence.
+It counts the symbols and edges in the graph, by kind. In a review, a changed file in a language without a parser is named, not skipped in silence.
 
 ## What it does not do
 
@@ -95,7 +95,7 @@ Not to build the index. In Celmis the symbol graph is built by tree-sitter with 
 
 ### Can it run without sending code to a vendor?
 
-Celmis is self-hosted, and the only outbound calls are to the model provider the operator configures. With a local model server for chat and embeddings, an installation can run without internet access.
+Celmis is self-hosted. Beyond the git host it works with, code goes only to the model provider the operator configures. The dependency audit also asks OSV and the package registries about package names and versions. With a local model server for chat and embeddings, an installation can run without internet access.
 
 ### How many repositories can one index hold?
 

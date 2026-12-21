@@ -29,7 +29,7 @@ The self-hosting documentation describes two deployments. Docker Compose on a si
 
 ## The index, and what else reads it
 
-Celmis builds its symbol graph with tree-sitter and no model, across 24 languages. Pull-request review is one use of it. The same index answers questions that span repositories, with a file and line citation on every claim. It feeds a dependency and CVE audit that produces a CycloneDX SBOM. It serves coding agents over [MCP](/mcp/): 64 tools on one endpoint, 47 of them read-only, under the same access rules as the web interface.
+Celmis builds its symbol graph without a model, mostly with tree-sitter, across 24 languages. Pull-request review is one use of it. The same index answers questions that span repositories, with file and line citations. It feeds a dependency and CVE audit that produces a CycloneDX SBOM. It serves coding agents over [MCP](/mcp/): 64 tools on one endpoint, 47 of them read-only, under the same access rules as the web interface.
 
 Links between repositories come from contracts. Celmis records the HTTP routes a repository serves and calls, and the packages it publishes and imports, in Python, TypeScript and JavaScript, Go and Java. A pull request that removes a route or makes a parameter required gets a review that names the consumers in the other repositories. Elsewhere, cross-repository lookups are matched by name and labelled as heuristic. Celmis does not claim a resolved graph of every call between repositories.
 
@@ -44,7 +44,7 @@ Celmis documents the closed case directly. Chat, review, the agent and embedding
 - **You do not want to run anything.** Greptile has a hosted service with a 14-day trial. Celmis has no cloud edition at all.
 - **Your code is on Gitea or Perforce.** Greptile lists both. Celmis does not.
 - **You have more than 100 developers and want Kubernetes.** Greptile documents Helm charts and horizontal scaling. Celmis runs on one machine under `docker compose`.
-- **You want a vendor relationship.** Greptile's Enterprise plan includes a dedicated support channel and custom terms. Celmis support is best effort by email.
+- **You want a vendor relationship.** Greptile's Enterprise plan includes a dedicated support channel and custom terms. Celmis support is best effort by email on Team and Business.
 - **You use AWS Bedrock, Azure OpenAI or Vertex AI.** Greptile names them. Celmis's requirements name other providers.
 
 On the Martian Code Review Bench offline set, Celmis is 17th of 50, a position our own site calls not flattering. Martian's published evaluations hold several Greptile rows, so you can compare them yourself. Review quality on that set is no reason to pick Celmis over Greptile.
@@ -70,6 +70,6 @@ Read on 21 December 2026.
 
 - Greptile pricing: https://www.greptile.com/pricing
 - Greptile introduction: https://www.greptile.com/docs/introduction
-- Greptile self-hosting overview: https://www.greptile.com/docs/self-hosting/overview
+- Greptile self-hosting deployment options: https://www.greptile.com/docs/self-hosting/deployment-options
 - Martian Code Review Bench, offline results: https://github.com/withmartian/code-review-benchmark
 - Celmis source: https://github.com/Celmis-labs/Celmis

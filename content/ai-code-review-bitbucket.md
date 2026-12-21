@@ -2,7 +2,7 @@
 
 ## Cloud, and only Cloud
 
-The Bitbucket provider talks to `https://api.bitbucket.org/2.0`. The documents on pull request commands and review settings say "Bitbucket Cloud" wherever they name the provider. There is no setting for a Data Center address, unlike GitLab, where a self-managed instance address is a field on the connection.
+The Bitbucket provider talks to `https://api.bitbucket.org/2.0`. The documents on pull request commands and review settings name "Bitbucket Cloud" and never Data Center or Server. There is no setting for a Data Center address, unlike GitLab, where a self-managed instance address is a field on the connection.
 
 So the arrangement is mixed on purpose. Your repositories stay on bitbucket.org. The reviewer, its index and its database run on your machine under `docker compose`. Diffs go from that machine to the model provider you configured, and to nobody else.
 
@@ -41,7 +41,7 @@ Use a machine account for the token. A personal one reaches every repository tha
 
 ## Polling first, webhook if you want it instant
 
-This is where Bitbucket differs from the other two hosts. Auto-review on Bitbucket works without any webhook, because Celmis polls.
+Auto-review on Bitbucket works without any webhook, because Celmis polls. It polls GitHub and GitLab too, but on Bitbucket each repository is listed on its own, within a budget.
 
 The background poller lists each repository's open pull requests updated since the last poll, filtered to the repository's target branches. Two settings control it:
 
@@ -54,7 +54,7 @@ The interval is the minimum number of seconds between two listings of one reposi
 
 Polling matters for a server that cannot be reached from the internet. Bitbucket Cloud cannot deliver a webhook to a private address, and the poller does not need it to.
 
-A webhook is optional and makes review instant. A repository with one installed is not polled. To have Celmis install it, set `PUBLIC_BASE_URL` in `.env` to a public address of your server and press **Install webhook** on the Repositories page. To add it by hand, open Repository settings, Webhooks, Add webhook in Bitbucket and paste the URL and the secret the page shows. These are the events Celmis subscribes to:
+A webhook is optional and makes review instant. A repository with one installed is not polled. To have Celmis install it, set `PUBLIC_BASE_URL` in `.env` to a public address of your server and press **Install webhook** on the Repositories page. To add it by hand, open Repository settings, Webhooks, Add webhook in Bitbucket and paste the URL the page shows and the workspace's webhook secret from the Reviews page. These are the events Celmis subscribes to:
 
 ```text
 pullrequest:created
@@ -93,7 +93,7 @@ The status fails when a contract change has strong consumers in other repositori
 
 - **No Data Center or Server.** Only Bitbucket Cloud is documented.
 - **No instant review without a webhook.** Polling waits at least 120 seconds per repository by default, and longer when many repositories share one token.
-- **No sweep of old pull requests.** The first poll is a baseline. Ask for a review of an existing pull request with `@celmis review` or the Review button.
+- **No sweep of old pull requests.** The first poll is a baseline. Ask for a review of an existing pull request with the Review button, or with `@celmis review` when a webhook delivers comments.
 - **No approval by default.** The review approves only when the repository turns on `approve_when_clean`.
 - **No merging.** Celmis opens pull requests for fixes and never merges one.
 - **No hosted edition.** You run the server. If you want nothing to operate, a cloud review product fits better.

@@ -22,7 +22,7 @@ It is off by default and stays off until you turn it on. Two switches control it
 | `COMPOSE_PROFILES=gateway` | whether the container exists |
 | `LITELLM_PROXY_URL=http://litellm:4000` | whether the API routes through it |
 
-Append this block to `.env` on the server, beside the values `scripts/init-env.sh` generated:
+Set these values in `.env` on the server. A `.env` made by `scripts/init-env.sh` already has each of these lines, with both keys generated. Edit those lines in place, keep the generated keys, and do not add a second copy:
 
 ```dotenv
 COMPOSE_PROFILES=gateway
@@ -36,13 +36,13 @@ LITELLM_SALT_KEY=...
 LITELLM_DB=litellm
 ```
 
-Leave `LITELLM_PROXY_URL` out on the first deploy. With only the profile set, the proxy runs and the app stays on direct provider calls. That is the recommended order, because you can prove the proxy works before any real traffic depends on it:
+Leave `LITELLM_PROXY_URL` out on the first deploy. `.env.example` ships it set, so comment that line out in a `.env` made by `scripts/init-env.sh`. With only the profile set, the proxy runs and the app stays on direct provider calls. That is the recommended order, because you can prove the proxy works before any real traffic depends on it:
 
 ```bash
 ./scripts/verify_gateway.sh
 ```
 
-The script makes one real chat completion and one embeddings call through the proxy, checks that the virtual key is refused a deployment outside its allow-list, then deletes everything it made. It exits non-zero on the first thing that is wrong.
+With `GEMINI_API_KEY` set in `.env`, the script makes one real chat completion and one embeddings call through the proxy, checks that the virtual key is refused a deployment outside its allow-list, then deletes everything it made. Without that key it checks only the proxy's admin side. It exits non-zero if anything is wrong.
 
 Then add `LITELLM_PROXY_URL=http://litellm:4000` and redeploy. From then on, the first model call of each workspace provisions that workspace on the proxy: a team, one deployment per surface and a scoped virtual key. Confirm it on a real workspace:
 

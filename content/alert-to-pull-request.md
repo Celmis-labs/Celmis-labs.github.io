@@ -34,7 +34,7 @@ The four severities are `info`, `warning`, `error` and `critical`. Any other wor
 
 **It redacts first.** An alert body is text from another system about a failure, which is where a connection string or a token tends to appear. The title and the body pass the secret redactor before the alert is stored, sent to chat or put in a model prompt. If the redactor fails, the alert still arrives, with the body withheld.
 
-**It stores the alert.** The alerts page lists every alert the workspace received, so one that nobody acted on stays visible. Alerts are kept for 90 days by default.
+**It stores the alert.** The alerts page lists the 50 most recent alerts the workspace received, so one that nobody acted on stays visible. Alerts are kept for 90 days by default.
 
 **It sends it to chat.** The alert goes out to the channels the workspace has bound: Slack, Discord, Google Chat or a plain webhook. A binding is a channel, an event and a minimum severity, and it routes by the repository the alert names. Without a binding the channel stays silent.
 
@@ -99,7 +99,7 @@ No. Routing the alert to chat is automatic. Starting the session and merging the
 
 ### How does Celmis know which repository an alert belongs to?
 
-The alert names it, in the `repo` field or in the Grafana labels `repo` or `service`. For a stack trace, the MCP tool `route_incident` answers which repository and owner it belongs to.
+The alert names it, in the `repo` field or in the Grafana labels `repo` or `service`. For a stack trace from a known repository, the MCP tool `route_incident` answers which owner it belongs to.
 
 ### What does it cost to run?
 

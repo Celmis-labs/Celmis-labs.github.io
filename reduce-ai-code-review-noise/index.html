@@ -67,7 +67,7 @@
 <p>An AI code reviewer gets quieter in three places: before the model runs, by giving it the code it needs; after it runs, by filters that are code and not prompt text; and at the pull request, by a severity floor and a cap. Celmis has a setting for each, and a published audit of 79 findings a benchmark scored false shows which of them matter. This page lists the settings in the order worth trying.</p>
 <h2 id="start-with-a-dry-run-and-a-count"><a class="anchor" href="#start-with-a-dry-run-and-a-count" aria-label="Link to this section"></a>Start with a dry run and a count</h2>
 <p>Run the reviewer on a handful of real pull requests without posting:</p>
-<pre><code class="language-bash">docker compose exec api analyzer review &lt;provider&gt; &lt;repo&gt; &lt;pr&gt;
+<pre><code class="language-bash">docker compose exec api analyzer review &lt;provider&gt;:&lt;repo&gt;#&lt;pr&gt;
 </code></pre>
 <p><code>--post</code> publishes, so leave it off. Read each finding against the code and sort it into three piles: useful (you would act on it), noise (true but trivial), wrong. The documented rule for what to do next is short:</p>
 <ul>
@@ -125,7 +125,7 @@ quality.magic_numbers  defect.magic_numbers
 <li><code>ignore_globs</code> lists files that are never reviewed.</li>
 <li><code>ignored_title_keywords</code> skips a pull request whose title contains a word such as <code>WIP</code> or <code>[skip review]</code>.</li>
 <li><code>run_on_drafts</code> is off, so drafts are not reviewed.</li>
-<li><code>review_cadence</code> set to <code>auto_pause</code> stops automatic reviews after 3 pushes within 15 minutes. <code>@celmis start-review</code> resumes.</li>
+<li><code>review_cadence</code> set to <code>auto_pause</code> pauses automatic reviews when a pull request gets 3 pushes within 15 minutes. The third push is not reviewed. <code>@celmis start-review</code> resumes.</li>
 </ul>
 <h2 id="let-the-teams-reactions-filter"><a class="anchor" href="#let-the-teams-reactions-filter" aria-label="Link to this section"></a>Let the team's reactions filter</h2>
 <p>A reply such as &quot;false positive&quot; or &quot;by design&quot; in a finding's thread, a thumb, or <code>@celmis dismiss</code> becomes a signal. A later finding is left out when enough people dismissed the same thing: one dismissal for an exact repeat, two distinct pairs of pull request and person otherwise. A critical finding is never hidden this way.</p>

@@ -98,9 +98,7 @@ anything else   the file stem
 </ul>
 <p>These tools are part of the MCP endpoint, so a coding agent can use them. See <a href="/mcp-server-for-codebase/">an MCP server for your codebase</a>.</p>
 <h2 id="ask-questions-in-the-users-words"><a class="anchor" href="#ask-questions-in-the-users-words" aria-label="Link to this section"></a>Ask questions in the users' words</h2>
-<p>Questions work from the web chat, from <code>ask</code> over MCP, and from the command line:</p>
-<pre><code class="language-bash">docker compose exec api analyzer ask &quot;&lt;question&gt;&quot;
-</code></pre>
+<p>Questions work from the web chat and from <code>ask</code> over MCP.</p>
 <p>Over a 1C repository the question's words are matched against every symbol's name, docstring and signature, so against metadata synonyms too. They are matched as stems that ignore case endings and the differences between Russian and Ukrainian spelling. When a model is reachable, one short call restates the words in the language of the repository's identifiers. A question in one language can therefore reach code named in another.</p>
 <p>The matched method bodies go first into the prompt as line-ranged excerpts. A matched object or module is expanded into its methods, and the best methods' callees are followed within a character budget. Rows are filtered by the asker's access before they are scored.</p>
 <h2 id="check-a-file-that-is-in-no-repository"><a class="anchor" href="#check-a-file-that-is-in-no-repository" aria-label="Link to this section"></a>Check a file that is in no repository</h2>

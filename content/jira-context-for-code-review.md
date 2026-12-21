@@ -7,7 +7,7 @@ Connecting and removing a Jira credential is for workspace admins and owners. On
 - the site URL, for example `https://acme.atlassian.net`;
 - the Atlassian account e-mail and an API token for it.
 
-The credential is verified when it is saved, by a read of the account and the visible projects. The token is stored encrypted and is never returned by any endpoint. The connection list says only that a credential exists and which account it belongs to.
+The credential is verified when it is saved, by a read of the account. The token is stored encrypted and is never returned by any endpoint. The connection list says only that a credential exists and which account it belongs to.
 
 The client is built to be dull. It is read-only. It follows no redirects, because a redirect means the site URL is wrong, and following it is how a token would leave its host. It can reach only the connection's own host. Every failure is turned into a sentence that names the host and the status, never the token.
 
@@ -24,7 +24,7 @@ It reads at most three tasks. Keys such as `UTF-8` or `SHA-256` are not taken fo
 
 ## The requirements check
 
-Acceptance criteria are numbered AC1, AC2 and so on, from a list in the task or from a custom field you name. After a review that read them, the closing comment can carry a checklist:
+Acceptance criteria are numbered AC1, AC2 and so on, from a list in the task or from a custom field you name. After a review that read them, the closing comment can carry a checklist. Here it is in plain text. The comment itself shows check marks and warning signs in place of the words:
 
 ```text
 ### Requirements check: PROJ-123 Export the report as CSV (In Review)
@@ -58,7 +58,7 @@ Each setting is inherited: repository over workspace over built-in.
 | `requirements_check_mode` | `checklist` | `off`, `findings` or `checklist` |
 | `task_urls_enabled` | off | Let an on-demand check read a Confluence page of the same site when a comment links to it |
 
-Note the fifth row. Reading the task is on by default, but the business-logic agent runs automatically only after you set `business_logic_auto` to `when_task_found`. Until then the check runs on request.
+Note the fifth row. Reading the task is on by default, but the business-logic agent runs automatically only after you set `business_logic_auto` to `when_task_found` or add `business_logic` to `enabled_agents`. Until then the check runs on request.
 
 ## On demand, from a comment
 
@@ -104,10 +104,10 @@ No. The client is read-only and never writes a comment, a transition or a field.
 
 ### Does the requirements check cost extra model calls?
 
-In `checklist` mode it adds one short call per review that read a task. In `findings` mode it costs nothing extra.
+In `checklist` mode it adds one short call per review that read a task with acceptance criteria and ran the business-logic agent. In `findings` mode it costs nothing extra.
 
 ### Does it work with Jira Data Center?
 
-Yes, when the operator lists the host in `JIRA_ALLOWED_HOSTS`. Without that, only Atlassian Cloud sites are accepted.
+Its host is accepted only when the operator lists it in `JIRA_ALLOWED_HOSTS`. Without that, only Atlassian Cloud sites are accepted. The client speaks the Jira Cloud REST API v3 with an e-mail and an API token, so check that your Data Center answers it.
 
 The setup around this is in the [guide](/docs/guide/) and in [self-hosted AI code review](/self-hosted-ai-code-review/). Plans are on the [pricing page](/pricing/). More pages like this are under [guides](/guides/).

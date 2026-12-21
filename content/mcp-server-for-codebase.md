@@ -18,7 +18,7 @@ What the agent gets, in the order it usually works:
 | Where is this literal? | `grep` | literals and config keys in committed text |
 | How is this laid out? | `map` | directories by how much code they hold |
 
-Beside these sit `ask` for a written answer, `howto` for "how does this service do auth", and `brief` and `skills` for the team's own checklists and examples. The full list is on the [MCP reference page](/mcp/).
+Beside these sit `ask` for a written answer, `howto` for "how does this service do auth", and `brief` and `skills` for the team's own checklists and examples. More of them are on the [MCP reference page](/mcp/).
 
 ## A worked example
 
@@ -58,7 +58,7 @@ For most agent work the read set is the right set. Give a write scope only to a 
 
 There are two ways in.
 
-- **Browser sign-in.** The client opens the browser, the person signs in and allows the connection. The client receives an access token that lasts an hour and a refresh token that rotates on every use. Nothing is copied by hand. A workspace administrator decides who may connect this way.
+- **Browser sign-in.** The client opens the browser, the person signs in and allows the connection. The client receives an access token that lasts an hour and a refresh token that rotates on every use. Nothing is copied by hand. The superadmin decides who may connect this way.
 - **A personal token**, for CI and other places without a browser. A superadmin issues it for one person, with an explicit list of repositories and an expiry.
 
 In both cases the agent has the rights of a person, not of the server. A repository that person may not read does not exist for the agent: naming it answers like a name that is not there. Paths denied by an access rule never appear in any tool. Secret files such as `.env` and keys are never searched. Every call is audited.
@@ -77,7 +77,7 @@ The two are not rivals. Run a memory server for the decisions and a codebase ser
 
 - It does not remember conversations. There is no memory tool in it.
 - It does not give the agent a second copy of your repositories. There is one index, and the web app, the reviewer and the agent all read it.
-- It does not resolve calls between repositories. Across repositories, `refs` and `find_consumers` match the name in each repository. That is a heuristic, and the answer says so. The contract links, routes and packages, are used by pull-request review.
+- It does not resolve calls between repositories. Across repositories, `refs` and `find_consumers` match the name in each repository. That is a heuristic, and the `refs` answer says so. The contract links, routes and packages, are used by pull-request review.
 - It does not run in a vendor's cloud. There is no hosted edition. You run it under `docker compose` on one machine, and the endpoint is yours.
 - It does not see uncommitted work. It reads the indexed commit.
 - It does not merge anything. Even with a write scope, the fix flow ends at an open pull request.
@@ -94,7 +94,7 @@ No. A browser sign-in is enough, and a token is for CI and other headless use.
 
 ### Can I limit an agent to some repositories?
 
-Yes. A personal token names the repositories it may read, exactly or by pattern such as `acme/shop-*`. A browser sign-in follows the person's own access rules.
+Yes. A personal token names the repositories it may read, exactly or by pattern such as `acme/shop-*`. A browser sign-in follows the list the superadmin granted that person, or else the person's own access rules.
 
 ### What does it cost?
 

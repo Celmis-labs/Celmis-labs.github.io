@@ -71,9 +71,9 @@
 <ul>
 <li><code>specVersion</code> is <code>1.5</code>, and the format is JSON;</li>
 <li>each component has a name, a version, a <code>purl</code>, and a scope of <code>required</code> or <code>optional</code> for development dependencies;</li>
-<li>each component records the manifest it came from and how the version was known: <code>lock</code>, <code>pin</code>, <code>resolved</code> or <code>range</code>. <code>range</code> means the version is the floor of a range, not what is installed;</li>
+<li>each component records its ecosystem. How the version was known (<code>lock</code>, <code>pin</code>, <code>resolved</code> or <code>range</code>) is in the audit report, not yet in the SBOM. <code>range</code> means the version is the floor of a range, not what is installed;</li>
 <li>vulnerabilities sit in the same document, each with an id, a severity, a pointer to the affected component and, where one exists, a recommended version;</li>
-<li>the root component is the repository at its indexed commit, and the serial number is derived from the repository and the commit. Two exports of the same commit are the same document.</li>
+<li>the root component is the repository at the commit the audit read, and the serial number is derived from the repository and the commit. Two exports of the same commit are the same document.</li>
 </ul>
 <p>A scan that found nothing still writes an empty <code>vulnerabilities</code> list and the property <code>celmis:vulnerability-scan</code> with the value <code>performed</code>. Without a scan the property says <code>not-performed</code>. A reader can tell &quot;checked and clean&quot; from &quot;not checked&quot;.</p>
 <p><strong>The evidence pack.</strong> One archive per audit run:</p>
@@ -88,7 +88,7 @@ MANIFEST.json             sha256 of every file above
 <p>You can start a run in four ways:</p>
 <ul>
 <li>from the web app;</li>
-<li>a sentence in the box for work across repositories, such as &quot;audit everything under acme-ai not audited in thirty days&quot;. Celmis lists the repositories this resolves to and waits for a second press;</li>
+<li>a sentence in the box for work across repositories, such as &quot;audit every repository under acme-ai&quot;. Celmis lists the repositories this resolves to and waits for a second press;</li>
 <li>the MCP tool <code>start_dep_audit</code>, which needs a write scope;</li>
 <li>the HTTP API, <code>POST /api/deps/audit</code>.</li>
 </ul>
@@ -107,7 +107,7 @@ celmis verify evidence-pack.zip --manifest-sha256 &lt;hex&gt;
 <p>The <code>--manifest-sha256</code> value needs a sentence. The digests in <code>MANIFEST.json</code> prove the archive is internally consistent. On their own they do not prove it is the archive that was exported, because the manifest holds no hash of itself, and whoever edits a file can rewrite its entry. So the export returns the manifest's own sha256 in a response header, <code>X-Celmis-Manifest-SHA256</code>. Publish that value somewhere the pack is not, such as the audit ticket. The recipient then checks against a number that did not travel with the file.</p>
 <h2 id="what-the-audit-says-it-could-not-check"><a class="anchor" href="#what-the-audit-says-it-could-not-check" aria-label="Link to this section"></a>What the audit says it could not check</h2>
 <p>An ecosystem nobody scanned reports zero vulnerabilities exactly like a clean one. So coverage is shown next to the findings: which auditor produced each result, and what went unchecked and why. A missing lock file is a typical reason, because the tree cannot be resolved without it.</p>
-<p>The audit also has caps on lock files, manifests and entries, so that it ends. When a cap cuts a list, the run summary records <code>truncated</code> for that repository, and the SBOM and the pack can say the list was short.</p>
+<p>The audit also has caps on lock files, manifests and entries, so that it ends. When a cap cuts a list, the run summary records <code>truncated</code> for that repository, and the exported audit report names that repository. The SBOM and the pack do not carry that flag yet.</p>
 <p>Beside CVE scanning there are deterministic checks that read files and use no model, among them <code>install_script</code> for packages that run code at install time, <code>non_registry</code> for dependencies pulled from a git URL or a tarball, <code>suspect_name</code> for typosquats and <code>lock_drift</code> for a lock file that no longer matches its manifest.</p>
 <h2 id="the-eu-cyber-resilience-act"><a class="anchor" href="#the-eu-cyber-resilience-act" aria-label="Link to this section"></a>The EU Cyber Resilience Act</h2>
 <p>Our <a href="/cra/">page on the Cyber Resilience Act</a> describes two dates in Regulation (EU) 2024/2847. Reporting of actively exploited vulnerabilities began on 11 September 2026, on a 24-hour clock for the early warning. The essential requirements apply from 11 December 2027, among them a machine-readable SBOM covering at least the top-level dependencies.</p>

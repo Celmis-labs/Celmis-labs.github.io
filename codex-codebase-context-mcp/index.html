@@ -73,7 +73,7 @@
 <p>Or build it from a clone of the product repository:</p>
 <pre><code class="language-bash">python packaging/build_plugins.py --client codex --url https://celmis.example.com/backend --out ./celmis-codex --marketplace
 </code></pre>
-<p><code>--url</code> is the address the web app's MCP settings show, without <code>/mcp/</code>. The server refuses to build a package for an address that is not https and answers 409.</p>
+<p><code>--url</code> is the address the web app's MCP settings show, without <code>/mcp/</code>. The server refuses to build a package for an address that is not https, except localhost, and answers 409.</p>
 <h2 id="install-it-in-codex"><a class="anchor" href="#install-it-in-codex" aria-label="Link to this section"></a>Install it in Codex</h2>
 <p>The <code>codex</code> package comes as a marketplace folder, which is what Codex's install command takes:</p>
 <pre><code class="language-bash">unzip celmis-code-codex.zip            # gives celmis-marketplace/
@@ -113,7 +113,7 @@ codex                                   # then type /plugins, install celmis-cod
 </tr>
 </tbody>
 </table></div>
-<p>Codex's search is the shell, not a Grep tool. So the nudge reads the command line of <code>rg</code>, <code>grep</code> and <code>git grep</code> and says nothing about other commands.</p>
+<p>Codex's search is the shell, not a Grep tool. So the nudge reads the command line of <code>rg</code>, <code>grep</code>, <code>egrep</code>, <code>fgrep</code>, <code>git grep</code>, <code>ag</code> and <code>ack</code> and says nothing about other commands.</p>
 <h2 id="what-the-codex-package-has-and-lacks"><a class="anchor" href="#what-the-codex-package-has-and-lacks" aria-label="Link to this section"></a>What the Codex package has and lacks</h2>
 <div class="tablewrap"><table>
 <thead>

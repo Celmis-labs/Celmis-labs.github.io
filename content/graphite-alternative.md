@@ -47,7 +47,7 @@ What Celmis offers is an automated reviewer that stays inside your network, plus
 - **Dependencies and agents.** A CVE audit produces a CycloneDX SBOM, and coding agents read the same index over [MCP](/mcp/).
 - **Fixes.** Celmis opens a pull request. A person merges it.
 
-The model is whatever you configure: a cloud provider with your key, or a local server such as Ollama, vLLM or llama.cpp.
+Review and questions use whatever model you configure: a cloud provider with your key, or a local server such as Ollama, vLLM or llama.cpp. Fixes run in an embedded Claude Code session with an Anthropic API key.
 
 ## Where Graphite is the better choice
 

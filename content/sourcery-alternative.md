@@ -74,7 +74,7 @@ Fifteen people on Celmis Team pay $2,700 a year and their own model bill. The [p
 
 ## Try it
 
-Celmis installs with one clone and one `docker compose` command on a machine with Docker and about 4 GB of free RAM. The [guide](/docs/guide/) covers the steps.
+Celmis installs with one clone, one script that writes the settings, and one `docker compose` command on a machine with Docker and about 4 GB of free RAM. The [guide](/docs/guide/) covers the steps.
 
 ## Sources
 

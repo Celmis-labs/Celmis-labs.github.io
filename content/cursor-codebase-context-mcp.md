@@ -20,7 +20,7 @@ Every running Celmis serves a plugin package built for its own address. No sign-
 https://celmis.example.com/backend/client-plugins/cursor.zip
 ```
 
-The server refuses to build a package for an address that is not https. It can also be built from a clone of the product repository with `packaging/build_plugins.py`.
+The server refuses to build a package for an address that is not https, except on localhost. It can also be built from a clone of the product repository with `packaging/build_plugins.py`.
 
 The package comes as a marketplace folder, `celmis-marketplace/`, with the plugin in `plugins/celmis-code/`. In Cursor a plugin comes from a marketplace, which is a Git repository holding `.cursor-plugin/marketplace.json`. So the steps are:
 
@@ -47,7 +47,7 @@ No package has a token, a header or an auth setting.
 The hooks are one script, standard library only. It always exits 0 and prints nothing when anything goes wrong, because a hook must never be the reason a session stops. In Cursor it does three things:
 
 - **Session start.** One note as `additional_context`: the tools, how to sign in, which checkout this is.
-- **Before a search.** On `Grep` and `Shell`, a one-time nudge when the search looks like a symbol lookup. It is sent as the `agent_message` of an allow answer, which never blocks. Cursor treats a permission hook with no answer as a block, so the hook always answers.
+- **Before a search.** On `Grep` and `Shell`, a one-time nudge when the search looks like a symbol lookup. It is sent as the `agent_message` of an allow answer, which never blocks. Whether Cursor shows that message to the agent is unconfirmed. Cursor treats a permission hook with no answer as a block, so the hook always answers.
 - **After a Celmis tool.** The dirty-guard. It reads the `idx:` line and the hits of an answer and, when the answer is about the repository you have open, names the hit files that differ locally, so the agent reads them from disk.
 
 ## What does not port from the Claude Code plugin
@@ -74,7 +74,7 @@ idx: <repo> <branch>@<sha> <age> fresh|STALE|unknown
 
 Line numbers refer to that revision. `STALE` means the remote has moved on since the index was built.
 
-One call searches at most 41 repositories and pages through the rest with a cursor. The complete tool list is on the [MCP page](/mcp/), and the reasoning behind a codebase server is in [an MCP server for your codebase](/mcp-server-for-codebase/).
+One call searches at most 41 repositories. `grep` pages through the rest with a cursor, and `find` says how many it searched and takes `repo=` to target one. The complete tool list is on the [MCP page](/mcp/), and the reasoning behind a codebase server is in [an MCP server for your codebase](/mcp-server-for-codebase/).
 
 ## If the browser says the connection is not allowed
 
@@ -98,7 +98,7 @@ Connections you approved are listed in the web app under Settings, MCP, Connecte
 - It does not replace Cursor's own index of the open folder. For files you are editing, local search is right, and the dirty-guard says so.
 - It does not resolve calls between repositories. Across repositories `refs` is a word search, stopped at 20 repositories, and the answer says it is a heuristic. Contract links are used in [pull-request review](/breaking-change-detection-across-repositories/).
 - It does not give the agent more than you have. A repository you may not read is absent in every tool.
-- It does not run in a vendor's cloud. There is no hosted edition. The server runs under `docker compose` on one machine of yours, and only `ask` calls the model provider you configured.
+- It does not run in a vendor's cloud. There is no hosted edition. The server runs under `docker compose` on one machine of yours, and model calls go only to the providers you configured.
 
 ## FAQ
 
