@@ -36,7 +36,6 @@
 <meta name="tobira-mcp-auth" content="requires_owner_api_key">
 <meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
 <meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
 </head>
 <body>
 <header class="bar" id="bar">
@@ -84,7 +83,7 @@ over MCP, plus the team's own skills and checklists for the task at hand;</li>
 <li><strong>secure</strong> the dependencies: CVE audit, a CycloneDX SBOM and an evidence pack a third
 party can verify;</li>
 <li><strong>fix</strong> what an alert or a finding points at: an embedded Claude Code session on
-<em>your</em> subscription edits the code and the runner opens a pull request (220 seconds on
+<em>your own</em> Claude account edits the code and the runner opens a pull request (220 seconds on
 one measured finding). A person reviews and merges; Celmis never merges or deploys.</li>
 </ul>
 <p>It is built for the team that ships the code and answers for it in production. Instead
@@ -619,11 +618,11 @@ produced each result, and, more usefully, what went unchecked and why.</p>
 <p>Finding something is half a loop. An embedded Claude Code session runs <strong>inside</strong>
 the installation, edits the checkout, and the runner commits, pushes a branch and
 opens a pull request.</p>
-<h3 id="it-runs-on-your-subscription-on-your-machine"><a class="anchor" href="#it-runs-on-your-subscription-on-your-machine" aria-label="Link to this section"></a>It runs on your subscription, on your machine</h3>
+<h3 id="it-runs-on-your-own-claude-account-on-your-machine"><a class="anchor" href="#it-runs-on-your-own-claude-account-on-your-machine" aria-label="Link to this section"></a>It runs on your own Claude account, on your machine</h3>
 <p>There is no key to buy from us and no model bundled. You connect <strong>your own Claude
-subscription</strong>, the way Cursor does it: run <code>claude setup-token</code> once on your own
-laptop and paste the token into Settings. It is stored encrypted in the credential
-store, and the session that runs later uses it.</p>
+account</strong> in Settings. On a server, the supported way is an <strong>Anthropic API key</strong>
+(<code>sk-ant-api…</code>): it is stored encrypted in the credential store, and the session
+that runs later uses it.</p>
 <p>Two slots, resolved in that order:</p>
 <div class="tablewrap"><table>
 <thead>
@@ -635,18 +634,26 @@ store, and the session that runs later uses it.</p>
 <tbody>
 <tr>
 <td><strong>Personal</strong></td>
-<td>your own subscription, visible to nobody else</td>
+<td>your own key, visible to nobody else</td>
 </tr>
 <tr>
 <td><strong>Workspace</strong></td>
-<td>one subscription an admin shares with the workspace — explicit opt-in</td>
+<td>one Anthropic API key for everyone, billed to its owner; set by an admin</td>
 </tr>
 </tbody>
 </table></div>
-<p>The workspace slot is off unless someone turns it on, and the interface says why
-before you save: <strong>sharing one person's subscription across several people may
-breach Anthropic's consumer terms.</strong> That is a decision for whoever holds the
-subscription, and the product will not make it quietly.</p>
+<p><strong>A Claude subscription token (<code>claude setup-token</code>) is a different thing.</strong>
+Anthropic's terms do not allow a third-party product to store a subscription
+token or to send requests on a subscription on its user's behalf, and Anthropic
+may block such use without notice
+(<a href="https://code.claude.com/docs/en/legal-and-compliance">Claude Code: legal and compliance</a>).
+The workspace slot refuses one outright. The personal slot takes one only after
+you confirm that warning, and keeps showing it while the token is stored.
+Reviews and documentation builds never use one: they run with nobody at the
+keyboard. With an Anthropic API key a review runs on Claude Code, billed per
+token; without one it runs on the standard pipeline and says why. Celmis will stop using stored subscription tokens on
+the server; your own <code>claude</code>, signed in on your own computer, is the place for
+a subscription.</p>
 <p>And the session is not running in somebody's cloud. It runs on <strong>your own
 installation</strong>, in a workspace isolated per session. What that buys you is not
 &quot;cloud access&quot; — it is that the machine holding your code is one you control, and
@@ -1475,7 +1482,7 @@ code goes.</p>
 
       <div class="docnav"><a href="/docs/">← All documentation</a><a href="/docs/litellm/">LiteLLM gateway →</a></div>
     </article>
-    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-it-does">What it does</a></li><li><a class="lvl2" href="#install">Install</a></li><li><a class="lvl2" href="#whats-new-in-v3">What&#x27;s new in v3</a></li><li><a class="lvl2" href="#logs-and-where-the-line-falls">Logs, and where the line falls</a></li><li><a class="lvl2" href="#what-that-buys-you-that-a-diff-only-tool-cannot">What that buys you that a diff-only tool cannot</a></li><li><a class="lvl2" href="#nine-things-people-do-with-it">Nine things people do with it</a></li><li><a class="lvl2" href="#three-numbers">Three numbers</a></li><li><a class="lvl2" href="#quick-start">Quick start</a></li><li><a class="lvl3" href="#what-you-need">What you need</a></li><li><a class="lvl3" href="#start-it">Start it</a></li><li><a class="lvl3" href="#stop">Stop</a></li><li><a class="lvl2" href="#first-user-and-admin">First user and admin</a></li><li><a class="lvl3" href="#workspace-roles">Workspace roles</a></li><li><a class="lvl3" href="#getting-in-invites-and-access-requests">Getting in: invites and access requests</a></li><li><a class="lvl2" href="#connect-a-repository">Connect a repository</a></li><li><a class="lvl2" href="#ask-the-code">Ask the code</a></li><li><a class="lvl2" href="#pull-request-review">Pull-request review</a></li><li><a class="lvl3" href="#talking-to-the-reviewer-and-what-it-learns">Talking to the reviewer, and what it learns</a></li><li><a class="lvl2" href="#dependencies-sbom-and-the-evidence-pack">Dependencies, SBOM and the evidence pack</a></li><li><a class="lvl2" href="#fix-from-here">Fix from here</a></li><li><a class="lvl3" href="#it-runs-on-your-subscription-on-your-machine">It runs on your subscription, on your machine</a></li><li><a class="lvl3" href="#what-the-runner-allows-and-what-it-does-not">What the runner allows, and what it does not</a></li><li><a class="lvl2" href="#alerts-and-fixing-from-a-phone">Alerts, and fixing from a phone</a></li><li><a class="lvl2" href="#ask-for-work-across-repositories">Ask for work across repositories</a></li><li><a class="lvl2" href="#who-can-see-what">Who can see what</a></li><li><a class="lvl2" href="#languages-and-formats">Languages and formats</a></li><li><a class="lvl2" href="#deterministic-checks-no-model-no-false-positives">Deterministic checks — no model, no false positives</a></li><li><a class="lvl2" href="#connect-claude-code-and-other-mcp-clients">Connect Claude Code and other MCP clients</a></li><li><a class="lvl3" href="#what-an-agent-can-ask">What an agent can ask</a></li><li><a class="lvl3" href="#what-the-agent-can-ask-for">What the agent can ask for</a></li><li><a class="lvl2" href="#results">Results</a></li><li><a class="lvl2" href="#audit-of-the-false-positives">Audit of the false positives</a></li><li><a class="lvl2" href="#test-repositories">Test repositories</a></li><li><a class="lvl2" href="#configuration">Configuration</a></li><li><a class="lvl2" href="#operations">Operations</a></li><li><a class="lvl2" href="#local-development">Local development</a></li><li><a class="lvl2" href="#cli-reference">CLI reference</a></li><li><a class="lvl2" href="#architecture">Architecture</a></li><li><a class="lvl2" href="#troubleshooting">Troubleshooting</a></li><li><a class="lvl2" href="#project-layout">Project layout</a></li><li><a class="lvl2" href="#provenance-and-rights">Provenance and rights</a></li></ol></aside>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-it-does">What it does</a></li><li><a class="lvl2" href="#install">Install</a></li><li><a class="lvl2" href="#whats-new-in-v3">What&#x27;s new in v3</a></li><li><a class="lvl2" href="#logs-and-where-the-line-falls">Logs, and where the line falls</a></li><li><a class="lvl2" href="#what-that-buys-you-that-a-diff-only-tool-cannot">What that buys you that a diff-only tool cannot</a></li><li><a class="lvl2" href="#nine-things-people-do-with-it">Nine things people do with it</a></li><li><a class="lvl2" href="#three-numbers">Three numbers</a></li><li><a class="lvl2" href="#quick-start">Quick start</a></li><li><a class="lvl3" href="#what-you-need">What you need</a></li><li><a class="lvl3" href="#start-it">Start it</a></li><li><a class="lvl3" href="#stop">Stop</a></li><li><a class="lvl2" href="#first-user-and-admin">First user and admin</a></li><li><a class="lvl3" href="#workspace-roles">Workspace roles</a></li><li><a class="lvl3" href="#getting-in-invites-and-access-requests">Getting in: invites and access requests</a></li><li><a class="lvl2" href="#connect-a-repository">Connect a repository</a></li><li><a class="lvl2" href="#ask-the-code">Ask the code</a></li><li><a class="lvl2" href="#pull-request-review">Pull-request review</a></li><li><a class="lvl3" href="#talking-to-the-reviewer-and-what-it-learns">Talking to the reviewer, and what it learns</a></li><li><a class="lvl2" href="#dependencies-sbom-and-the-evidence-pack">Dependencies, SBOM and the evidence pack</a></li><li><a class="lvl2" href="#fix-from-here">Fix from here</a></li><li><a class="lvl3" href="#it-runs-on-your-own-claude-account-on-your-machine">It runs on your own Claude account, on your machine</a></li><li><a class="lvl3" href="#what-the-runner-allows-and-what-it-does-not">What the runner allows, and what it does not</a></li><li><a class="lvl2" href="#alerts-and-fixing-from-a-phone">Alerts, and fixing from a phone</a></li><li><a class="lvl2" href="#ask-for-work-across-repositories">Ask for work across repositories</a></li><li><a class="lvl2" href="#who-can-see-what">Who can see what</a></li><li><a class="lvl2" href="#languages-and-formats">Languages and formats</a></li><li><a class="lvl2" href="#deterministic-checks-no-model-no-false-positives">Deterministic checks — no model, no false positives</a></li><li><a class="lvl2" href="#connect-claude-code-and-other-mcp-clients">Connect Claude Code and other MCP clients</a></li><li><a class="lvl3" href="#what-an-agent-can-ask">What an agent can ask</a></li><li><a class="lvl3" href="#what-the-agent-can-ask-for">What the agent can ask for</a></li><li><a class="lvl2" href="#results">Results</a></li><li><a class="lvl2" href="#audit-of-the-false-positives">Audit of the false positives</a></li><li><a class="lvl2" href="#test-repositories">Test repositories</a></li><li><a class="lvl2" href="#configuration">Configuration</a></li><li><a class="lvl2" href="#operations">Operations</a></li><li><a class="lvl2" href="#local-development">Local development</a></li><li><a class="lvl2" href="#cli-reference">CLI reference</a></li><li><a class="lvl2" href="#architecture">Architecture</a></li><li><a class="lvl2" href="#troubleshooting">Troubleshooting</a></li><li><a class="lvl2" href="#project-layout">Project layout</a></li><li><a class="lvl2" href="#provenance-and-rights">Provenance and rights</a></li></ol></aside>
   </div>
 </main>
 <footer>
