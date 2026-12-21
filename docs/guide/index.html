@@ -1091,8 +1091,9 @@ claim you should take on faith. Point an MCP client at your own group and check.
 <h2 id="results"><a class="anchor" href="#results" aria-label="Link to this section"></a>Results</h2>
 <p>Celmis was run on the <a href="https://github.com/withmartian/code-review-benchmark">Martian Code Review Bench</a>
 offline set: 50 curated pull requests, 173 human-written golden comments, scored
-against the gold set by an LLM judge. Measured on <code>e0db376</code> with
-<code>gemini-3.6-flash</code> at temperature 0.1, no reasoning tokens.</p>
+against the gold set by an LLM judge. Measured on 25 August 2026 with
+<code>gemini-3.6-flash</code> at temperature 0.1, no reasoning tokens, on a build from before
+this repository's public history starts (internal commit <code>e0db376</code>).</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -1134,12 +1135,17 @@ findings, 3.06 per PR (defect 114, security 27, contract 6, structural 6).</p>
 <p><strong>Why this comparison is fair.</strong> Martian ships its own evaluations of 49 tools
 in the benchmark repository, produced by the same three judges on the same 50
 PRs against the same goldens. We did not re-score anybody: their rows are taken
-as published and ours is appended. Reproduce the whole table with:</p>
-<pre><code class="language-bash">python3 autoloop/offline_table.py anthropic_claude-sonnet-4-5-20250929
+as published and ours is appended. The judges' verdicts on our comments and the
+run's cost are in <a href="https://github.com/Celmis-labs/Celmis/blob/main/bench/martian-offline/"><code>bench/martian-offline/</code></a>. Reproduce the
+whole table with:</p>
+<pre><code class="language-bash">git clone https://github.com/withmartian/code-review-benchmark
+python3 bench/martian-offline/offline_table.py code-review-benchmark anthropic_claude-sonnet-4-5-20250929
 </code></pre>
+<p>Against Martian's rows as of 18 December 2026 the place is unchanged: 17 of 50
+under each of the three judges.</p>
 <p><strong>Offline is not the public leaderboard.</strong> Martian runs two benchmarks. The
-public leaderboard is the <em>online</em> one — 200,000 real pull requests scored by
-what developers actually fixed. This table is the <em>offline</em> one — 50 curated PRs
+public leaderboard is the <em>online</em> one — fresh real-world pull requests, sampled
+continuously and scored by what developers actually did after the review. This table is the <em>offline</em> one — 50 curated PRs
 scored against a gold set. They measure different things and the numbers are not
 interchangeable. Claims of the form &quot;tool X is #1 on Martian&quot; usually refer to
 the online table, a different metric, or a different judge.</p>
