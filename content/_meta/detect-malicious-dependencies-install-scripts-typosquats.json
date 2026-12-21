@@ -1,0 +1,8 @@
+{
+ "slug": "detect-malicious-dependencies-install-scripts-typosquats",
+ "path": "detect-malicious-dependencies-install-scripts-typosquats",
+ "title": "Catch risky dependencies before CVE scanners can: install scripts, typosquats, lock drift",
+ "blurb": "Seven deterministic checks read manifests and lock files, no model: install scripts, git dependencies, lookalike names, lock drift. A suspect name is flagged with a reason, never called malicious.",
+ "date": "2026-12-21",
+ "crumb": "Guides"
+}

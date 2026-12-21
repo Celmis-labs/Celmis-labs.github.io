@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teach an AI code reviewer your team&#x27;s rules with memories and feedback — Celmis</title>
+<meta name="description" content="Write a memory, choose its scope, see who may create one, and roll out the learned filter in shadow mode. No prompt edit needed.">
+<link rel="canonical" href="https://celmis.app/teach-ai-code-reviewer-team-rules-memories/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teach an AI code reviewer your team&#x27;s rules with memories and feedback — Celmis">
+<meta property="og:description" content="Write a memory, choose its scope, see who may create one, and roll out the learned filter in shadow mode. No prompt edit needed.">
+<meta property="og:url" content="https://celmis.app/teach-ai-code-reviewer-team-rules-memories/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Teach an AI code reviewer your team's rules with memories and feedback","description":"Write a memory, choose its scope, see who may create one, and roll out the learned filter in shadow mode. No prompt edit needed.","url":"https://celmis.app/teach-ai-code-reviewer-team-rules-memories/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Teach an AI code reviewer your team&#x27;s rules with memories and feedback</h1>
+    <p class="docsub">Write a memory, choose its scope, see who may create one, and roll out the learned filter in shadow mode. No prompt edit needed.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>You teach Celmis your team's rules by writing memories: short sentences that are put in front of every agent reviewing a file the memory covers. You can also let it learn from dismissals, which starts in a mode that hides nothing. Neither needs a prompt edit.</p>
+<h2 id="two-ways-the-reviewer-improves"><a class="anchor" href="#two-ways-the-reviewer-improves" aria-label="Link to this section"></a>Two ways the reviewer improves</h2>
+<p>Memories are facts a person tells the reviewer, such as &quot;amounts are integer cents, never floats&quot; or &quot;everything under <code>legacy/</code> is frozen&quot;. The rules library says what to enforce. A memory says what is true.</p>
+<p>Learning is what the reviewer works out from how people react to its comments. This guide covers both, in that order. Noise filtering in general is in <a href="/reduce-ai-code-review-noise/">reduce AI code review noise</a>.</p>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start" aria-label="Link to this section"></a>Before you start</h2>
+<ul>
+<li>Celmis installed and a repository connected. The <a href="/docs/guide/">guide</a> covers it.</li>
+<li>A Celmis user with the editor, admin or owner role for the <code>/memories</code> page, or the right to comment on pull requests of the connected repository.</li>
+<li><code>memories_enabled</code> is on in the built-in settings. If you turned it off, memories are neither read nor accepted.</li>
+</ul>
+<h2 id="write-a-memory"><a class="anchor" href="#write-a-memory" aria-label="Link to this section"></a>Write a memory</h2>
+<p>A memory is one sentence, up to 800 characters. Its scope follows from where you attach it.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Attached to</th>
+<th>Scope</th>
+<th>Reaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing</td>
+<td>workspace</td>
+<td>every repository in the workspace</td>
+</tr>
+<tr>
+<td>a repository</td>
+<td>repository</td>
+<td>that repository</td>
+</tr>
+<tr>
+<td>a repository and a path</td>
+<td>directory</td>
+<td>files under that path</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each scope holds at most 200 memories. The prompt takes at most 3000 characters of them (<code>REVIEW_MEMORY_PROMPT_CHARS</code>), directory memories first, then repository, then workspace. A directory memory is told only for pull requests that touch it. Write few, specific sentences.</p>
+<ol>
+<li>Open the <code>/memories</code> page, as an editor, admin or owner. Add the sentence and choose the repository and path if it is not workspace-wide. The page can preview what a review of a set of paths would be told.</li>
+<li>Or write it in a pull request comment: <code>@celmis remember: amounts are integer cents, never floats</code>. This teaches the rule for that repository.</li>
+<li>Add <code>--org</code> to make it workspace-wide, or <code>--dir=src/api</code> to limit it to a directory.</li>
+<li>Run a review on a pull request that touches the area and read whether the finding wording reflects the rule.</li>
+</ol>
+<h2 id="who-may-teach"><a class="anchor" href="#who-may-teach" aria-label="Link to this section"></a>Who may teach</h2>
+<p>A memory is active at once only if a trusted person wrote it. That means a Celmis user with the editor, admin or owner role on the page or API, the owner of the provider token, or a name on <code>memory_trusted_commenters</code>.</p>
+<p>A pull request commenter is a provider identity, not a Celmis user. For <code>@celmis remember:</code> only the token owner and the names in <code>memory_trusted_commenters</code> count. A workspace editor who is not the token owner must be listed there for their comments to be active at once.</p>
+<p>Anything else waits as pending for approval on the page. So does every proposal made by the reviewer itself while <code>knowledge_approval</code> is on, which is the built-in. The documentation describes this as a second line of defence against text a stranger can put in a comment.</p>
+<p>The reviewer proposes memories in two ways: from a correction in a reply to one of its findings, and from the &quot;rules from history&quot; job, which looks for rules several pull requests agree on. Both arrive pending.</p>
+<h2 id="settings"><a class="anchor" href="#settings" aria-label="Link to this section"></a>Settings</h2>
+<p>Each is inherited repository over workspace over built-in.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Built-in</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>memories_enabled</code></td>
+<td>on</td>
+<td>Memories are read into reviews and <code>remember</code> is accepted</td>
+</tr>
+<tr>
+<td><code>knowledge_approval</code></td>
+<td>on</td>
+<td>Machine proposals wait for a person</td>
+</tr>
+<tr>
+<td><code>memory_trusted_commenters</code></td>
+<td>none</td>
+<td>Extra people whose <code>remember</code> is active at once</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="let-dismissals-teach-it"><a class="anchor" href="#let-dismissals-teach-it" aria-label="Link to this section"></a>Let dismissals teach it</h2>
+<p>Every verdict on a finding becomes a signal keyed to the finding's fingerprint (rule, file and title). It does not depend on the pull request or the line, so a dismissal on one pull request is found on the next. Signals come from a reply in the thread (a thumb, <code>@celmis dismiss</code>, &quot;false positive&quot;, or free text), a thumb on the comment, a resolved thread, and the verdict on the reviews page. Thumb reactions are not available on Bitbucket.</p>
+<p>Who may teach follows <code>command_permission</code>. A stranger's reply, thumb or resolved thread counts for nothing.</p>
+<p>A later finding is left out when enough people dismissed it: one dismissal for an exact repeat, two distinct pairs of pull request and person otherwise. Signals fade with a 90-day half-life. A critical finding, or one proven by a rule that matched text, is never hidden.</p>
+<p>The setting is <code>learning_suppression</code>. Its built-in value is <code>shadow</code>: every finding is still posted and the summary says how many would have been hidden. Judge that number for a few weeks, then switch to <code>on</code>. The <a href="/reduce-ai-code-review-noise/">noise guide</a> covers the same step.</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-label="Link to this section"></a>Limits</h2>
+<ul>
+<li>A memory shapes what the agents are told. It does not guarantee that a finding follows it.</li>
+<li>The 3000-character budget means a long list is cut. The broadest and oldest memories are the ones left out.</li>
+<li>Learning needs repeated dismissals, so a rare false positive is not filtered.</li>
+<li><code>learning_excluded_reviewers</code> lists people whose feedback teaches nothing, such as a bot or a lead who dismisses everything.</li>
+</ul>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-label="Link to this section"></a>Troubleshooting</h2>
+<p><strong>My <code>remember:</code> comment did nothing.</strong> The commenter may not be trusted, so it is pending. Approve it on <code>/memories</code>, or add the name to <code>memory_trusted_commenters</code>.</p>
+<p><strong>Nothing is being filtered.</strong> <code>shadow</code> is the default and hides nothing. Check the review summary for the count.</p>
+<p><strong>The comment is read as a question.</strong> A command counts only when nothing but recognised flags follows it on the line. Quoted lines and code are never read as commands. See <a href="/pr-review-commands/">PR review commands</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#two-ways-the-reviewer-improves">Two ways the reviewer improves</a></li><li><a class="lvl2" href="#before-you-start">Before you start</a></li><li><a class="lvl2" href="#write-a-memory">Write a memory</a></li><li><a class="lvl2" href="#who-may-teach">Who may teach</a></li><li><a class="lvl2" href="#settings">Settings</a></li><li><a class="lvl2" href="#let-dismissals-teach-it">Let dismissals teach it</a></li><li><a class="lvl2" href="#limits">Limits</a></li><li><a class="lvl2" href="#troubleshooting">Troubleshooting</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

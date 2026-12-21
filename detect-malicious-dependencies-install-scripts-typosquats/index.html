@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catch risky dependencies before CVE scanners can: install scripts, typosquats, lock drift — Celmis</title>
+<meta name="description" content="Seven deterministic checks read manifests and lock files, no model: install scripts, git dependencies, lookalike names, lock drift. A suspect name is flagged with a reason, never called malicious.">
+<link rel="canonical" href="https://celmis.app/detect-malicious-dependencies-install-scripts-typosquats/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Catch risky dependencies before CVE scanners can: install scripts, typosquats, lock drift — Celmis">
+<meta property="og:description" content="Seven deterministic checks read manifests and lock files, no model: install scripts, git dependencies, lookalike names, lock drift. A suspect name is flagged with a reason, never called malicious.">
+<meta property="og:url" content="https://celmis.app/detect-malicious-dependencies-install-scripts-typosquats/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Catch risky dependencies before CVE scanners can: install scripts, typosquats, lock drift","description":"Seven deterministic checks read manifests and lock files, no model: install scripts, git dependencies, lookalike names, lock drift. A suspect name is flagged with a reason, never called malicious.","url":"https://celmis.app/detect-malicious-dependencies-install-scripts-typosquats/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Catch risky dependencies before CVE scanners can: install scripts, typosquats, lock drift</h1>
+    <p class="docsub">Seven deterministic checks read manifests and lock files, no model: install scripts, git dependencies, lookalike names, lock drift. A suspect name is flagged with a reason, never called malicious.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>A CVE scanner only reports a package once someone has published an advisory for it. Celmis also runs seven checks that need no advisory: they read your manifests, lock files and pull request diffs and decide from the files alone. They catch install scripts, git and tarball dependencies, lookalike names and lock files that no longer match their manifest. A lookalike name is flagged as a suspect with the reason attached. It is never called malicious.</p>
+<h2 id="what-a-cve-scanner-cannot-tell-you"><a class="anchor" href="#what-a-cve-scanner-cannot-tell-you" aria-label="Link to this section"></a>What a CVE scanner cannot tell you</h2>
+<p>A scanner answers one question: does this package version match a published advisory? A package that was uploaded yesterday to imitate a popular one has no advisory. A lock file edited by hand has none either. Neither does a dependency that runs a shell command the moment you install it.</p>
+<p>Celmis keeps these provenance questions apart from vulnerability counts. They are findings about where code comes from and what runs when it arrives, so they sit in their own block and never raise the vulnerability total.</p>
+<h2 id="the-seven-checks"><a class="anchor" href="#the-seven-checks" aria-label="Link to this section"></a>The seven checks</h2>
+<p>No language model takes part in deciding that something is wrong. Each check reads files.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Reads</th>
+<th>Catches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>install_script</code></td>
+<td><code>package.json</code> lifecycle hooks</td>
+<td>code that runs at install time</td>
+</tr>
+<tr>
+<td><code>python_build_hooks</code></td>
+<td><code>pyproject.toml</code>, <code>setup.py</code></td>
+<td>build-time code execution in a Python package</td>
+</tr>
+<tr>
+<td><code>cargo_build_script</code></td>
+<td><code>Cargo.toml</code></td>
+<td>a crate with a <code>build.rs</code></td>
+</tr>
+<tr>
+<td><code>non_registry</code></td>
+<td>manifests and lock files</td>
+<td>a dependency from a git URL or tarball, not a registry</td>
+</tr>
+<tr>
+<td><code>suspect_name</code></td>
+<td>the dependency list</td>
+<td>a name one edit away from a popular package</td>
+</tr>
+<tr>
+<td><code>lock_drift</code></td>
+<td>manifest against lock file</td>
+<td>a lock file that no longer matches the manifest</td>
+</tr>
+<tr>
+<td><code>cross_repo_drift</code></td>
+<td>the pull request diff, then sibling repositories</td>
+<td>a constant changed in one repository and left behind in others</td>
+</tr>
+</tbody>
+</table></div>
+<p>For npm, the install hooks checked are <code>preinstall</code>, <code>install</code>, <code>postinstall</code>, <code>prepare</code> and <code>prepublish</code>. The check also reports direct dependencies that the lock file marks as having an install script. An install hook in your own manifest is reported with its line and the script text.</p>
+<h2 id="before-you-start"><a class="anchor" href="#before-you-start" aria-label="Link to this section"></a>Before you start</h2>
+<ul>
+<li>A running Celmis install with the repositories indexed. The <a href="/docs/guide/">guide</a> covers install and connecting a forge.</li>
+<li>Manifests and lock files committed to the repository. Lock parsers exist for <code>package-lock.json</code>, pnpm, yarn, Poetry and <code>Cargo.lock</code>. Without a lock file the drift check has nothing to compare.</li>
+</ul>
+<h2 id="steps"><a class="anchor" href="#steps" aria-label="Link to this section"></a>Steps</h2>
+<ol>
+<li>Run the dependency audit on a repository. The first six checks run with it, over subprojects that have a <code>package.json</code>, <code>pyproject.toml</code> or <code>Cargo.toml</code>, up to eight per file type, shallowest first. <code>cross_repo_drift</code> runs during pull request review, not in the audit. The folders <code>node_modules</code>, <code>.git</code>, <code>vendor</code>, <code>dist</code>, <code>build</code>, <code>.venv</code>, <code>venv</code>, <code>target</code> and similar are skipped.</li>
+<li>Open the audit result and read the hygiene block, not the vulnerability list. Each finding names the kind, the package, the manifest and, where it can be found, the line.</li>
+<li>For a <code>suspect_name</code> finding, read the reason. It names the popular package your dependency sits one edit away from. Check the name against what you meant to install. If it is correct, no action is needed.</li>
+<li>For <code>install_script</code> and <code>non_registry</code>, decide whether you trust that source. Many legitimate packages build native code. The check says that code runs at install time. It does not say the code is harmful.</li>
+<li>For <code>lock_drift</code>, regenerate the lock file from the manifest in a branch and review the difference. The check reports a declared package missing from the lock, a direct dependency present in the lock but absent from the manifest, and an exact pin that disagrees with the locked version.</li>
+<li>The same audit also covers known vulnerabilities. Celmis runs OSV-Scanner plus <code>pip-audit</code>, <code>npm audit</code>, <code>govulncheck</code> and <code>cargo audit</code> where installed, and treats their output as an input. The result can be exported as a CycloneDX SBOM.</li>
+</ol>
+<h2 id="limits"><a class="anchor" href="#limits" aria-label="Link to this section"></a>Limits</h2>
+<ul>
+<li><code>suspect_name</code> compares names with a fixed list of popular packages for npm, PyPI and crates.io, and counts only a difference of one edit: one character inserted, removed or changed, or two neighbouring characters swapped. It does not rank popularity and does not look at a package's contents or publisher. A typosquat of a package not on the list passes. For scoped npm names (<code>@scope/name</code>) the scope is ignored and only the part after it is compared. Names shorter than four characters are skipped.</li>
+<li>The check is conservative and works offline. A name that is not flagged is not thereby safe.</li>
+<li><code>install_script</code> and <code>non_registry</code> show where code could come from. They do not read what the script does.</li>
+<li>Findings are capped at 60 per kind per repository. An audit stores at most 150 of them, and the page lists the first 60, so a repository with a badly stale lock shows some rows, not all of them.</li>
+<li>A <code>yarn.lock</code> is a flat table with no notion of direct dependencies, so the check reports declared packages that are missing from it but not extra ones.</li>
+<li>Hygiene findings are not a CVE count. Do not read a clean hygiene block as a clean audit, or the reverse.</li>
+<li>The CVE half of the audit contacts OSV and the package registries. The file checks above do not need the network.</li>
+</ul>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-label="Link to this section"></a>Troubleshooting</h2>
+<p><strong>No hygiene findings at all.</strong> Check that the repository has a manifest the walker recognises, outside the skipped folders. A repository with no lock file produces no drift findings.</p>
+<p><strong>A flagged name is correct.</strong> Leave it. The finding says only that the name resembles another.</p>
+<p><strong>Too many drift rows.</strong> Regenerate the lock file in one commit. The rows were identical in shape and come from one stale lock.</p>
+<h2 id="related"><a class="anchor" href="#related" aria-label="Link to this section"></a>Related</h2>
+<ul>
+<li><a href="/self-hosted-sbom-dependency-audit/">SBOM and dependency audit</a> for CycloneDX and CVE results.</li>
+<li><a href="/evidence-pack-dependency-audit/">Evidence pack</a> for the exported audit results with a hash manifest. Celmis does not claim that a filing built from it is adequate.</li>
+<li><a href="/breaking-change-detection-across-repositories/">Breaking change detection across repositories</a> for how the cross-repository check reads contracts.</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-a-cve-scanner-cannot-tell-you">What a CVE scanner cannot tell you</a></li><li><a class="lvl2" href="#the-seven-checks">The seven checks</a></li><li><a class="lvl2" href="#before-you-start">Before you start</a></li><li><a class="lvl2" href="#steps">Steps</a></li><li><a class="lvl2" href="#limits">Limits</a></li><li><a class="lvl2" href="#troubleshooting">Troubleshooting</a></li><li><a class="lvl2" href="#related">Related</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

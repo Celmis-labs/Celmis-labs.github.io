@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What a 17th-of-50 rank on the Martian offline set does and does not tell you — Celmis</title>
+<meta name="description" content="Celmis&#x27;s result on Martian&#x27;s offline code review benchmark under three judges: what the rank measures, what one run cost, what a single-repository set cannot see, and how to rebuild the table yourself.">
+<link rel="canonical" href="https://celmis.app/writing/reading-the-martian-benchmark-rank/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a 17th-of-50 rank on the Martian offline set does and does not tell you — Celmis">
+<meta property="og:description" content="Celmis&#x27;s result on Martian&#x27;s offline code review benchmark under three judges: what the rank measures, what one run cost, what a single-repository set cannot see, and how to rebuild the table yourself.">
+<meta property="og:url" content="https://celmis.app/writing/reading-the-martian-benchmark-rank/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What a 17th-of-50 rank on the Martian offline set does and does not tell you","description":"Celmis's result on Martian's offline code review benchmark under three judges: what the rank measures, what one run cost, what a single-repository set cannot see, and how to rebuild the table yourself.","url":"https://celmis.app/writing/reading-the-martian-benchmark-rank/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span>Writing</p>
+    <h1 class="docttl">What a 17th-of-50 rank on the Martian offline set does and does not tell you</h1>
+    <p class="docsub">Celmis&#x27;s result on Martian&#x27;s offline code review benchmark under three judges: what the rank measures, what one run cost, what a single-repository set cannot see, and how to rebuild the table yourself.</p>
+    <p class="docmeta"><span>2026-12-21</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>Celmis ranks 17th of 50 on the offline set of the Martian Code Review Bench, under all three of Martian's judges. This is a self-reported result on a third-party benchmark. It was run and written up by the tool's author, and we know of no independent re-run. This page says what the number measures, what it leaves out and how to check it. For the other tools' rows, read Martian's own repository, as read on 21 December 2026: <a href="https://github.com/withmartian/code-review-benchmark">https://github.com/withmartian/code-review-benchmark</a>. We quote none of them here.</p>
+<h2 id="what-the-benchmark-is"><a class="anchor" href="#what-the-benchmark-is" aria-label="Link to this section"></a>What the benchmark is</h2>
+<p>Martian runs two benchmarks. The offline one, which is the one used here, has 50 curated pull requests from five projects: Sentry (Python), Grafana (Go), Cal.com (TypeScript), Discourse (Ruby) and Keycloak (Java). It comes with 173 human-written golden comments, each with a severity and a category tag.</p>
+<p>An LLM judge scores each tool. For every tool comment and golden comment it is asked whether the two describe the same underlying issue. Precision is the share of a tool's comments that match a golden. Recall is the share of goldens the tool found. Martian uses three judges: Claude Opus 4.5, GPT-5.2 and Claude Sonnet 4.5. The judge sees only the golden text and the tool's comment text. It does not see the code, so it measures agreement with the gold set, not whether a comment is true.</p>
+<h2 id="our-result"><a class="anchor" href="#our-result" aria-label="Link to this section"></a>Our result</h2>
+<p>Measured on 25 August 2026, with <code>gemini-3.6-flash</code> at temperature 0.1 and no reasoning tokens, on a build from before the repository's public history starts:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Judge</th>
+<th style="text-align:right">F1</th>
+<th style="text-align:right">Precision</th>
+<th style="text-align:right">Recall</th>
+<th style="text-align:right">Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>claude-opus-4.5</td>
+<td style="text-align:right">47.5</td>
+<td style="text-align:right">52.4</td>
+<td style="text-align:right">43.4</td>
+<td style="text-align:right">17 of 50</td>
+</tr>
+<tr>
+<td>claude-sonnet-4.5</td>
+<td style="text-align:right">44.9</td>
+<td style="text-align:right">48.0</td>
+<td style="text-align:right">42.2</td>
+<td style="text-align:right">17 of 50</td>
+</tr>
+<tr>
+<td>gpt-5.2</td>
+<td style="text-align:right">42.7</td>
+<td style="text-align:right">46.0</td>
+<td style="text-align:right">39.9</td>
+<td style="text-align:right">17 of 50</td>
+</tr>
+</tbody>
+</table></div>
+<p>F1 moves 4.8 points between judges. The rank does not move. Martian's README says that the top five tools are identical across all three judges and that most tools vary by at most two places.</p>
+<p>A stable rank shows that the judges agree with each other about where we sit. It does not show that the judges are right. Each F1 value is a property of its judge.</p>
+<p>The rank is among the 49 other tools in Martian's published rows, plus our own row. We took Martian's rows as published and re-scored nobody. Rebuilt against Martian's repository as of 18 December 2026, the place is the same: 17 of 50 under each judge.</p>
+<h2 id="what-it-cost"><a class="anchor" href="#what-it-cost" aria-label="Link to this section"></a>What it cost</h2>
+<p>The whole run cost $5.88 in model charges, which is $0.118 a pull request. The figure comes from Celmis's own spend table and is published as <code>cost.json</code> next to the results. The run produced 153 findings, 3.06 a pull request: 114 defect, 27 security, 6 contract and 6 structural.</p>
+<p>That is one run on one model at the provider's prices of the time. It is not a price. Celmis itself is priced by seat on the <a href="/pricing/">pricing page</a>, and model charges go to your own provider.</p>
+<h2 id="what-the-set-cannot-see"><a class="anchor" href="#what-the-set-cannot-see" aria-label="Link to this section"></a>What the set cannot see</h2>
+<p>All 50 pull requests are isolated and each belongs to a single repository. Celmis links repositories through contracts: the HTTP routes each one serves and calls, and the packages it publishes and imports, for Python, TypeScript and JavaScript, Go and Java. The review uses those links to name consumers in other repositories. It is not a graph of every function call, and questions and the MCP <code>refs</code> tool search other repositories as text.</p>
+<p>The benchmark has no sibling repository for such a link to cross. The graph was empty on all 50 pull requests and cross-repository findings contributed nothing to the score. That tells you the set cannot exercise the check. It is not evidence that the check works, and it is not evidence that it fails. We do not claim a result for it from this table. To see it for yourself, index two of your own repositories where one calls the other and open a pull request that changes a route.</p>
+<h2 id="what-we-would-change-in-our-own-reading"><a class="anchor" href="#what-we-would-change-in-our-own-reading" aria-label="Link to this section"></a>What we would change in our own reading</h2>
+<ul>
+<li>Do not read 17th of 50 as a verdict on the product. It describes one surface, single-repository review.</li>
+<li>Do not compare it with the public leaderboard. That is Martian's online benchmark, which samples fresh real-world pull requests and scores them differently. A rank from one benchmark says nothing about the other.</li>
+<li>Do not set our audited precision beside other tools. When we opened the 79 findings scored false under one judge, 33 were real defects missing from the gold set, 38 were wrong and 8 could not be settled. That is one auditor and one judge, with no second pass, and nobody audited the other tools. The full analysis is in <a href="/writing/auditing-79-false-positives/">Auditing 79 false positives</a>.</li>
+<li>Remember that the gold set is public. Martian lists training-data leakage as a known limit of static sets. We make no claim about it either way.</li>
+</ul>
+<h2 id="how-to-reproduce-it"><a class="anchor" href="#how-to-reproduce-it" aria-label="Link to this section"></a>How to reproduce it</h2>
+<p>The judges' verdicts on every Celmis comment, the run's cost and the merge script are in the repository under <a href="https://github.com/Celmis-labs/Celmis/tree/main/bench/martian-offline"><code>bench/martian-offline/</code></a>. Rebuilding the table takes two commands:</p>
+<pre><code class="language-bash">git clone https://github.com/withmartian/code-review-benchmark
+python3 bench/martian-offline/offline_table.py code-review-benchmark anthropic_claude-sonnet-4-5-20250929
+</code></pre>
+<p>The script reads Martian's published evaluations for that judge, adds the Celmis row and sorts every tool by F1. The other judges are <code>anthropic_claude-opus-4-5-20251101</code> and <code>openai_gpt-5.2</code>.</p>
+<p>That reproduces the table, not the review. Re-running the review needs the 50 pull requests forked to an account where the tool can comment, a model key, and Martian's pipeline, whose steps run from <code>step0_fork_prs</code> to <code>step3_judge_comments</code>. Install and the first review are in the <a href="/docs/guide/">guide</a>.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<ul>
+<li>Martian Code Review Bench repository, README, as read on 21 December 2026: <a href="https://github.com/withmartian/code-review-benchmark">https://github.com/withmartian/code-review-benchmark</a></li>
+<li>Celmis results and merge script: <a href="https://github.com/Celmis-labs/Celmis/tree/main/bench/martian-offline">https://github.com/Celmis-labs/Celmis/tree/main/bench/martian-offline</a></li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-the-benchmark-is">What the benchmark is</a></li><li><a class="lvl2" href="#our-result">Our result</a></li><li><a class="lvl2" href="#what-it-cost">What it cost</a></li><li><a class="lvl2" href="#what-the-set-cannot-see">What the set cannot see</a></li><li><a class="lvl2" href="#what-we-would-change-in-our-own-reading">What we would change in our own reading</a></li><li><a class="lvl2" href="#how-to-reproduce-it">How to reproduce it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+ "slug": "sonarqube-ai-code-review-self-hosted",
+ "path": "sonarqube-ai-code-review-self-hosted",
+ "title": "SonarQube and Celmis: self-hosted AI review next to static analysis",
+ "blurb": "Sonar's docs point AI pull request review to a separate product. Celmis is a self-hosted AI reviewer that runs next to SonarQube, not in place of its static analysis.",
+ "date": "2026-12-21",
+ "crumb": "Compare"
+}

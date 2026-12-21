@@ -86,6 +86,13 @@ WRITING = [
                "sentence that came back in English, and what release 3.1.1 changed so a "
                "pull request only hears what is worth reading.",
          date="2026-10-24"),
+    dict(slug="reading-the-martian-benchmark-rank",
+         src="content/reading-the-martian-benchmark-rank.md",
+         title="What a 17th-of-50 rank on the Martian offline set does and does not tell you",
+         blurb="Celmis's result on Martian's offline code review benchmark under three "
+               "judges: what the rank measures, what one run cost, what a single-repository "
+               "set cannot see, and how to rebuild the table yourself.",
+         date="2026-12-21"),
 ]
 
 # Guides and comparison pages: one markdown file in content/ and one small JSON file in
