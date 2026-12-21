@@ -278,6 +278,7 @@ def shell(title, desc, canonical, head_extra, body):
 <meta name="tobira-mcp-auth" content="requires_owner_api_key">
 <meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
 <meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
 </head>
 <body>
 {nav}
