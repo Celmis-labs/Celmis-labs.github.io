@@ -197,7 +197,6 @@ FOOT = """<footer>
     <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
   </div>
   <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
-  <script src="https://tobira.ai/embed/widget.js" data-handle="celmis-labs-2" async></script>
 </footer>""" % (REPO, REPO, REPO)
 
 THEME_JS = """<script>
