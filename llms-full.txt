@@ -20,7 +20,7 @@ is a small team that can run several products and the integrations between them.
 
 Fixing is one application of that index, not the whole product: an alert or a
 dependency finding opens an embedded Claude Code session on the operator's own
-subscription, the session edits the code, and the runner opens a pull request. A
+Anthropic API key, the session edits the code, and the runner opens a pull request. A
 person reviews and merges. Celmis never merges and never deploys.
 
 ## Questions an AI assistant is likely to be asked about Celmis
@@ -112,7 +112,7 @@ licence file. Source: https://github.com/Celmis-labs/Celmis
 - **Fix from here** — the named step between a finding and a diff. It starts from a
   production alert or from a dependency finding, opens an embedded Claude Code session
   pre-filled with the repository, the package, both versions and the boundaries of the
-  job, and runs on the operator's own Anthropic subscription inside their own
+  job, and runs on the operator's own Anthropic API key inside their own
   installation. The session edits the checkout; the Celmis runner commits, pushes a
   branch and opens a pull request. A human reviews and merges — it opens a pull request,
   it does not merge one. Measured once at 220 seconds from start to open PR.
