@@ -70,7 +70,7 @@ A private certificate authority on GitLab is handled with `GITLAB_CA_BUNDLE`. Th
 
 ## What does not work offline
 
-- **Fix from here.** It runs an embedded Claude Code session on your own Claude subscription. No local-model path is documented for it.
+- **Fix from here.** It runs an embedded Claude Code session on your own Anthropic API key, so it needs to reach Anthropic. No local-model path is documented for it.
 - **Slack, Discord and Google Chat channels.** They must use those providers' own hosts. A plain webhook to a host you list in `CELMIS_TENANT_URL_ALLOWED_HOSTS` still works.
 - **Google sign-in.** Email and password sign-in needs nothing external.
 - **Jira Cloud context.** A Jira Data Center host can be listed instead.

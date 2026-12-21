@@ -49,7 +49,7 @@ Dispatch happens after the `202`, so a slow chat webhook does not make the monit
 3. An embedded Claude Code session edits a checkout inside the installation, in a workspace isolated per session. Its output streams, and a reconnect picks up where it left off.
 4. When the work is done, or when you press **Finish & push**, the runner commits, pushes a branch and opens the pull request. It never pushes to the default branch.
 
-The session runs on your own Claude subscription. You run `claude setup-token` once on your laptop and paste the token into Settings, where it is stored encrypted. There is no key to buy from Celmis.
+The session runs on your own Anthropic API key. You paste the key on the agent page, where it is stored encrypted. Usage is billed by Anthropic to the key's owner. There is no key to buy from Celmis.
 
 What the session may do is decided by the runner, not by the prompt:
 
@@ -82,7 +82,7 @@ A person reviews and merges. The output of the flow is an open pull request on a
 - It does not detect incidents. It ingests no logs of its own and starts from the alert your monitoring sent.
 - It does not start a fix without a person pressing the button.
 - It does not merge and it does not deploy. It opens a pull request.
-- It does not bundle a model for fixing. The session uses the operator's own Claude subscription.
+- It does not bundle a model for fixing. The session uses the operator's own Anthropic API key.
 - It does not run in a vendor's cloud. There is no hosted edition, and the work happens on the machine you run under `docker compose`.
 - It does not lose work when the provider says stop. A provider limit pauses the session, which stays resumable for fourteen days.
 - It does not promise the fix is right. The pull request is a proposal for review.

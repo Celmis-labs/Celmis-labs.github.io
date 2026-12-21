@@ -109,7 +109,7 @@ Before the reviewer comments in public, review a handful of pull requests withou
 
 - **It does not include a model or a model server.** You run Ollama, vLLM or llama.cpp yourself.
 - **It has no benchmark for local models.** The published result, 17th of 50 on the Martian Code Review Bench offline set, was measured with `gemini-3.6-flash`. The $0.118 per pull request is the price of that run. Neither number says anything about a model you host.
-- **It does not run "Fix from here" on a local model.** That session uses your own Claude subscription.
+- **It does not run "Fix from here" on a local model.** That session runs Claude Code on your own Anthropic API key.
 - **It does not let a workspace admin move embeddings.** Only the operator can, in the environment.
 - **It does not mix embedding models.** One collection, one model, one width.
 

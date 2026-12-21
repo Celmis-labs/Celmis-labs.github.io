@@ -114,7 +114,7 @@ EGRESS_ALLOW_PRIVATE_NETWORK=1
 <p>A private certificate authority on GitLab is handled with <code>GITLAB_CA_BUNDLE</code>. There is no option to disable certificate verification.</p>
 <h2 id="what-does-not-work-offline"><a class="anchor" href="#what-does-not-work-offline" aria-label="Link to this section"></a>What does not work offline</h2>
 <ul>
-<li><strong>Fix from here.</strong> It runs an embedded Claude Code session on your own Claude subscription. No local-model path is documented for it.</li>
+<li><strong>Fix from here.</strong> It runs an embedded Claude Code session on your own Anthropic API key, so it needs to reach Anthropic. No local-model path is documented for it.</li>
 <li><strong>Slack, Discord and Google Chat channels.</strong> They must use those providers' own hosts. A plain webhook to a host you list in <code>CELMIS_TENANT_URL_ALLOWED_HOSTS</code> still works.</li>
 <li><strong>Google sign-in.</strong> Email and password sign-in needs nothing external.</li>
 <li><strong>Jira Cloud context.</strong> A Jira Data Center host can be listed instead.</li>

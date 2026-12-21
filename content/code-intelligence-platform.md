@@ -48,7 +48,7 @@ Celmis puts the four jobs on one index, on your own machine.
 - **Understand.** Questions across repositories, answered with file and line citations, in the web app or from a coding agent over MCP.
 - **Review.** Pull-request review on GitHub, GitLab and Bitbucket that names consumers of a changed route or function in the workspace's other repositories.
 - **Secure.** A dependency and CVE audit, a CycloneDX SBOM and an evidence pack.
-- **Fix.** An alert or a dependency finding starts an embedded Claude Code session on the operator's own subscription. The runner opens a pull request. A person merges it.
+- **Fix.** An alert or a dependency finding starts an embedded Claude Code session on the operator's own Anthropic API key. The runner opens a pull request. A person merges it.
 
 The symbol graph is built with tree-sitter and no model. Twenty-four languages parse into it, 1C:Enterprise among them. The model provider is the operator's own and can be a local model server.
 
