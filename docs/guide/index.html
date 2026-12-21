@@ -70,7 +70,7 @@
 One machine. Your model, your network. The code never leaves the company.
 Free for up to five people; <a href="https://celmis.app/pricing/">published prices</a> above that.</p>
 <p><a href="https://celmis.app"><strong>Website</strong></a> · <a href="https://celmis.app/docs/">Documentation</a> · <a href="https://celmis.app/pricing/">Pricing</a> · <a href="#quick-start">Quick start</a> · <a href="#whats-new-in-v3">What's new</a> · <a href="#results">Results</a></p>
-<p><img src="https://img.shields.io/badge/licence-AGPLv3-0E5537" alt="licence" /> <img src="https://img.shields.io/github/v/release/Celmis-labs/Celmis?color=3DBE83" alt="release" /> <img src="https://img.shields.io/badge/MCP%20tools-51-C08A3E" alt="MCP tools" /> <img src="https://img.shields.io/badge/languages%20parsed-24-0E5537" alt="languages" /></p>
+<p><img src="https://img.shields.io/badge/licence-AGPLv3-0E5537" alt="licence" /> <img src="https://img.shields.io/github/v/release/Celmis-labs/Celmis?color=3DBE83" alt="release" /> <img src="https://img.shields.io/badge/MCP%20tools-64-C08A3E" alt="MCP tools" /> <img src="https://img.shields.io/badge/languages%20parsed-24-0E5537" alt="languages" /></p>
 <p><img src="/img/ask-the-code-cross-repo.png" alt="One question answered across two repositories, with citations in both" /></p>
 </div>
 <p>Celmis puts everything an engineering team needs to work with its code in one place.
@@ -1015,8 +1015,9 @@ the questions a grep cannot:</p>
 | <code>repos</code> · <code>find</code> · <code>outline</code> · <code>read_symbol</code> · <code>refs</code> · <code>grep</code> · <code>map</code> | the code-reading workflow in short, budgeted plain-text answers (an <code>idx:</code> line first, a cursor to page): which repositories, ranked symbols, one file's outline, one body, callers, literals and config keys, the layout. Need <code>read:code</code>, which <code>read:graph</code> includes. Repositories shared with your workspace are readable through them |
 | <code>ask</code> · <code>inspect_external</code> · <code>docs</code> | a written answer about the code (one model call); an external library's API; the documentation and imported knowledge cards. Same scope |</p>
 <p><strong>The two transports are not the same set.</strong> <code>analyzer mcp serve</code> over stdio
-serves 13 older, graph-shaped tools (<code>find_symbol</code>, <code>find_callers</code>,
-<code>query_graph</code>); the HTTP mount serves the 47 read-only ones (the two project-token tools, <code>search_project</code> and <code>ask_project</code>, among them). Neither is a subset of the
+serves 38 tools: eight older, graph-shaped lookups found only there (<code>find_symbol</code>,
+<code>find_callers</code>, <code>query_graph</code>) and thirty the HTTP mount serves too; the HTTP mount serves
+64, the 47 read-only ones included (the two project-token tools, <code>search_project</code> and <code>ask_project</code>, among them). Neither is a subset of the
 other — pick the transport for the tools you want.</p>
 <p>A step-by-step guide, with the scopes each tool needs and the failure modes,
 is in <a href="https://github.com/Celmis-labs/Celmis/blob/main/claude/skills/celmis-mcp/SKILL.md"><code>.claude/skills/celmis-mcp/SKILL.md</code></a>.
@@ -1027,7 +1028,7 @@ Claude Code picks it up automatically when this repository is open.</p>
 <p>One <code>search_symbols</code> call, one contract symbol, and it comes back from two
 repositories in two languages — to a client that has checked out neither. The
 boundary a diff never crosses is the one this makes ordinary.</p>
-<p>The table below is the stdio server's graph-shaped set (<code>analyzer mcp serve</code>, 13 tools).
+<p>The table below is the stdio server's graph-shaped set: the eight lookups <code>analyzer mcp serve</code> has and the HTTP mount does not.
 The HTTP mount at <code>/mcp/</code> serves 64 tools in all (47 read, 17 write) over Streamable HTTP,
 authenticated like <code>/api/</code>, and a token sees only the ones its scopes allow. The graph
 lookups:</p>
