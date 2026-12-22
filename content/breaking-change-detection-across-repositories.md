@@ -1,5 +1,33 @@
 To detect a breaking API change across repositories in a pull request, the reviewer has to know who consumes the thing being changed, and that knowledge has to exist before the pull request is opened. Celmis records it at indexing time as contract facts, then compares the old and the new definition during review and names the consumers in the workspace's other repositories with file and line. An opt-in commit status, `celmis/breaking-change`, can hold the merge.
 
+## An example
+
+An illustration with made-up repositories, in the format the review posts. A workspace holds three repositories:
+
+- `billing-service`, a FastAPI app that serves `GET /invoices/{invoice_id}`;
+- `checkout-web`, which calls it with ``fetch(`${BILLING_URL}/invoices/${id}`)``;
+- `reports`, a Python job that calls `httpx.get(f"http://billing-service/invoices/{inv}")`, where `billing-service` is the compose service built from the first repository.
+
+A pull request in `billing-service` moves the route to `/v2/invoices/{invoice_id}`. Nothing in its own repository breaks, its tests pass, and a reviewer that reads only the diff has no reason to object. The Celmis review adds this finding on the changed route:
+
+```text
+Breaking change risk: GET /invoices/{} — 2 consumer(s)
+
+Contract change touches `route` GET /invoices/{} (route `GET /invoices/{}` changed:
+path /invoices/{} -> /v2/invoices/{}). 2 consumer(s) detected across other repositories:
+
+  - `checkout-web` · `src/api/billing.ts:41` · http — GET /invoices/{}
+  - `reports` · `jobs/monthly.py:88` · http — GET /invoices/{}
+```
+
+Path parameters are recorded as `{}`, so `{invoice_id}`, `${id}` and `{inv}` all match the same segment.
+
+Both links are strong: `BILLING_URL` is named after the owning repository, and `billing-service` is the compose service built from it. Two strong consumers make the finding an error. With the merge gate on, the commit status reads `celmis/breaking-change failure`.
+
+Had a third repository called a relative ``/invoices/${id}`` with no host, it would be listed with `(weak)` after it and would not count towards the severity.
+
+No model produced any of this. The route, the two calls and the hosts were recorded when the repositories were indexed, and the review compared the old and the new route.
+
 ## What is recorded at indexing time
 
 For every repository, indexing writes four kinds of fact next to the symbol graph. No model takes part.
@@ -82,6 +110,24 @@ Read a green status with a "not checked" description as a prompt to reindex, not
 
 Two smaller checks run beside it. The review flags values the change removes that other repositories still hardcode, and deploy files that point at the changed repository.
 
+## How other reviewers do it
+
+Several reviewers now check a pull request against other repositories. They differ in how they decide who the consumers are, and where they run. What follows is paraphrased from each vendor's own pages as read on 23 December 2026. Links are at the end.
+
+| | How consumers are found | Where it runs | Plan |
+|---|---|---|---|
+| Celmis | Routes, HTTP calls, published packages and imports recorded at indexing time, without a model. Python, TypeScript and JavaScript, Go, Java | Your machine, under Docker Compose | Every plan, free for 5 people |
+| Qodo | Relationships between repositories, discovered by Qodo or defined by your team | Qodo's cloud. On-premises is an Enterprise option, and the cross-repo page does not say it is included there | Cross-repo review is in beta. The pricing page lists its context engine on Pro Team and Enterprise |
+| Gitar, now part of Sonar | A summary of each repository, used to shortlist the affected ones, then a read of the relevant files. Ties include routes, events, enum values, error codes, wire fields and database columns | Gitar's cloud. Self-hosted code hosts are an Enterprise option | Enterprise |
+| CodeRabbit | Repositories you link by hand, or links inferred from imports, manifests and API usage on higher plans | CodeRabbit's cloud. Self-hosting is for Enterprise customers | Manual links on Essentials, automatic links on Team and above |
+| Impact Gate | The OpenAPI 3 document at the base and head of the pull request, checked against consumer repositories you select | Impact Gate's service, as a GitHub App | No price published |
+
+**Where they are ahead of Celmis.** Gitar's ties go beyond routes and imports to events, enum values and database columns, and Qodo's relationships cover services, data and pipelines. Both work on Azure DevOps, and CodeRabbit also on Bitbucket Data Center. Celmis records HTTP routes and packages only, in five languages, on GitHub, GitLab and Bitbucket Cloud. A change to a message schema or a database column is invisible to it.
+
+**Where Celmis differs.** The consumers come from facts recorded before the pull request, not from a model reading files at review time, so the same pull request gets the same list every time, and a link is either proven by its host and path or marked weak. It runs on your own machine, so the other repositories never leave it. And the result can hold the merge through a commit status, `celmis/breaking-change`, which GitHub and Bitbucket can require.
+
+Try them on the same pull request. The difference shows up fastest on a change that removes a route two other services still call.
+
 ## What it does not do
 
 - It does not follow every function call between repositories. The links are contracts: HTTP routes and packages. The documentation lists no other kind.
@@ -104,3 +150,15 @@ Not by a branch rule, because GitLab cannot require an arbitrary commit status. 
 Because a required check that fails on a stale index would block every merge. The description says how many repositories were not checked, and strong consumers still turn it red.
 
 The review settings are described in the [review settings reference](https://github.com/Celmis-labs/Celmis/blob/main/docs/REVIEW_SETTINGS.md#breaking-changes-across-repositories), the wider review setup in [self-hosted AI code review](/self-hosted-ai-code-review/), and plans on the [pricing page](/pricing/). More pages like this are under [guides](/guides/).
+
+## Sources
+
+Read on 23 December 2026.
+
+- Qodo cross-repo code review: https://docs.qodo.ai/governance/cross-repo-code-review.md
+- Qodo pricing: https://www.qodo.ai/pricing/
+- Gitar cross-repo analysis: https://www.sonarsource.com/products/gitar/features/cross-repo-analysis/
+- Gitar plans: https://www.sonarsource.com/plans-and-pricing/gitar/
+- CodeRabbit multi-repo analysis: https://docs.coderabbit.ai/knowledge-base/multi-repo-analysis.md
+- CodeRabbit automatic repository linking: https://docs.coderabbit.ai/knowledge-base/automatic-repository-linking
+- Impact Gate coverage and limits: https://impactgate.in/docs/coverage-and-limitations

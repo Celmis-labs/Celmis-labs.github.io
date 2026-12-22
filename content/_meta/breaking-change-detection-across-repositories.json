@@ -2,7 +2,7 @@
  "slug": "breaking-change-detection-across-repositories",
  "path": "breaking-change-detection-across-repositories",
  "title": "Detect breaking API changes across repositories in pull requests",
- "blurb": "How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.",
- "date": "2026-12-21",
+ "blurb": "How Celmis names the other repositories a pull request breaks, with a worked example, and how Qodo, Gitar, CodeRabbit and Impact Gate find consumers instead.",
+ "date": "2026-12-23",
  "crumb": "Guides"
 }
