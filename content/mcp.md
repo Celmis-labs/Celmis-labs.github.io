@@ -194,3 +194,9 @@ yours, and the only outbound calls are the ones you configure for your model pro
 
 It does not keep a second copy of your repositories for the agent to read. There is one
 index, and every surface reads that same one under the same rules.
+
+## Where it is listed
+
+The server is in the official MCP registry as `io.github.constantinemakoid/celmis`, and on
+[Glama](https://glama.ai/mcp/servers/Celmis-labs/Celmis), where you can browse its tools
+before installing anything.
