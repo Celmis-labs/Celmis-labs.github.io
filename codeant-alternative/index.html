@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A self-hosted, open-source CodeAnt AI alternative — Celmis</title>
+<meta name="description" content="CodeAnt is a hosted review and security platform, free for up to 10 developers. Celmis runs on your own machine, is AGPL-3.0 and covers less security but indexes every repository.">
+<link rel="canonical" href="https://celmis.app/codeant-alternative/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A self-hosted, open-source CodeAnt AI alternative — Celmis">
+<meta property="og:description" content="CodeAnt is a hosted review and security platform, free for up to 10 developers. Celmis runs on your own machine, is AGPL-3.0 and covers less security but indexes every repository.">
+<meta property="og:url" content="https://celmis.app/codeant-alternative/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A self-hosted, open-source CodeAnt AI alternative","description":"CodeAnt is a hosted review and security platform, free for up to 10 developers. Celmis runs on your own machine, is AGPL-3.0 and covers less security but indexes every repository.","url":"https://celmis.app/codeant-alternative/","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Compare</a></p>
+    <h1 class="docttl">A self-hosted, open-source CodeAnt AI alternative</h1>
+    <p class="docsub">CodeAnt is a hosted review and security platform, free for up to 10 developers. Celmis runs on your own machine, is AGPL-3.0 and covers less security but indexes every repository.</p>
+    <p class="docmeta"><span>2026-12-23</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>CodeAnt AI is a hosted service that reviews pull requests and scans code, dependencies, clouds and running applications. Celmis is self-hosted and open source: it runs under Docker on your own machine, and your code does not leave it unless you send it to a model provider you chose. CodeAnt covers far more of security. Celmis covers less of it and adds an index of all your repositories that review, questions, the dependency audit and coding agents share.</p>
+<p>What follows about CodeAnt is paraphrased from its pricing page and documentation as read on 23 December 2026. Links are at the end.</p>
+<h2 id="what-codeant-publishes"><a class="anchor" href="#what-codeant-publishes" aria-label="Link to this section"></a>What CodeAnt publishes</h2>
+<p>The pricing page lists a free plan and paid modules priced per developer.</p>
+<ul>
+<li><strong>Free</strong> is for teams of up to 10 developers. It covers 10 private repositories up to 250,000 lines, with monthly allowances for AI reviews and for pull requests that fix CVEs. No card is needed.</li>
+<li><strong>AI Code Review</strong> is $30 a developer a month, or $24 billed yearly.</li>
+<li><strong>Code Quality</strong> and <strong>Code Security</strong> are separate modules. Code Security covers static analysis, secrets, infrastructure as code, dependency scanning and an SBOM. Review and security together are $40 a developer a month.</li>
+<li>Cloud security, DAST and API fuzzing, attack-surface monitoring and pentests are priced per account, application or domain. <strong>Enterprise</strong> is priced on an annual contract.</li>
+</ul>
+<p>The documentation sets CodeAnt up against GitHub, GitLab, Bitbucket and Azure DevOps, including GitHub Enterprise Server, self-managed GitLab, Bitbucket Data Center and Azure DevOps Server. In those setups CodeAnt's hosted service connects to your forge, and the GitHub Enterprise page lists a CodeAnt IP address to allow through your firewall.</p>
+<p>CodeAnt also has a CLI, IDE extensions and an MCP server that gives coding agents its scan results, findings and pull requests.</p>
+<p>We found no documentation page about running CodeAnt itself on your own servers, and no published price for doing so. CodeAnt's blog mentions deployment in your own cloud or on premises. Ask CodeAnt what that involves before you count on it.</p>
+<h2 id="codeant-and-celmis-in-one-table"><a class="anchor" href="#codeant-and-celmis-in-one-table" aria-label="Link to this section"></a>CodeAnt and Celmis in one table</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>CodeAnt AI</th>
+<th>Celmis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where it runs</td>
+<td>CodeAnt's hosted service. Own-cloud deployment mentioned on the blog only</td>
+<td>Your machine, under Docker Compose</td>
+</tr>
+<tr>
+<td>Licence</td>
+<td>Commercial</td>
+<td>AGPL-3.0 core, with paid features under their own terms in the same repository</td>
+</tr>
+<tr>
+<td>Free edition</td>
+<td>Up to 10 developers, with monthly limits</td>
+<td>Up to 5 people, self-hosted</td>
+</tr>
+<tr>
+<td>Review price</td>
+<td>$24 a developer a month billed yearly</td>
+<td>$15 a seat a month for 6 to 50 seats, $29 for 6 to 200, billed yearly. Model costs are yours</td>
+</tr>
+<tr>
+<td>Forges</td>
+<td>GitHub, GitLab, Bitbucket, Azure DevOps, cloud and self-managed</td>
+<td>GitHub, GitLab, Bitbucket Cloud</td>
+</tr>
+<tr>
+<td>Security scanning</td>
+<td>Static analysis, secrets, IaC, dependencies, containers, cloud, DAST, pentests</td>
+<td>Dependency and CVE audit with a CycloneDX SBOM, and checks for malicious packages</td>
+</tr>
+<tr>
+<td>Questions about the code</td>
+<td>Not described in the documentation</td>
+<td>Questions across repositories with file and line citations</td>
+</tr>
+<tr>
+<td>MCP for coding agents</td>
+<td>Scan results, findings and pull requests</td>
+<td>64 tools over the code index: symbols, files, questions, review and audit</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Not named in the documentation</td>
+<td>Your keys, or a local OpenAI-compatible server such as Ollama</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-the-two-differ-in-shape"><a class="anchor" href="#where-the-two-differ-in-shape" aria-label="Link to this section"></a>Where the two differ in shape</h2>
+<p>CodeAnt is a security and quality platform, and review is one module of it. Its documentation describes the context for a review as a call graph of the repository being reviewed.</p>
+<p>Celmis is built around one index. It parses every connected repository once with tree-sitter, without a model, and stores a symbol graph. The index also records contracts between repositories: the HTTP routes each one serves and calls, and the packages it publishes and imports, for Python, TypeScript, JavaScript, Go and Java. A pull request that removes a route gets a review that names the consuming repositories with file and line. These links come from contracts and are used in review. They are not a graph of every function call.</p>
+<h2 id="where-codeant-is-the-better-choice"><a class="anchor" href="#where-codeant-is-the-better-choice" aria-label="Link to this section"></a>Where CodeAnt is the better choice</h2>
+<ul>
+<li><strong>You want one vendor for application security.</strong> Static analysis, secrets, IaC, containers, cloud posture and DAST are all on CodeAnt's price list. Celmis audits dependencies and nothing else on that list.</li>
+<li><strong>You use Azure DevOps or a self-managed GitHub or Bitbucket.</strong> CodeAnt documents all of them. Celmis supports GitHub, GitLab and Bitbucket Cloud.</li>
+<li><strong>Your team is six to ten people and wants a free hosted plan.</strong> CodeAnt's free plan goes to ten developers.</li>
+<li><strong>You do not want to run a server.</strong> CodeAnt is hosted. Celmis has no cloud edition.</li>
+</ul>
+<h2 id="where-celmis-is-the-better-choice"><a class="anchor" href="#where-celmis-is-the-better-choice" aria-label="Link to this section"></a>Where Celmis is the better choice</h2>
+<ul>
+<li><strong>Code may not leave your network.</strong> Celmis runs on your machine and works with a local model. CodeAnt's documented setup sends code to its hosted service.</li>
+<li><strong>You want to read and change the source.</strong> Celmis is AGPL-3.0. CodeAnt is commercial.</li>
+<li><strong>Your services span many repositories.</strong> Celmis reviews against the routes and packages other repositories use, and answers questions across all of them.</li>
+<li><strong>You want a coding agent to read your code through the index.</strong> The Celmis MCP server gives agents symbols, files and answers with citations.</li>
+</ul>
+<h2 id="what-the-benchmark-says-about-celmis"><a class="anchor" href="#what-the-benchmark-says-about-celmis" aria-label="Link to this section"></a>What the benchmark says about Celmis</h2>
+<p>Celmis is 17th of 50 on the Martian Code Review Bench offline set. Our own site calls that position not flattering. We publish no figure for CodeAnt here. Run both on one of your own pull requests before choosing.</p>
+<h2 id="related-pages"><a class="anchor" href="#related-pages" aria-label="Link to this section"></a>Related pages</h2>
+<p>The <a href="/self-hosted-ai-code-review-tools/">list of self-hosted AI code review tools</a> covers twelve reviewers that can run on your servers. The <a href="/self-hosted-sbom-dependency-audit/">dependency audit page</a> describes what the Celmis audit checks and exports. Plans are on the <a href="/pricing/">pricing page</a>.</p>
+<h2 id="try-it"><a class="anchor" href="#try-it" aria-label="Link to this section"></a>Try it</h2>
+<p>Celmis needs Docker with Compose v2 and about 4 GB of free RAM. The <a href="/docs/guide/">guide</a> walks through the install and the forge connection. <code>analyzer review</code> posts nothing unless you add <code>--post</code>.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 23 December 2026.</p>
+<ul>
+<li>CodeAnt pricing: https://www.codeant.ai/pricing</li>
+<li>CodeAnt documentation index: https://docs.codeant.ai/llms.txt</li>
+<li>CodeAnt GitHub Enterprise setup: https://docs.codeant.ai/setup/github_enterprise.md</li>
+<li>CodeAnt MCP server: https://docs.codeant.ai/cli/mcp-server.md</li>
+<li>CodeAnt review context: https://docs.codeant.ai/blog/superhuman-context.md</li>
+<li>CodeAnt blog on deployment: https://codeant.ai/blogs/ai-code-review-security-checklist</li>
+<li>Celmis source and benchmark results: https://github.com/Celmis-labs/Celmis</li>
+</ul>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-codeant-publishes">What CodeAnt publishes</a></li><li><a class="lvl2" href="#codeant-and-celmis-in-one-table">CodeAnt and Celmis in one table</a></li><li><a class="lvl2" href="#where-the-two-differ-in-shape">Where the two differ in shape</a></li><li><a class="lvl2" href="#where-codeant-is-the-better-choice">Where CodeAnt is the better choice</a></li><li><a class="lvl2" href="#where-celmis-is-the-better-choice">Where Celmis is the better choice</a></li><li><a class="lvl2" href="#what-the-benchmark-says-about-celmis">What the benchmark says about Celmis</a></li><li><a class="lvl2" href="#related-pages">Related pages</a></li><li><a class="lvl2" href="#try-it">Try it</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

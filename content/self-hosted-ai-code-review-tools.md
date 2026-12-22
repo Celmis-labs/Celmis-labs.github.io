@@ -1,6 +1,6 @@
 Twelve products offered a self-hosted way to run AI code review when we read their own pages on 21 December 2026. Four are open source and free to run: PR-Agent, Kodus Community, ReviewPhin and Codra. Celmis is free for five people, LiveReview says self-hosting starts free, Bito publishes an add-on price, and the rest sell self-hosting through an enterprise plan. This page lists each one with its price, licence and forges, and does not rank them.
 
-We build Celmis, so it is one entry here. Every other entry is paraphrased from the vendor's own pricing page, documentation or README, linked at the bottom. Graphite and GitHub Copilot code review are absent because neither has a self-hosted edition.
+We build Celmis, so it is one entry here. Every other entry is paraphrased from the vendor's own pricing page, documentation or README, linked at the bottom. Graphite and GitHub Copilot code review are absent because neither has a self-hosted edition. CodeAnt AI is absent because its documentation describes only its hosted service. See [the CodeAnt comparison](/codeant-alternative/).
 
 ## The table
 
@@ -57,6 +57,8 @@ We build Celmis, so it is one entry here. Every other entry is paraphrased from 
 
 Sourcegraph Enterprise can be self-hosted, from a $16,000 minimum annual contract. Its pricing page describes code search and AI-assisted search and does not mention a review agent. See [the Sourcegraph comparison](/sourcegraph-alternative/).
 
+Tabby, the self-hosted coding assistant, indexed repositories as context for completion and chat, and its documentation describes no pull-request review. Its GitHub repository was archived when we checked on 23 December 2026. See [the Tabby comparison](/tabby-alternative/).
+
 ## How to choose
 
 - Start from your forge. Azure DevOps, Gitea, Forgejo and Perforce each narrow the table quickly.
@@ -74,7 +76,7 @@ To try the Celmis entry, follow [the guide](/docs/guide/): one clone, one script
 
 ## Sources
 
-Vendor pages as read on 21 December 2026.
+Vendor pages as read on 21 December 2026, CodeAnt and Tabby on 23 December.
 
 - Kodus: https://kodus.io/en/pricing/ and https://github.com/kodustech/kodus-ai
 - PR-Agent: https://github.com/The-PR-Agent/pr-agent
@@ -88,6 +90,8 @@ Vendor pages as read on 21 December 2026.
 - Sourcery: https://www.sourcery.ai/pricing, https://www.sourcery.ai/security and https://docs.sourcery.ai/trust/self-hosted-sourcery/
 - GitLab Duo Self-Hosted: https://docs.gitlab.com/administration/gitlab_duo_self_hosted/
 - Sourcegraph: https://sourcegraph.com/pricing
+- CodeAnt AI: https://www.codeant.ai/pricing and https://docs.codeant.ai/llms.txt
+- Tabby: https://github.com/TabbyML/tabby
 - Graphite: https://graphite.com/docs/github-enterprise-server
 - GitHub Copilot: https://docs.github.com/en/copilot/get-started/plans
 - Celmis: https://github.com/Celmis-labs/Celmis

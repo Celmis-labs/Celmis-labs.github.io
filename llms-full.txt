@@ -221,6 +221,7 @@ Everything in one file, with prices and the comparison: https://celmis.app/llms-
 
 Practical pages on self-hosted code review and code intelligence. Index: https://celmis.app/guides/
 
+- [A self-hosted, open-source CodeAnt AI alternative](https://celmis.app/codeant-alternative/): CodeAnt is a hosted review and security platform, free for up to 10 developers. Celmis runs on your own machine, is AGPL-3.0 and covers less security but indexes every repository.
 - [A self-hosted Bito alternative with your own model keys](https://celmis.app/bito-alternative/): Bito sells self-hosting as a $5 a seat add-on that still needs a Bito access key. Celmis is AGPL-3.0, uses your model keys and is free for five people.
 - [Celmis as a self-hosted CodeRabbit alternative](https://celmis.app/coderabbit-alternative/): CodeRabbit offers self-hosting to Enterprise customers with 500 or more seats. Celmis is self-hosted on every plan and free for five people.
 - [Self-hosted alternative to GitHub Copilot code review](https://celmis.app/github-copilot-code-review-alternative/): Copilot code review runs in GitHub's cloud on a model GitHub selects. Celmis is self-hosted, uses your own model keys and is free for five people.
@@ -232,6 +233,7 @@ Practical pages on self-hosted code review and code intelligence. Index: https:/
 - [Self-hosted AI code review tools compared (2026)](https://celmis.app/self-hosted-ai-code-review-tools/): Twelve products with a self-hosted edition, read on 21 December 2026: price to self-host, licence, supported forges and what each does beyond review.
 - [An open-source, self-hosted Sourcegraph alternative](https://celmis.app/sourcegraph-alternative/): Sourcegraph Enterprise starts at $16,000 a year and its public repository is archived. Where open-source Celmis overlaps with it, and where it does not.
 - [A self-hosted Sourcery alternative without an Enterprise deal](https://celmis.app/sourcery-alternative/): Sourcery keeps self-hosting, SSO and your own LLM keys on its Enterprise plan. Celmis is self-hosted on every plan and free for five people.
+- [Tabby is archived: a self-hosted alternative for code questions and review](https://celmis.app/tabby-alternative/): The Tabby repository is archived. Celmis does not do completion, but it answers questions across your repositories, serves them to coding agents over MCP and reviews pull requests.
 - [AI code review for Bitbucket Cloud, self-hosted](https://celmis.app/ai-code-review-bitbucket/): Celmis reviews Bitbucket Cloud pull requests from your own server: API token scopes, polling without a webhook, events. Data Center is not supported.
 - [AI code review for self-managed GitLab](https://celmis.app/ai-code-review-gitlab-self-managed/): Set up AI code review on a self-managed GitLab with Celmis: token scopes, instance address, private CA, the merge request webhook and the limits.
 - [AI code review with local models: Ollama, vLLM, llama.cpp](https://celmis.app/ai-code-review-local-models/): Run AI code review on a model you host. How Celmis connects to Ollama, vLLM or llama.cpp, local embeddings, the egress switch and the honest limits.
