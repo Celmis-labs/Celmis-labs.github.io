@@ -1,0 +1,8 @@
+{
+ "slug": "codeant-alternative",
+ "path": "codeant-alternative",
+ "title": "A self-hosted, open-source CodeAnt AI alternative",
+ "blurb": "CodeAnt is a hosted review and security platform, free for up to 10 developers. Celmis runs on your own machine, is AGPL-3.0 and covers less security but indexes every repository.",
+ "date": "2026-12-23",
+ "crumb": "Compare"
+}
