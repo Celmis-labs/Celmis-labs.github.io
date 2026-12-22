@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Detect breaking API changes across repositories in pull requests — Celmis</title>
-<meta name="description" content="How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.">
+<meta name="description" content="How Celmis names the other repositories a pull request breaks, with a worked example, and how Qodo, Gitar, CodeRabbit and Impact Gate find consumers instead.">
 <link rel="canonical" href="https://celmis.app/breaking-change-detection-across-repositories/">
 <meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Detect breaking API changes across repositories in pull requests — Celmis">
-<meta property="og:description" content="How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.">
+<meta property="og:description" content="How Celmis names the other repositories a pull request breaks, with a worked example, and how Qodo, Gitar, CodeRabbit and Impact Gate find consumers instead.">
 <meta property="og:url" content="https://celmis.app/breaking-change-detection-across-repositories/">
 <meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
 <link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Detect breaking API changes across repositories in pull requests","description":"How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.","url":"https://celmis.app/breaking-change-detection-across-repositories/","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Detect breaking API changes across repositories in pull requests","description":"How Celmis names the other repositories a pull request breaks, with a worked example, and how Qodo, Gitar, CodeRabbit and Impact Gate find consumers instead.","url":"https://celmis.app/breaking-change-detection-across-repositories/","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
 <link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
 <link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
 <link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
@@ -59,12 +59,32 @@
   <div class="dochead">
     <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
     <h1 class="docttl">Detect breaking API changes across repositories in pull requests</h1>
-    <p class="docsub">How Celmis finds consumers of a changed route or function in other repositories, what strong and weak links mean, and how the merge gate behaves.</p>
-    <p class="docmeta"><span>2026-12-21</span></p>
+    <p class="docsub">How Celmis names the other repositories a pull request breaks, with a worked example, and how Qodo, Gitar, CodeRabbit and Impact Gate find consumers instead.</p>
+    <p class="docmeta"><span>2026-12-23</span></p>
   </div>
   <div class="doclayout">
     <article class="prose">
 <p>To detect a breaking API change across repositories in a pull request, the reviewer has to know who consumes the thing being changed, and that knowledge has to exist before the pull request is opened. Celmis records it at indexing time as contract facts, then compares the old and the new definition during review and names the consumers in the workspace's other repositories with file and line. An opt-in commit status, <code>celmis/breaking-change</code>, can hold the merge.</p>
+<h2 id="an-example"><a class="anchor" href="#an-example" aria-label="Link to this section"></a>An example</h2>
+<p>An illustration with made-up repositories, in the format the review posts. A workspace holds three repositories:</p>
+<ul>
+<li><code>billing-service</code>, a FastAPI app that serves <code>GET /invoices/{invoice_id}</code>;</li>
+<li><code>checkout-web</code>, which calls it with <code>fetch(`${BILLING_URL}/invoices/${id}`)</code>;</li>
+<li><code>reports</code>, a Python job that calls <code>httpx.get(f&quot;http://billing-service/invoices/{inv}&quot;)</code>, where <code>billing-service</code> is the compose service built from the first repository.</li>
+</ul>
+<p>A pull request in <code>billing-service</code> moves the route to <code>/v2/invoices/{invoice_id}</code>. Nothing in its own repository breaks, its tests pass, and a reviewer that reads only the diff has no reason to object. The Celmis review adds this finding on the changed route:</p>
+<pre><code class="language-text">Breaking change risk: GET /invoices/{} — 2 consumer(s)
+
+Contract change touches `route` GET /invoices/{} (route `GET /invoices/{}` changed:
+path /invoices/{} -&gt; /v2/invoices/{}). 2 consumer(s) detected across other repositories:
+
+  - `checkout-web` · `src/api/billing.ts:41` · http — GET /invoices/{}
+  - `reports` · `jobs/monthly.py:88` · http — GET /invoices/{}
+</code></pre>
+<p>Path parameters are recorded as <code>{}</code>, so <code>{invoice_id}</code>, <code>${id}</code> and <code>{inv}</code> all match the same segment.</p>
+<p>Both links are strong: <code>BILLING_URL</code> is named after the owning repository, and <code>billing-service</code> is the compose service built from it. Two strong consumers make the finding an error. With the merge gate on, the commit status reads <code>celmis/breaking-change failure</code>.</p>
+<p>Had a third repository called a relative <code>/invoices/${id}</code> with no host, it would be listed with <code>(weak)</code> after it and would not count towards the severity.</p>
+<p>No model produced any of this. The route, the two calls and the hosts were recorded when the repositories were indexed, and the review compared the old and the new route.</p>
 <h2 id="what-is-recorded-at-indexing-time"><a class="anchor" href="#what-is-recorded-at-indexing-time" aria-label="Link to this section"></a>What is recorded at indexing time</h2>
 <p>For every repository, indexing writes four kinds of fact next to the symbol graph. No model takes part.</p>
 <div class="tablewrap"><table>
@@ -137,6 +157,53 @@ celmis/breaking-change   success   No breaking change with consumers found
 <p>The status is still <strong>success</strong> in that case. A required check that stayed red on an old index would block every merge. Strong consumers still fail it. And when the check could not finish at all, no status is written, so a required check stays pending instead of showing a verdict nobody reached.</p>
 <p>Read a green status with a &quot;not checked&quot; description as a prompt to reindex, not as proof.</p>
 <p>Two smaller checks run beside it. The review flags values the change removes that other repositories still hardcode, and deploy files that point at the changed repository.</p>
+<h2 id="how-other-reviewers-do-it"><a class="anchor" href="#how-other-reviewers-do-it" aria-label="Link to this section"></a>How other reviewers do it</h2>
+<p>Several reviewers now check a pull request against other repositories. They differ in how they decide who the consumers are, and where they run. What follows is paraphrased from each vendor's own pages as read on 23 December 2026. Links are at the end.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>How consumers are found</th>
+<th>Where it runs</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Celmis</td>
+<td>Routes, HTTP calls, published packages and imports recorded at indexing time, without a model. Python, TypeScript and JavaScript, Go, Java</td>
+<td>Your machine, under Docker Compose</td>
+<td>Every plan, free for 5 people</td>
+</tr>
+<tr>
+<td>Qodo</td>
+<td>Relationships between repositories, discovered by Qodo or defined by your team</td>
+<td>Qodo's cloud. On-premises is an Enterprise option, and the cross-repo page does not say it is included there</td>
+<td>Cross-repo review is in beta. The pricing page lists its context engine on Pro Team and Enterprise</td>
+</tr>
+<tr>
+<td>Gitar, now part of Sonar</td>
+<td>A summary of each repository, used to shortlist the affected ones, then a read of the relevant files. Ties include routes, events, enum values, error codes, wire fields and database columns</td>
+<td>Gitar's cloud. Self-hosted code hosts are an Enterprise option</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>CodeRabbit</td>
+<td>Repositories you link by hand, or links inferred from imports, manifests and API usage on higher plans</td>
+<td>CodeRabbit's cloud. Self-hosting is for Enterprise customers</td>
+<td>Manual links on Essentials, automatic links on Team and above</td>
+</tr>
+<tr>
+<td>Impact Gate</td>
+<td>The OpenAPI 3 document at the base and head of the pull request, checked against consumer repositories you select</td>
+<td>Impact Gate's service, as a GitHub App</td>
+<td>No price published</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Where they are ahead of Celmis.</strong> Gitar's ties go beyond routes and imports to events, enum values and database columns, and Qodo's relationships cover services, data and pipelines. Both work on Azure DevOps, and CodeRabbit also on Bitbucket Data Center. Celmis records HTTP routes and packages only, in five languages, on GitHub, GitLab and Bitbucket Cloud. A change to a message schema or a database column is invisible to it.</p>
+<p><strong>Where Celmis differs.</strong> The consumers come from facts recorded before the pull request, not from a model reading files at review time, so the same pull request gets the same list every time, and a link is either proven by its host and path or marked weak. It runs on your own machine, so the other repositories never leave it. And the result can hold the merge through a commit status, <code>celmis/breaking-change</code>, which GitHub and Bitbucket can require.</p>
+<p>Try them on the same pull request. The difference shows up fastest on a change that removes a route two other services still call.</p>
 <h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
 <ul>
 <li>It does not follow every function call between repositories. The links are contracts: HTTP routes and packages. The documentation lists no other kind.</li>
@@ -152,10 +219,21 @@ celmis/breaking-change   success   No breaking change with consumers found
 <h3 id="why-is-the-status-green-when-repositories-were-not-checked"><a class="anchor" href="#why-is-the-status-green-when-repositories-were-not-checked" aria-label="Link to this section"></a>Why is the status green when repositories were not checked?</h3>
 <p>Because a required check that fails on a stale index would block every merge. The description says how many repositories were not checked, and strong consumers still turn it red.</p>
 <p>The review settings are described in the <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/REVIEW_SETTINGS.md#breaking-changes-across-repositories">review settings reference</a>, the wider review setup in <a href="/self-hosted-ai-code-review/">self-hosted AI code review</a>, and plans on the <a href="/pricing/">pricing page</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+<h2 id="sources"><a class="anchor" href="#sources" aria-label="Link to this section"></a>Sources</h2>
+<p>Read on 23 December 2026.</p>
+<ul>
+<li>Qodo cross-repo code review: https://docs.qodo.ai/governance/cross-repo-code-review.md</li>
+<li>Qodo pricing: https://www.qodo.ai/pricing/</li>
+<li>Gitar cross-repo analysis: https://www.sonarsource.com/products/gitar/features/cross-repo-analysis/</li>
+<li>Gitar plans: https://www.sonarsource.com/plans-and-pricing/gitar/</li>
+<li>CodeRabbit multi-repo analysis: https://docs.coderabbit.ai/knowledge-base/multi-repo-analysis.md</li>
+<li>CodeRabbit automatic repository linking: https://docs.coderabbit.ai/knowledge-base/automatic-repository-linking</li>
+<li>Impact Gate coverage and limits: https://impactgate.in/docs/coverage-and-limitations</li>
+</ul>
 
       <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
     </article>
-    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-is-recorded-at-indexing-time">What is recorded at indexing time</a></li><li><a class="lvl2" href="#what-counts-as-breaking">What counts as breaking</a></li><li><a class="lvl2" href="#strong-and-weak-links">Strong and weak links</a></li><li><a class="lvl2" href="#turn-on-the-merge-gate">Turn on the merge gate</a></li><li><a class="lvl2" href="#what-quotnot-checkedquot-means">What &amp;quot;not checked&amp;quot; means</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-the-breaking-change-check-use-a-language-model">Does the breaking-change check use a language model?</a></li><li><a class="lvl3" href="#can-it-block-a-merge-on-gitlab">Can it block a merge on GitLab?</a></li><li><a class="lvl3" href="#why-is-the-status-green-when-repositories-were-not-checked">Why is the status green when repositories were not checked?</a></li></ol></aside>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#an-example">An example</a></li><li><a class="lvl2" href="#what-is-recorded-at-indexing-time">What is recorded at indexing time</a></li><li><a class="lvl2" href="#what-counts-as-breaking">What counts as breaking</a></li><li><a class="lvl2" href="#strong-and-weak-links">Strong and weak links</a></li><li><a class="lvl2" href="#turn-on-the-merge-gate">Turn on the merge gate</a></li><li><a class="lvl2" href="#what-quotnot-checkedquot-means">What &amp;quot;not checked&amp;quot; means</a></li><li><a class="lvl2" href="#how-other-reviewers-do-it">How other reviewers do it</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-the-breaking-change-check-use-a-language-model">Does the breaking-change check use a language model?</a></li><li><a class="lvl3" href="#can-it-block-a-merge-on-gitlab">Can it block a merge on GitLab?</a></li><li><a class="lvl3" href="#why-is-the-status-green-when-repositories-were-not-checked">Why is the status green when repositories were not checked?</a></li><li><a class="lvl2" href="#sources">Sources</a></li></ol></aside>
   </div>
 </main>
 <footer>
