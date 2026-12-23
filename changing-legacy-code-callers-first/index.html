@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Change legacy code safely: start from the callers — Celmis</title>
+<meta name="description" content="Before editing old code: who calls it, what it exposes, which dependencies are vulnerable. Then give the agent the same index and let review check the other repositories.">
+<link rel="canonical" href="https://celmis.app/changing-legacy-code-callers-first/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Change legacy code safely: start from the callers — Celmis">
+<meta property="og:description" content="Before editing old code: who calls it, what it exposes, which dependencies are vulnerable. Then give the agent the same index and let review check the other repositories.">
+<meta property="og:url" content="https://celmis.app/changing-legacy-code-callers-first/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Change legacy code safely: start from the callers","description":"Before editing old code: who calls it, what it exposes, which dependencies are vulnerable. Then give the agent the same index and let review check the other repositories.","url":"https://celmis.app/changing-legacy-code-callers-first/","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Change legacy code safely: start from the callers</h1>
+    <p class="docsub">Before editing old code: who calls it, what it exposes, which dependencies are vulnerable. Then give the agent the same index and let review check the other repositories.</p>
+    <p class="docmeta"><span>2026-12-23</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>To change legacy code safely, start from three answers before anyone edits a line: who calls the code you are about to change, what it depends on, and which of those dependencies have known vulnerabilities. Celmis builds one symbol index over all of a team's repositories with tree-sitter, without a model, so each of those answers is a lookup with file and line. A coding agent gets the same index over MCP, and the pull-request review checks the change against the other repositories that consume it.</p>
+<p>Understanding an unfamiliar codebase is a different job, covered in <a href="/onboarding-legacy-codebase/">understand an undocumented legacy codebase</a>. This page is about the moment after that: you know roughly what the code does, and now it has to change.</p>
+<h2 id="before-the-change-callers-surface-owner"><a class="anchor" href="#before-the-change-callers-surface-owner" aria-label="Link to this section"></a>Before the change: callers, surface, owner</h2>
+<p>The index holds a graph of definitions, calls and imports for each repository. Twenty-four languages parse into it, 1C:Enterprise among them, plus Dockerfile, docker-compose, Helm, Kubernetes manifests, Terraform and CI workflows. Check what was read before you rely on it:</p>
+<pre><code class="language-bash">docker compose exec api analyzer graph-stats &lt;repo&gt;
+</code></pre>
+<p>Then ask the index rather than grepping. These are the MCP tools a person or an agent uses at this step:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>refs</code></td>
+<td>who calls a symbol, what it calls, who imports it</td>
+</tr>
+<tr>
+<td><code>get_api_surface</code></td>
+<td>the HTTP handlers a service actually exposes</td>
+</tr>
+<tr>
+<td><code>find_consumers</code></td>
+<td>which repositories of a project use a symbol by that name, including ones nobody cloned</td>
+</tr>
+<tr>
+<td><code>get_owner</code> · <code>list_deprecations</code></td>
+<td>who owns a file; what is on the way out and who still uses it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inside one repository <code>refs</code> reads the graph, so a caller it returns is a real call. Across repositories it matches the name in at most five sibling repositories, or 20 counting shared ones, and the answer says so. <code>find_consumers</code> matches names too. Treat both as a list of places to look, not as proof that a call reaches this definition.</p>
+<p><code>grep</code> is still there for literals: a config key, a log line, an error message.</p>
+<h2 id="before-the-change-dependencies"><a class="anchor" href="#before-the-change-dependencies" aria-label="Link to this section"></a>Before the change: dependencies</h2>
+<p>Legacy code usually comes with legacy dependencies. The dependency audit runs each ecosystem's own auditor and OSV, and no language model decides what is vulnerable. <code>get_dep_audit</code> returns the last audit and <code>list_dep_findings</code> its findings, worst first. <code>export_sbom</code> writes a CycloneDX 1.5 SBOM per repository with the known vulnerabilities in the same file. A scan that found nothing says it was performed, so &quot;checked and clean&quot; is never confused with &quot;not checked&quot;. The details are on the <a href="/self-hosted-sbom-dependency-audit/">SBOM and dependency audit page</a>.</p>
+<h2 id="during-the-change-give-the-agent-the-same-map"><a class="anchor" href="#during-the-change-give-the-agent-the-same-map" aria-label="Link to this section"></a>During the change: give the agent the same map</h2>
+<p>An agent editing old code is only as careful as the context it has. Connected over MCP, Claude Code, Cursor or Codex call <code>find</code>, <code>outline</code>, <code>read_symbol</code> and <code>refs</code> instead of reading whole files. A typical answer is 40 to 150 tokens, and on three real services the same requests cost about 85% fewer tokens than grepping and reading files. The setup for each client is on the pages for <a href="/claude-code-codebase-context-mcp/">Claude Code</a>, <a href="/cursor-codebase-context-mcp/">Cursor</a> and <a href="/codex-codebase-context-mcp/">Codex</a>.</p>
+<p>The useful instruction to the agent is short: list the callers first, then change the code, then show which callers you checked.</p>
+<h2 id="at-review-the-contract-check"><a class="anchor" href="#at-review-the-contract-check" aria-label="Link to this section"></a>At review: the contract check</h2>
+<p>A rewrite fails late when a consumer nobody remembered calls the old route. The pull-request review knows the contracts between repositories. At indexing time Celmis records which routes a service serves and which other repositories call them. In review it compares the old and the new definition and names each consumer in another repository with file and line. A route moved from <code>/invoices/{invoice_id}</code> to <code>/v2/invoices/{invoice_id}</code> becomes a finding that lists the frontend file and the batch job that still call the old path. An opt-in commit status, <code>celmis/breaking-change</code>, can hold the merge.</p>
+<p>The worked example, the severity rules and how other reviewers find consumers are on the <a href="/breaking-change-detection-across-repositories/">breaking-change detection page</a>.</p>
+<p>Two more things matter for old code at review. A changed file in a language without a parser is reported, not silently skipped. And a Jira task linked to the pull request can be checked against its acceptance criteria, as described in <a href="/jira-context-for-code-review/">Jira context for code review</a>.</p>
+<h2 id="rewriting-instead-of-changing"><a class="anchor" href="#rewriting-instead-of-changing" aria-label="Link to this section"></a>Rewriting instead of changing</h2>
+<p>For a rewrite, the same tools give the inventory the new service must cover. <code>get_api_surface</code> lists the handlers the old service exposes today, not the ones in its outdated specification. <code>refs</code> and <code>find_consumers</code> list who uses them. The breaking-change check on each pull request then tells you which consumers still point at the old contract. A plan built this way starts from a list of callers rather than from memory.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not prove calls between repositories outside review. In <code>refs</code>, <code>find_consumers</code> and questions, names are matched across repositories, and only <code>refs</code> labels its answer as a heuristic.</li>
+<li>It does not prove every route link. A consumer that calls a matching path without a host the index can tie to the owner is marked weak and does not count towards severity. A URL assembled at run time may not be found at all.</li>
+<li>It does not say why the old code is the way it is. The incident behind a strange retry was never in the code.</li>
+<li>It does not change code by itself. The agent you connect does the editing, in your checkout, under the scopes you grant it at sign-in.</li>
+<li>It does not include a model or a hosted edition. It runs under <code>docker compose</code> on one machine with your own provider key or a local model.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="does-it-work-on-a-language-nobody-writes-any-more"><a class="anchor" href="#does-it-work-on-a-language-nobody-writes-any-more" aria-label="Link to this section"></a>Does it work on a language nobody writes any more?</h3>
+<p>If the language is one of the 24 that parse, yes. <code>graph-stats</code> shows what was read. A changed file in a language without a parser is reported in review rather than skipped.</p>
+<h3 id="can-the-business-side-see-the-impact-too"><a class="anchor" href="#can-the-business-side-see-the-impact-too" aria-label="Link to this section"></a>Can the business side see the impact too?</h3>
+<p>Product owners and analysts can ask the same index in plain language with a read-only account. That is described in <a href="/ask-the-code-for-product-owners/">ask the code without reading it</a>.</p>
+<h3 id="what-does-it-cost"><a class="anchor" href="#what-does-it-cost" aria-label="Link to this section"></a>What does it cost?</h3>
+<p>Celmis is free for up to five people, and you pay your own model provider. Plans above that are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Installation takes three commands and is in the <a href="/docs/guide/#quick-start">guide</a>. For the search side, see <a href="/cross-repository-code-search/">cross-repository code search</a> and <a href="/code-intelligence-platform/">code intelligence platform</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#before-the-change-callers-surface-owner">Before the change: callers, surface, owner</a></li><li><a class="lvl2" href="#before-the-change-dependencies">Before the change: dependencies</a></li><li><a class="lvl2" href="#during-the-change-give-the-agent-the-same-map">During the change: give the agent the same map</a></li><li><a class="lvl2" href="#at-review-the-contract-check">At review: the contract check</a></li><li><a class="lvl2" href="#rewriting-instead-of-changing">Rewriting instead of changing</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-it-work-on-a-language-nobody-writes-any-more">Does it work on a language nobody writes any more?</a></li><li><a class="lvl3" href="#can-the-business-side-see-the-impact-too">Can the business side see the impact too?</a></li><li><a class="lvl3" href="#what-does-it-cost">What does it cost?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>

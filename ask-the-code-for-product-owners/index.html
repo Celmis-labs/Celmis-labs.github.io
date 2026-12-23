@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Let product owners and analysts ask the code how the system works — Celmis</title>
+<meta name="description" content="A read-only account for product owners and analysts: questions in their own language, answers that cite file and line and are checked, documents for a business reader.">
+<link rel="canonical" href="https://celmis.app/ask-the-code-for-product-owners/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Let product owners and analysts ask the code how the system works — Celmis">
+<meta property="og:description" content="A read-only account for product owners and analysts: questions in their own language, answers that cite file and line and are checked, documents for a business reader.">
+<meta property="og:url" content="https://celmis.app/ask-the-code-for-product-owners/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Let product owners and analysts ask the code how the system works","description":"A read-only account for product owners and analysts: questions in their own language, answers that cite file and line and are checked, documents for a business reader.","url":"https://celmis.app/ask-the-code-for-product-owners/","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Let product owners and analysts ask the code how the system works</h1>
+    <p class="docsub">A read-only account for product owners and analysts: questions in their own language, answers that cite file and line and are checked, documents for a business reader.</p>
+    <p class="docmeta"><span>2026-12-23</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>A product owner or business analyst can find out how the system behaves today without reading code or booking a developer: ask the question in plain language and read an answer that names the file and line it rests on. Celmis indexes a team's repositories on its own server, answers questions in the web chat, and checks every citation against the files before it shows a verdict. A <code>viewer</code> account reads and never writes, and its answers quote only code that person is allowed to see.</p>
+<h2 id="the-questions-this-is-for"><a class="anchor" href="#the-questions-this-is-for" aria-label="Link to this section"></a>The questions this is for</h2>
+<p>Most questions a product owner asks about a running system have an answer in the code, and nowhere else that is current:</p>
+<ul>
+<li>What happens to an order when the payment provider times out?</li>
+<li>Is the discount applied before or after tax?</li>
+<li>Which fields does the customer export actually include?</li>
+<li>Which services read the <code>subscription_status</code> value we want to rename?</li>
+<li>Was the migration that nobody has mentioned for three weeks merged?</li>
+</ul>
+<p>Today the route to each answer is a developer, interrupted. The answer arrives as a paragraph in chat and goes stale within a sprint. With coding agents writing more of the code, this gets worse rather than better. Building is faster, so deciding and clarifying become the slow part, and the business cannot clarify well without knowing what the system does now.</p>
+<h2 id="step-1-give-the-right-people-access"><a class="anchor" href="#step-1-give-the-right-people-access" aria-label="Link to this section"></a>Step 1: give the right people access</h2>
+<p>A workspace admin invites people under <strong>Invitations</strong> and picks a role. Roles, lowest to highest, are <code>viewer</code>, <code>member</code>, <code>editor</code>, <code>admin</code> and <code>owner</code>. A <code>viewer</code> can read and ask, and never writes. That is the role for a product owner, an analyst, a project manager or a contractor.</p>
+<p>Access follows the repositories. An answer quotes only code from repositories the asker may see, so giving the chat to someone outside the engineering team does not widen what they can read. Secret files such as <code>.env</code> and keys are never read into a question sent to the model.</p>
+<h2 id="step-2-ask-the-system-not-one-repository"><a class="anchor" href="#step-2-ask-the-system-not-one-repository" aria-label="Link to this section"></a>Step 2: ask the system, not one repository</h2>
+<p>A feature rarely lives in one repository. Group the repositories of one system into a project and ask the project. The answer streams as it is written and can quote code from every repository in the project.</p>
+<p>Ask in your own language. The answer is written in the language of the question, whatever language the code and its comments are in. Identifiers, file paths and log lines are kept exactly as they appear in the source.</p>
+<h2 id="step-3-check-the-one-line-that-matters"><a class="anchor" href="#step-3-check-the-one-line-that-matters" aria-label="Link to this section"></a>Step 3: check the one line that matters</h2>
+<p>A product owner does not need to read the code. But a claim about money, permissions or data should not rest on a model's word. Every claim in an answer carries a file and a line, and after the answer is written Celmis re-checks each citation against the files on disk. A citation that fails is marked with the reason: the file does not exist, the line is outside the file, or the quoted code does not occur in the file. The statuses are listed on the <a href="/onboarding-legacy-codebase/#the-citation-check">legacy codebase page</a>.</p>
+<p>So the working pattern is simple. Read the answer. If a decision depends on it, send the one cited line to a developer and ask &quot;is this right?&quot;. That takes a minute, where the original question took a meeting.</p>
+<h2 id="step-4-documents-for-a-business-reader"><a class="anchor" href="#step-4-documents-for-a-business-reader" aria-label="Link to this section"></a>Step 4: documents for a business reader</h2>
+<p>A chat answer is good for one question. For a whole area, Celmis generates documents from the code: module documents, integration guides, and feature documents written for a product manager or analyst, with fewer technical details and more about how the system behaves. Each document records the commit and the model that produced it, and how many lookups the writer made against the index. A document with zero lookups was not researched, and says so.</p>
+<p>Generated documents sit beside the cards the team writes itself. Only a person can mark a card <code>verified</code>. A card whose code changed after its source commit reads <code>needs-review</code>, so stale text is visible rather than silent. Why that matters more than the prose is argued in <a href="/writing/documentation-that-goes-stale-loudly/">documentation that goes stale loudly</a>.</p>
+<h2 id="when-the-question-is-about-a-change"><a class="anchor" href="#when-the-question-is-about-a-change" aria-label="Link to this section"></a>When the question is about a change</h2>
+<p>When a product owner asks &quot;what breaks if we rename this field?&quot;, the honest answer has two parts. A question in the chat finds code in other repositories by matching names. That is a heuristic, and the answer may miss a consumer that reaches the field by another name. The check that knows the contract between services runs on the pull request: <a href="/breaking-change-detection-across-repositories/">breaking-change detection</a> names each consumer in another repository with file and line before the change merges. Ask the chat to scope the work, and let the review confirm it.</p>
+<p>If the team links pull requests to Jira, the reviewer also reads the task and checks the change against its acceptance criteria. That is described in <a href="/jira-context-for-code-review/">Jira context for code review</a>.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not recover why a decision was made. The code shows what the system does. The meeting behind a business rule was never in the code.</li>
+<li>It does not replace the developer for a decision. It removes the interruption for finding out the current behaviour, and leaves the judgment where it was.</li>
+<li>It does not answer from a repository that is not indexed. If an answer cites nothing, check the Repositories page.</li>
+<li>It does not prove calls between repositories in questions. Across repositories, names are matched. Contract links are used in pull-request review.</li>
+<li>It does not include a model or a hosted edition. Celmis runs under <code>docker compose</code> on your own machine, with your own provider key or a local model.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="can-someone-who-does-not-code-really-use-it"><a class="anchor" href="#can-someone-who-does-not-code-really-use-it" aria-label="Link to this section"></a>Can someone who does not code really use it?</h3>
+<p>Yes. They type a question in the web chat in the language they work in and get an answer in the same language. The citations are there for checking, not for reading every time.</p>
+<h3 id="can-a-viewer-see-code-they-should-not"><a class="anchor" href="#can-a-viewer-see-code-they-should-not" aria-label="Link to this section"></a>Can a viewer see code they should not?</h3>
+<p>No. Answers quote only repositories the person has access to, and a <code>viewer</code> cannot change anything in the workspace.</p>
+<h3 id="what-does-it-cost"><a class="anchor" href="#what-does-it-cost" aria-label="Link to this section"></a>What does it cost?</h3>
+<p>Celmis is free for up to five people, and you pay your own model provider. Plans above that are on the <a href="/pricing/">pricing page</a>.</p>
+<p>Installation takes three commands and is in the <a href="/docs/guide/#quick-start">guide</a>. For the engineering side of the same index, see <a href="/onboarding-legacy-codebase/">understanding a legacy codebase</a>, <a href="/changing-legacy-code-callers-first/">changing legacy code</a> and <a href="/cross-repository-code-search/">cross-repository code search</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#the-questions-this-is-for">The questions this is for</a></li><li><a class="lvl2" href="#step-1-give-the-right-people-access">Step 1: give the right people access</a></li><li><a class="lvl2" href="#step-2-ask-the-system-not-one-repository">Step 2: ask the system, not one repository</a></li><li><a class="lvl2" href="#step-3-check-the-one-line-that-matters">Step 3: check the one line that matters</a></li><li><a class="lvl2" href="#step-4-documents-for-a-business-reader">Step 4: documents for a business reader</a></li><li><a class="lvl2" href="#when-the-question-is-about-a-change">When the question is about a change</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#can-someone-who-does-not-code-really-use-it">Can someone who does not code really use it?</a></li><li><a class="lvl3" href="#can-a-viewer-see-code-they-should-not">Can a viewer see code they should not?</a></li><li><a class="lvl3" href="#what-does-it-cost">What does it cost?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>
