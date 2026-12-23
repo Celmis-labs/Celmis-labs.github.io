@@ -79,7 +79,7 @@ It counts the symbols and edges in the graph, by kind. In a review, a changed fi
 - It has no cloud version. If you want a vendor to run it for you, Celmis is the wrong choice.
 - It does not keep a full cross-repository call graph. Links between repositories come from contracts: HTTP routes served and called, packages published and imported, for Python, TypeScript and JavaScript, Go and Java. Questions and the MCP reference lookup across repositories match names per repository, which is a heuristic. The page on [questions across repositories](/cross-repository-code-search/) explains the boundary.
 - It does not watch your services. Your monitoring does that, and Celmis starts from the alert it sends.
-- It opens pull requests and never merges them. It never deploys.
+- It opens pull requests, and a person merges them. The [Software Factory](/software-factory-issue-to-merged-pr/) merges on its own only at autonomy level L2, if you turn it on. It never deploys.
 - It does not claim regulatory compliance on anyone's behalf.
 - Its review is not the best on public benchmarks. It placed 17th of 50 on the Martian Code Review Bench offline set, measured before later review changes and not yet re-run.
 

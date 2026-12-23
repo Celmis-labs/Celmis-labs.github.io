@@ -27,7 +27,7 @@ Celmis indexes all of a team's repositories once into a symbol graph, built with
 
 In review, the index is used to look past the repository being changed. Celmis records the HTTP routes each repository serves and calls, and the packages it publishes and imports, for Python, TypeScript and JavaScript, Go and Java. When a pull request removes a route or changes its method or path, the review names the consumers in other repositories with file and line. This is built from those contracts. It is not a graph of every function call, and repositories without these facts are reported as not checked.
 
-The review is meant to be quiet. Findings below the repository's comment level never reach the pull request. A review approves only when the repository turns on `approve_when_clean`. Celmis opens pull requests and never merges them.
+The review is meant to be quiet. Findings below the repository's comment level never reach the pull request. A review approves only when the repository turns on `approve_when_clean`. Review and fixes never merge a pull request. Only the [Software Factory](/software-factory-issue-to-merged-pr/), at autonomy level L2 and if you turn it on, merges its own pull requests.
 
 Outbound calls go to the model provider you configure, to your forge, and to OSV and the package registries for the dependency audit. The model can be a local server such as Ollama, vLLM or llama.cpp. An install without internet access empties the list of allowed outbound hosts and opens the local network, so only servers inside it are reached.
 

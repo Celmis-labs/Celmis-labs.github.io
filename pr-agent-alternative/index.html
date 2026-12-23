@@ -141,7 +141,7 @@
 <li><strong>An <a href="/mcp/">MCP endpoint</a></strong> that lets Claude Code, Cursor or Codex read the same index.</li>
 <li><strong>Access control and an audit trail</strong> per repository.</li>
 </ul>
-<p>The reviewer also keeps memory between pull requests: <code>remember</code> rules, learning from findings a team dismisses, and incremental review of each push. A review approves only when the repository turns on <code>approve_when_clean</code>, and Celmis never merges.</p>
+<p>The reviewer also keeps memory between pull requests: <code>remember</code> rules, learning from findings a team dismisses, and incremental review of each push. A review approves only when the repository turns on <code>approve_when_clean</code>, and review never merges. Only the <a href="/software-factory-issue-to-merged-pr/">Software Factory</a>, at autonomy level L2 and if you turn it on, merges its own pull requests.</p>
 <h2 id="where-pr-agent-or-qodo-is-the-better-choice"><a class="anchor" href="#where-pr-agent-or-qodo-is-the-better-choice" aria-label="Link to this section"></a>Where PR-Agent or Qodo is the better choice</h2>
 <ul>
 <li><strong>You want review in CI with no server.</strong> PR-Agent as a GitHub Action is a workflow file and a model key. Nothing in Celmis is that light.</li>

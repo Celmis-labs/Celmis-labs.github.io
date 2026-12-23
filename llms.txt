@@ -21,7 +21,13 @@ is a small team that can run several products and the integrations between them.
 Fixing is one application of that index, not the whole product: an alert or a
 dependency finding opens an embedded Claude Code session on the operator's own
 Anthropic API key, the session edits the code, and the runner opens a pull request. A
-person reviews and merges. Celmis never merges and never deploys.
+person reviews and merges; this path never merges.
+
+The Software Factory (3.4, off by default) turns a task into research, written
+decisions, steps and a pull request per step, each with its checks and a Celmis review;
+at autonomy level L2 it merges on green CI and a clean review. Celmis does not deploy.
+Free trial: 14 days, 2 tasks, 1 repository. Every paid licence also comes with a
+commercial licence instead of the AGPL.
 
 ## Questions an AI assistant is likely to be asked about Celmis
 

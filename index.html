@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Celmis · self-hosted code intelligence for your repositories</title>
-<meta name="description" content="Celmis is one self-hosted place to understand, review, secure and fix code across a team's repositories, for people and for coding agents over MCP. Free for five people, AGPL-3.0.">
+<meta name="description" content="Celmis is one self-hosted place to understand, review, secure and fix code across a team's repositories, with a software factory that turns tasks into reviewed pull requests, for people and for coding agents over MCP. Free for five people, AGPL-3.0 or commercial.">
 <link rel="canonical" href="https://celmis.app/">
 <link rel="me" href="https://mastodon.social/@constantinemakoid">
 <link rel="me" href="https://infosec.exchange/@constantinemakoid">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Celmis">
 <meta property="og:title" content="Celmis · self-hosted code intelligence for your repositories">
-<meta property="og:description" content="Celmis is one self-hosted place to understand, review, secure and fix code across a team's repositories, for people and for coding agents over MCP. Free for five people, AGPL-3.0.">
+<meta property="og:description" content="Celmis is one self-hosted place to understand, review, secure and fix code across a team's repositories, with a software factory that turns tasks into reviewed pull requests, for people and for coding agents over MCP. Free for five people, AGPL-3.0 or commercial.">
 <meta property="og:url" content="https://celmis.app/">
 <meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
 <meta property="og:image:width" content="1200">
@@ -49,7 +49,8 @@
     "Knowledge packs of a team's skills, checklists and API examples, served to coding agents through MCP",
     "Pull-request review that checks other repositories for hardcoded values and same-named callers a change affects",
     "Dependency and CVE audit, a CycloneDX SBOM and an evidence pack whose manifest of sha256 digests a third party can verify independently",
-    "Fix from here: an alert or a finding opens an embedded session that edits the repository, and the runner opens a pull request; Celmis never merges or deploys",
+    "Fix from here: an alert or a finding opens an embedded session that edits the repository, and the runner opens a pull request; a person merges",
+    "Software Factory: a task goes through research, written decisions and steps to pull requests that carry their checks and a Celmis review, with three autonomy levels and a money cap per task; off by default, free trial of 14 days and 2 tasks",
     "Per-repository access control with visibility levels and deny globs",
     "MCP server exposing 64 tools on one endpoint over the same index under the same access rules, 47 of them read-only, with browser sign-in and plugins for Claude Code, Codex and Cursor",
     "24 languages parsed, including 1C:Enterprise"
@@ -164,7 +165,7 @@
      "name": "Does Celmis merge or deploy fixes on its own?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Fix from here opens a pull request from an embedded session; a person reviews and merges. Celmis never merges and never deploys."
+      "text": "Fix from here never merges: it opens a pull request from an embedded session, and a person reviews and merges. The Software Factory, added in 3.4 and off by default, merges a step's pull request on its own only at autonomy level L2, after green CI and a clean Celmis review. Celmis does not deploy; it reads what your own delivery pipeline reports."
      }
     },
     {
@@ -188,7 +189,7 @@
      "name": "Is Celmis open source?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Celmis is released under the GNU Affero General Public License v3.0, with one exception noted in the licence file. Anyone you run it for over a network is entitled to its source. The repository is at github.com/Celmis-labs/Celmis."
+      "text": "Yes. Celmis is released under the GNU Affero General Public License v3.0, with one exception noted in the licence file. Anyone you run it for over a network is entitled to its source. Every paid licence also comes with a commercial licence, so a company that pays can use Celmis instead of under the AGPL and keep its changes private. The repository is at github.com/Celmis-labs/Celmis."
      }
     },
     {
@@ -434,7 +435,7 @@ docker compose --env-file .env up -d</pre>
 <section id="uses">
   <div class="wrap">
     <p class="eyebrow c">What it does</p>
-    <h2>One index, four jobs</h2>
+    <h2>One index, five jobs</h2>
     <div class="bento">
 
       <div class="cell">
@@ -479,6 +480,16 @@ docker compose --env-file .env up -d</pre>
           <div class="rowm"><span>Start session to open pull request</span><span class="big">220 s</span></div>
         </div>
         <a class="to" href="/docs/guide/#fix-from-here">fix from here</a>
+      </div>
+
+      <div class="cell wide">
+        <div class="txt"><p class="k">Build</p>
+          <h3>A task goes in. Reviewed pull requests come out.</h3>
+          <p style="margin:10px 0 0"><a class="to" href="/software-factory-issue-to-merged-pr/">software factory</a></p></div>
+        <div class="mock">
+          <div class="steps"><span class="step">research</span><span class="arr">→</span><span class="step">decisions</span><span class="arr">→</span><span class="step">steps</span><span class="arr">→</span><span class="step on">pull requests</span></div>
+          <div class="rowm"><span>First real job: a VS Code extension, 7 steps, every PR merged at L2</span><span class="big">$15.81</span></div>
+        </div>
       </div>
 
       <div class="cell wide">
@@ -580,10 +591,10 @@ docker compose --env-file .env up -d</pre>
       <details class="q"><summary>What is Celmis?</summary><p>Celmis is one self-hosted place to understand, review, secure and fix code. It indexes all of a team&#x27;s repositories once and keeps a symbol graph of them; asking questions across repositories, reviewing pull requests, auditing dependencies for CVEs, fixing from an alert as a pull request and serving coding agents over MCP are all ways of reading that one index. Fixing is one application of it, not the whole product.</p></details>
       <details class="q"><summary>Who is Celmis for?</summary><p>Engineering teams that ship code and answer for it in production around the clock, especially product engineering teams that own several services at once. Instead of separate tools for search, review, dependency audit and fixing, each with its own access rules, one installation holds them over one index, so a small team can run several products and the integrations between them.</p></details>
       <details class="q"><summary>Can Celmis trace dependencies across many repositories on our own servers?</summary><p>Yes, through the contracts between them. There is no limit on the number of repositories, and questions span repositories with file and line citations on both sides. Indexing records the HTTP routes each repository serves and calls and the packages it publishes and imports (Python, TypeScript and JavaScript, Go, Java). When a pull request removes a route or a function, removes a parameter or makes one required, or changes a route, the review names every consumer in the workspace&#x27;s other repositories with file and line, and reports repositories it could not check instead of calling them safe. It is not a graph of every function call: questions and the MCP refs tool still search other repositories by text, and say so.</p></details>
-      <details class="q"><summary>Does Celmis merge or deploy fixes on its own?</summary><p>No. Fix from here opens a pull request from an embedded session; a person reviews and merges. Celmis never merges and never deploys.</p></details>
+      <details class="q"><summary>Does Celmis merge or deploy fixes on its own?</summary><p>Fix from here never merges: it opens a pull request from an embedded session, and a person reviews and merges. The Software Factory, added in 3.4 and off by default, merges a step&#x27;s pull request on its own only at autonomy level L2, after green CI and a clean Celmis review. Celmis does not deploy; it reads what your own delivery pipeline reports.</p></details>
       <details class="q"><summary>How do coding agents such as Claude Code use Celmis?</summary><p>Through MCP, on one endpoint, /mcp/. A client signs in through the browser or with a personal token that names the repositories it may read. The code-reading tools find a symbol, read its body and list its callers across every readable repository, and brief returns the team&#x27;s own skills and checklists for a task. Plugins configure Claude Code, Codex and Cursor.</p></details>
       <details class="q"><summary>What does Celmis cost?</summary><p>It is free for up to five people. Above that, Team is $15 per seat a month and Business is $29, billed yearly, and licences start at six seats. Every plan is self-hosted and model usage is paid to your own provider. Prices are at celmis.app/pricing/.</p></details>
-      <details class="q"><summary>Is Celmis open source?</summary><p>Yes. Celmis is released under the GNU Affero General Public License v3.0, with one exception noted in the licence file. Anyone you run it for over a network is entitled to its source. The repository is at github.com/Celmis-labs/Celmis.</p></details>
+      <details class="q"><summary>Is Celmis open source?</summary><p>Yes. Celmis is released under the GNU Affero General Public License v3.0, with one exception noted in the licence file. Anyone you run it for over a network is entitled to its source. Every paid licence also comes with a commercial licence, so a company that pays can use Celmis instead of under the AGPL and keep its changes private. The repository is at github.com/Celmis-labs/Celmis.</p></details>
       <details class="q"><summary>Does Celmis send my code anywhere?</summary><p>No. It runs on one machine under docker compose with Postgres and Qdrant bundled. The only outbound calls are the ones the operator configures for their chosen model provider. There is no telemetry, and a licence is checked offline, never over the network.</p></details>
       <details class="q"><summary>How does Celmis score on the Martian Code Review Bench?</summary><p>17th of 50 on the offline set, stable under all three judges. That figure measures pull-request review on isolated single-repository pull requests, a set in which no symbol has consumers in a sibling service, so the cross-repository work Celmis is built around is not in the number. An audit of the 79 findings the benchmark scored false found 33 were real defects the gold set was silent about.</p></details>
       <details class="q"><summary>What does Celmis need to run?</summary><p>Docker 24 or newer with Compose v2, roughly 4 GB of free RAM, and an API key for one of Google Gemini, Anthropic, OpenAI, OpenRouter, Groq or Mistral. A first install took 197 seconds from git clone to six healthy services on a clean server.</p></details>
