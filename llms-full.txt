@@ -258,6 +258,7 @@ Practical pages on self-hosted code review and code intelligence. Index: https:/
 - [Self-hosted AI code review: what to check before choosing](https://celmis.app/self-hosted-ai-code-review/): What self-hosted AI code review means, seven things to check before choosing a tool, and how Celmis runs it on one machine with your own model.
 - [Self-hosted AI code review with SSO (OIDC, Keycloak)](https://celmis.app/self-hosted-code-review-sso/): Single sign-on in self-hosted Celmis: OIDC with Keycloak or any provider, the settings, free for five people, the plan above that, and the honest limits.
 - [Self-hosted SBOM generation and dependency audit (CycloneDX)](https://celmis.app/self-hosted-sbom-dependency-audit/): Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.
+- [Software Factory: from an issue to a merged pull request on your own server](https://celmis.app/software-factory-issue-to-merged-pr/): How the Celmis Software Factory takes a task through written decisions, steps and pull requests, what its three autonomy levels let it do alone, and what it does not do yet.
 
 ---
 
