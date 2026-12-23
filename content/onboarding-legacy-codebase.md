@@ -90,7 +90,7 @@ Every claim carries a file and a line, and each citation is checked against the 
 
 ### Can non-engineers ask questions?
 
-Yes. The `viewer` role can read, and answers quote only code that person is allowed to see.
+Yes. The `viewer` role can read, and answers quote only code that person is allowed to see. How a product owner or analyst works with it is on [ask the code without reading it](/ask-the-code-for-product-owners/). For the next step, changing the code, see [start from the callers](/changing-legacy-code-callers-first/).
 
 ### What does it cost to try?
 

@@ -1,0 +1,8 @@
+{
+ "slug": "changing-legacy-code-callers-first",
+ "path": "changing-legacy-code-callers-first",
+ "title": "Change legacy code safely: start from the callers",
+ "blurb": "Before editing old code: who calls it, what it exposes, which dependencies are vulnerable. Then give the agent the same index and let review check the other repositories.",
+ "date": "2026-12-23",
+ "crumb": "Guides"
+}
