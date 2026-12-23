@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Factory: from an issue to a merged pull request on your own server — Celmis</title>
+<meta name="description" content="How the Celmis Software Factory takes a task through written decisions, steps and pull requests, what its three autonomy levels let it do alone, and what it does not do yet.">
+<link rel="canonical" href="https://celmis.app/software-factory-issue-to-merged-pr/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Software Factory: from an issue to a merged pull request on your own server — Celmis">
+<meta property="og:description" content="How the Celmis Software Factory takes a task through written decisions, steps and pull requests, what its three autonomy levels let it do alone, and what it does not do yet.">
+<meta property="og:url" content="https://celmis.app/software-factory-issue-to-merged-pr/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Software Factory: from an issue to a merged pull request on your own server","description":"How the Celmis Software Factory takes a task through written decisions, steps and pull requests, what its three autonomy levels let it do alone, and what it does not do yet.","url":"https://celmis.app/software-factory-issue-to-merged-pr/","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Guides</a></p>
+    <h1 class="docttl">Software Factory: from an issue to a merged pull request on your own server</h1>
+    <p class="docsub">How the Celmis Software Factory takes a task through written decisions, steps and pull requests, what its three autonomy levels let it do alone, and what it does not do yet.</p>
+    <p class="docmeta"><span>2026-12-24</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>The Celmis Software Factory, shipped in Celmis 3.4.0, takes a task, has a coding agent research and plan it, implements it in a sandbox and opens pull requests with the evidence and a Celmis review attached. How far it goes without a person is a setting. It runs on your own server, it needs a licence that grants it, and it is off by default.</p>
+<h2 id="from-task-to-merged-pull-request"><a class="anchor" href="#from-task-to-merged-pull-request" aria-label="Link to this section"></a>From task to merged pull request</h2>
+<p>You type a task into the factory, or connect a tracker so that an issue in GitHub, GitLab, Jira or Linear starts one. An ordinary task gets a plan, an implementation, checks and a pull request. A task marked complex goes further:</p>
+<ol>
+<li><strong>Research.</strong> One read-only run gathers context from your own Celmis index (symbols, callers, cross-repository edges, dependency audit, documents), then compares options with their trade-offs. The agent may ask you clarifying questions first.</li>
+<li><strong>Written decisions.</strong> The run drafts ADRs, short records of each architecture decision. At the lower autonomy levels a person accepts, edits or rejects them.</li>
+<li><strong>Steps.</strong> A second run splits the work into steps, each with its repositories and a <code>depends_on</code> list. Steps with no order between them run side by side. The last step is always documentation.</li>
+<li><strong>A pull request per step.</strong> A step starts once every step it depends on has merged. Each one is planned, implemented, checked and opened as its own pull request.</li>
+<li><strong>Checks and review.</strong> Checks come from the step's plan, from the steps already merged and from your policy. Celmis reviews the pull request, and your repository's CI runs as usual.</li>
+<li><strong>Merge.</strong> Who merges depends on the autonomy level.</li>
+</ol>
+<h2 id="three-autonomy-levels"><a class="anchor" href="#three-autonomy-levels" aria-label="Link to this section"></a>Three autonomy levels</h2>
+<p>The workspace owner or the superadmin sets the level. The default is <code>L0</code>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it does</th>
+<th>What a person does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>L0</code></td>
+<td>Stops at every gate</td>
+<td>Approves the decisions, the steps, the plans and the diffs, and merges</td>
+</tr>
+<tr>
+<td><code>L1</code></td>
+<td>Lets a diff whose checks pass go on by itself</td>
+<td>Approves an ordinary task's plan, decides a complex task's ADRs, and merges</td>
+</tr>
+<tr>
+<td><code>L2</code></td>
+<td>Designed to run on its own to a verified deploy, merging on green CI and a clean Celmis review</td>
+<td>Steps in when something holds the task</td>
+</tr>
+</tbody>
+</table></div>
+<p>At <code>L1</code> and <code>L2</code>, a pull request with failed CI, or with critical or error review findings, goes back to the agent for rework, up to the policy's attempt limit. Then it waits for you.</p>
+<p>At <code>L2</code> a merge needs green CI on the commit, a finished Celmis review with no critical and no error finding, a check that runs the code's tests (documentation-only changes excepted) and room in the budget. A pull request that does not qualify stays open, with the reason on the task.</p>
+<p>Before you choose <code>L2</code>, know that it does not ask anyone about protected paths or files that run in CI. Such changes are listed in the task's evidence, not held. The secrets check and the money limit still stop work. So do changes outside the plan's files, and an agent that reports its work as unfinished or unverified.</p>
+<h2 id="budgets"><a class="anchor" href="#budgets" aria-label="Link to this section"></a>Budgets</h2>
+<p>There are two money limits. Each run has its own budget, 5 USD by default. Each task has a cap equal to the run budget multiplied by a setting, five times by default. For a complex task the cap covers the task and all its steps together.</p>
+<p>A run that would pass the cap is not made, and the task waits for the owner to raise the limit. Retrying a step does not reset the spend.</p>
+<h2 id="where-runs-happen"><a class="anchor" href="#where-runs-happen" aria-label="Link to this section"></a>Where runs happen</h2>
+<p><strong>On the server.</strong> A server runner claims each run, and the agent works in a short-lived container of its own. The model is reached through the LiteLLM gateway with your workspace's own provider key, under a per-run key that carries the run's budget. The engine is Claude Code by default, or OpenCode. The runner holds no database address and no git token.</p>
+<p><strong>On a developer's machine.</strong> A separate companion application, not yet publicly available, registers a runner for that person, and &quot;Start on my machine&quot; sends the task's next clarify, plan and implementation runs there, on the developer's own subscription. Those runs do not count against the task's cap. The checks Celmis runs itself stay on the server, so a task with checks still needs a server runner. Isolation of local runs is not finished.</p>
+<h2 id="switching-it-on"><a class="anchor" href="#switching-it-on" aria-label="Link to this section"></a>Switching it on</h2>
+<p>Nothing runs until an operator sets <code>CELMIS_FACTORY_ENABLED=true</code>. You also need a licence that grants the factory and a per-person grant for everyone except the workspace owner and the superadmin. Server runs need the gateway, the factory containers, two images built on your host and a server runner. The order is in the <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/FACTORY.md">operator runbook</a>.</p>
+<h2 id="first-real-job"><a class="anchor" href="#first-real-job" aria-label="Link to this section"></a>First real job</h2>
+<p>We gave the factory one complex task: build a VS Code extension for Celmis factory tasks, in the repository of the companion app.</p>
+<ul>
+<li>7 steps and 10 ADRs.</li>
+<li>Each step had its own plan, implementation, checks and pull request.</li>
+<li>The autonomy level was <code>L2</code>. The factory merged every pull request after green CI and a clean Celmis review.</li>
+<li>API spend for the whole task was $15.81.</li>
+</ul>
+<p>People were still involved. They set the task, answered the agent's questions, approved changes to CI files and raised the money cap once. The released <code>L2</code> no longer asks for that CI approval.</p>
+<p>That repository has no continuous delivery, so this job did not exercise deployment, post-deploy checks or revert.</p>
+<h2 id="what-it-does-not-do-yet"><a class="anchor" href="#what-it-does-not-do-yet" aria-label="Link to this section"></a>What it does not do (yet)</h2>
+<ul>
+<li><strong>Deployment has not been shown working.</strong> By design Celmis does not deploy and holds no deploy credentials. It reads what your repository's own delivery pipeline reports for the merge commit. At <code>L2</code> a failed deploy is meant to open a draft revert pull request for a person to merge. The first job did not exercise any of this.</li>
+<li><strong>Local runs are not finished.</strong> Isolation is still in progress, and running on a personal subscription has not been shown as an everyday flow.</li>
+<li><strong>One run cannot be stopped by itself.</strong> You can switch off a workspace, revoke a runner or remove a person's access.</li>
+<li><strong>A budget is not exact to the cent.</strong> The gateway counts spend after each call, so one large call can go past a run's budget.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="is-it-on-after-i-update-to-340"><a class="anchor" href="#is-it-on-after-i-update-to-340" aria-label="Link to this section"></a>Is it on after I update to 3.4.0?</h3>
+<p>No. It stays off until you set <code>CELMIS_FACTORY_ENABLED=true</code>, and the licence and the grants still apply.</p>
+<h3 id="does-it-use-my-claude-subscription-on-the-server"><a class="anchor" href="#does-it-use-my-claude-subscription-on-the-server" aria-label="Link to this section"></a>Does it use my Claude subscription on the server?</h3>
+<p>No. Server runs use an API key or a local model. A subscription is used only on your own machine, in the vendor's own program signed in by you.</p>
+<h3 id="can-it-push-to-my-main-branch-without-asking"><a class="anchor" href="#can-it-push-to-my-main-branch-without-asking" aria-label="Link to this section"></a>Can it push to my main branch without asking?</h3>
+<p>Changes arrive as pull requests. At <code>L0</code> and <code>L1</code> a person merges. At <code>L2</code> the factory merges when the conditions above hold, so choose that level per workspace with care.</p>
+<p>Installation of Celmis itself is in the <a href="/docs/guide/#quick-start">guide</a>. For a licence that grants the factory, see <a href="/pricing/">how to buy</a>. More pages like this are under <a href="/guides/">guides</a>.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#from-task-to-merged-pull-request">From task to merged pull request</a></li><li><a class="lvl2" href="#three-autonomy-levels">Three autonomy levels</a></li><li><a class="lvl2" href="#budgets">Budgets</a></li><li><a class="lvl2" href="#where-runs-happen">Where runs happen</a></li><li><a class="lvl2" href="#switching-it-on">Switching it on</a></li><li><a class="lvl2" href="#first-real-job">First real job</a></li><li><a class="lvl2" href="#what-it-does-not-do-yet">What it does not do (yet)</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#is-it-on-after-i-update-to-340">Is it on after I update to 3.4.0?</a></li><li><a class="lvl3" href="#does-it-use-my-claude-subscription-on-the-server">Does it use my Claude subscription on the server?</a></li><li><a class="lvl3" href="#can-it-push-to-my-main-branch-without-asking">Can it push to my main branch without asking?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>
