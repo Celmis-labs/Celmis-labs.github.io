@@ -320,6 +320,8 @@ Single sign-on (OIDC) | 5 people | 5 people | everyone | everyone |
 Sharing a repository with another workspace | no | no | yes | yes |
 Help with deployment | no | no | yes | yes |
 Support | public issues | email, best effort | priority email, best effort | agreed with you |
+Software Factory
+The Software Factory (https://celmis.app/software-factory-issue-to-merged-pr/) is a separate module. Free trial: 14 days, up to 2 tasks and 1 repository; send the installation id shown on the Factory page and get a trial key bound to that installation, one trial per installation. After the trial, write to us for the module.
 What never depends on a licence
 The code stays on your machine.
 Every plan is the same self-hosted installation. There is no hosted edition.
