@@ -153,6 +153,12 @@ LITELLM_SALT_KEY=...
 # litellm-init service; you do NOT run createdb by hand.
 LITELLM_DB=litellm
 
+# Password of the proxy's own Postgres role, `litellm`, which owns that
+# database and nothing else (litellm-init creates it, and hands an existing
+# database to it). init-env.sh generates it; empty falls back to
+# POSTGRES_PASSWORD. The proxy never connects as POSTGRES_USER.
+LITELLM_DB_PASSWORD=...
+
 # Leave this one OUT on the first deploy — add it in step 2 below.
 # LITELLM_PROXY_URL=http://litellm:4000
 </code></pre>
@@ -328,10 +334,85 @@ calls <code>src/llm/gateway.py</code> makes (<code>/team/new</code>, <code>/team
 against that exact version. Before bumping the tag, re-run
 <code>tests/llm/test_gateway_contract.py</code> against the new version's request models
 and then <code>./scripts/verify_gateway.sh</code> on the box.</p>
+<hr />
+<h2 id="9-software-factory-server-runs-a-key-per-run-the-forwarder-the-proxys-own-role"><a class="anchor" href="#9-software-factory-server-runs-a-key-per-run-the-forwarder-the-proxys-own-role" aria-label="Link to this section"></a>9. Software Factory server runs: a key per run, the forwarder, the proxy's own role</h2>
+<p>A Software Factory run on the server never holds a provider key. When a server
+runner claims a run on an API key, the API makes, on this proxy, a deployment
+named <code>&lt;model&gt;--celmis-run-&lt;run id&gt;</code> holding the <strong>workspace's own</strong> stored key
+for its agent model (Settings → LLM; the operator's environment key is never
+used), and a virtual key <code>sk-celmis-run-…</code> that allows only that deployment,
+spends at most the run's budget, expires at the run's deadline and is aliased
+<code>celmis-run-&lt;run id&gt;</code> in the workspace's team. The key is deleted when the run
+ends. A workspace without its own key gets no run key: its server runs are
+cancelled with the reason (design §17.4 item 7).</p>
+<p>The workspace's agent model may be on any provider LiteLLM speaks to
+(Anthropic, OpenAI, Gemini, Mistral, Groq, Qwen through DashScope, Kimi through
+Moonshot, …), or on the workspace's <strong>own</strong> LiteLLM proxy: then the deployment
+is <code>litellm_proxy/&lt;model&gt;</code> at that proxy's address, checked again when the key
+is made, with the workspace's virtual key behind it. A self-hosted server
+(<code>openai_compatible</code>) is not used for server runs. Both server engines take
+every one of them: Claude Code (the default) speaks Anthropic Messages, which
+the proxy translates for every provider, and OpenCode speaks OpenAI chat
+completions.</p>
+<p>The engine reaches the proxy only through the model forwarder
+(<code>src/factory_forwarder/</code>, compose service <code>factory-forwarder</code>, profile
+<code>factory</code>): <code>POST /v1/messages</code>, <code>/v1/messages/count_tokens</code> and
+<code>/v1/chat/completions</code>, run keys only, routing and logging fields stripped,
+everything else 404. It refuses anything that would have the provider or the
+proxy fetch something for the agent (server tools, MCP, Gemini search tools,
+media by URL or file id, xAI and OpenRouter search fields), and the proxy
+itself fetches no image URL (<code>MAX_IMAGE_URL_DOWNLOAD_SIZE_MB=0</code>). Engines it
+does not serve (Codex, Gemini CLI, Antigravity) are refused on the server.
+The workspace's owner picks the engine on the Factory page: Claude Code or
+OpenCode on the agent model's API key (any provider LiteLLM speaks, or the
+workspace's own LiteLLM proxy), or OpenCode on a local model. An
+OpenAI-compatible agent profile (its base URL) becomes <code>openai/&lt;model&gt;</code> at that
+address: a public https server as it is, a private or plain-http one only when
+its host is in <code>CELMIS_FACTORY_MODEL_HOSTS</code> (never a link-local address); a
+local-model run needs such a profile, and its run and task pages carry the
+quality note.
+Run deployments a deletion missed are swept every ten minutes. It stands on one internal network in compose,
+<code>factory_llm_net</code>, where the proxy is its only neighbour; engine-host joins it
+to each run's own network, under the name <code>factory-forwarder</code>, for that run.</p>
+<p>To turn it on:</p>
+<ol>
+<li><code>COMPOSE_PROFILES=gateway,factory</code>.</li>
+<li><code>CELMIS_FACTORY_FORWARDER_URL=http://factory-forwarder:4100</code> (the address as
+the engine containers see it).</li>
+<li>The proxy signs in to Postgres as its own role, <code>litellm</code>, which
+<code>litellm-init</code> creates and which owns the proxy's database and nothing
+else; its password is <code>LITELLM_DB_PASSWORD</code>. Compose gives the api the
+proxy's own <code>DATABASE_URL</code> as <code>LITELLM_DATABASE_URL</code>, and server runs are
+refused while that URL names <code>POSTGRES_USER</code> or <code>postgres</code>, or has a
+password shorter than 16 characters or equal to <code>POSTGRES_PASSWORD</code>,
+because the proxy parses what their agents write and must not be able to
+sign in as the main role. Until <code>litellm-init</code> makes that role, the
+proxy signs in as the main role and server runs are refused with that
+reason.</li>
+<li><code>CELMIS_FACTORY_ENABLED=true</code> and a licence that grants <code>factory</code>.</li>
+<li>Build the engine image on the host, from this repository:
+<code>docker build -f Dockerfile.engine -t celmis-engine:local .</code> (or set
+<code>CELMIS_ENGINE_IMAGE</code> to your own build of it). Nothing builds or publishes
+it for you, and without it every run fails when its container is made.</li>
+<li><code>CELMIS_DOCKER_GID</code> = the group of the host's Docker socket,
+<code>stat -c %g /var/run/docker.sock</code>. engine-host is the only service with the
+socket; with the wrong group it exits, and the runner, which waits for it
+to be healthy, never starts.</li>
+<li><code>docker compose up -d api</code>, then make the server runner's token on the
+host (the runner mounts it and does not start without it):
+<code>docker compose exec -T api analyzer factory add-server-runner -w &lt;workspace&gt; &gt; secrets/factory-runner.token</code>,
+then <code>chmod 0400</code> and <code>chown 10010:10010</code> it (<code>.env.example</code>,
+<code>CELMIS_FACTORY_RUNNER_TOKEN_FILE</code>).</li>
+<li><code>docker compose up -d</code>.</li>
+</ol>
+<p>The calls this makes were checked against the pinned image on a stand: a custom
+<code>key</code> is kept, <code>key_alias</code> is unique, <code>/key/delete</code> takes <code>key_aliases</code>,
+<code>duration</code> sets the expiry, an exhausted budget answers 429 and another model
+403, and the proxy migrates and serves under its own role.</p>
 
       <div class="docnav"><a href="/docs/guide/">← Guide</a><a href="/docs/oracle-ci/">Free CI/CD on Oracle →</a></div>
     </article>
-    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#verifying-without-ssh">Verifying without SSH</a></li><li><a class="lvl2" href="#1-the-two-switches">1. The two switches</a></li><li><a class="lvl2" href="#2-variables-to-add-to-the-servers-env">2. Variables to add to the server&#x27;s .env</a></li><li><a class="lvl2" href="#3-turning-it-on-order-matters">3. Turning it on — order matters</a></li><li><a class="lvl2" href="#4-what-the-app-does-when-the-proxy-misbehaves">4. What the app does when the proxy misbehaves</a></li><li><a class="lvl2" href="#5-rolling-back">5. Rolling back</a></li><li><a class="lvl2" href="#6-the-one-irreversible-thing-litellm-salt-key">6. The one irreversible thing: LITELLM_SALT_KEY</a></li><li><a class="lvl2" href="#7-troubleshooting">7. Troubleshooting</a></li><li><a class="lvl2" href="#8-what-the-proxy-is-pinned-to">8. What the proxy is pinned to</a></li></ol></aside>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#verifying-without-ssh">Verifying without SSH</a></li><li><a class="lvl2" href="#1-the-two-switches">1. The two switches</a></li><li><a class="lvl2" href="#2-variables-to-add-to-the-servers-env">2. Variables to add to the server&#x27;s .env</a></li><li><a class="lvl2" href="#3-turning-it-on-order-matters">3. Turning it on — order matters</a></li><li><a class="lvl2" href="#4-what-the-app-does-when-the-proxy-misbehaves">4. What the app does when the proxy misbehaves</a></li><li><a class="lvl2" href="#5-rolling-back">5. Rolling back</a></li><li><a class="lvl2" href="#6-the-one-irreversible-thing-litellm-salt-key">6. The one irreversible thing: LITELLM_SALT_KEY</a></li><li><a class="lvl2" href="#7-troubleshooting">7. Troubleshooting</a></li><li><a class="lvl2" href="#8-what-the-proxy-is-pinned-to">8. What the proxy is pinned to</a></li><li><a class="lvl2" href="#9-software-factory-server-runs-a-key-per-run-the-forwarder-the-proxys-own-role">9. Software Factory server runs: a key per run, the forwarder, the proxy&#x27;s own role</a></li></ol></aside>
   </div>
 </main>
 <footer>

@@ -91,6 +91,16 @@
 <pre><code>0 2 * * * cd /path/to/celmis &amp;&amp; BACKUP_DIR=/mnt/backups/celmis ./scripts/backup.sh &gt;&gt; /var/log/celmis-backup.log 2&gt;&amp;1
 </code></pre>
 <p>Retention: <code>CELMIS_BACKUP_KEEP</code> (default 14 sets).</p>
+<p>The backup directory is made <code>0700</code> and every file in it <code>0600</code>. The data
+archive never holds <code>secrets/jwt.key</code> (it is made again on start), and holds
+<code>secrets/.master.key</code> only on an install that has no <code>CREDENTIAL_MASTER_KEY</code> in
+its environment, where that file is the only copy of the key; the script warns
+when it does. Keep <code>CREDENTIAL_MASTER_KEY</code> (in <code>.env</code>, backed up somewhere
+other than the backups) and the backups never carry the key to the stored
+tokens.</p>
+<p><code>restore.sh</code> refuses a data archive with anything but <code>data/</code> (or
+<code>workspace/data/</code>) in it, a link, or a path that climbs out, before it changes
+anything.</p>
 <h2 id="restore"><a class="anchor" href="#restore" aria-label="Link to this section"></a>Restore</h2>
 <pre><code>docker compose stop api web
 ./scripts/restore.sh backups/pg_&lt;STAMP&gt;.dump backups/data_&lt;STAMP&gt;.tar.gz

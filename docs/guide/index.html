@@ -70,7 +70,7 @@
 One machine. Your model, your network. The code never leaves the company.
 Free for up to five people; <a href="https://celmis.app/pricing/">published prices</a> above that.</p>
 <p><a href="https://celmis.app"><strong>Website</strong></a> · <a href="https://celmis.app/docs/">Documentation</a> · <a href="https://celmis.app/pricing/">Pricing</a> · <a href="#quick-start">Quick start</a> · <a href="#whats-new-in-v3">What's new</a> · <a href="#results">Results</a></p>
-<p><img src="https://img.shields.io/badge/licence-AGPLv3-0E5537" alt="licence" /> <img src="https://img.shields.io/github/v/release/Celmis-labs/Celmis?color=3DBE83" alt="release" /> <img src="https://img.shields.io/badge/MCP%20tools-64-C08A3E" alt="MCP tools" /> <img src="https://img.shields.io/badge/languages%20parsed-24-0E5537" alt="languages" /></p>
+<p><img src="https://img.shields.io/badge/licence-AGPLv3%20or%20commercial-0E5537" alt="licence" /> <img src="https://img.shields.io/github/v/release/Celmis-labs/Celmis?color=3DBE83" alt="release" /> <img src="https://img.shields.io/badge/MCP%20tools-64-C08A3E" alt="MCP tools" /> <img src="https://img.shields.io/badge/languages%20parsed-24-0E5537" alt="languages" /></p>
 <p><img src="/img/ask-the-code-cross-repo.png" alt="One question answered across two repositories, with citations in both" /></p>
 </div>
 <p>Celmis puts everything an engineering team needs to work with its code in one place.
@@ -85,7 +85,12 @@ over MCP, plus the team's own skills and checklists for the task at hand;</li>
 party can verify;</li>
 <li><strong>fix</strong> what an alert or a finding points at: an embedded Claude Code session on
 <em>your own</em> Claude account edits the code and the runner opens a pull request (220 seconds on
-one measured finding). A person reviews and merges; Celmis never merges or deploys.</li>
+one measured finding). A person reviews and merges;</li>
+<li><strong>build</strong> with the Software Factory (3.4): a task goes in, an agent researches it, writes
+the design decisions, splits it into steps and opens a pull request for each, with the
+checks and a Celmis review attached. You choose how far it goes alone: at <code>L0</code> a person
+approves every gate, at <code>L2</code> it merges on green CI and a clean review. Off by default;
+a free trial covers 14 days and 2 tasks.</li>
 </ul>
 <p>It is built for the team that ships the code and answers for it in production. Instead
 of a separate tool for each of those jobs, each with its own access rules and its own
@@ -130,7 +135,11 @@ so.</p>
 </tr>
 <tr>
 <td><strong>Fix from here</strong></td>
-<td>An alert or a dependency finding becomes an embedded session, then a branch, then a pull request. A human reviews and merges; Celmis never merges. <a href="#fix-from-here">Fix from here</a> · <a href="#alerts-and-fixing-from-a-phone">Alerts</a></td>
+<td>An alert or a dependency finding becomes an embedded session, then a branch, then a pull request. A human reviews and merges; this path never merges. <a href="#fix-from-here">Fix from here</a> · <a href="#alerts-and-fixing-from-a-phone">Alerts</a></td>
+</tr>
+<tr>
+<td><strong>Software Factory</strong></td>
+<td>A complex task becomes research, written decisions (ADRs), steps with dependencies and a pull request per step. Three autonomy levels and a money cap per task; it merged every step of its first real job, a VS Code extension, for $15.81. <a href="https://celmis.app/software-factory-issue-to-merged-pr/">Factory guide</a> · <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/FACTORY.md">Operator runbook</a></td>
 </tr>
 <tr>
 <td><strong>Access you can defend</strong></td>
@@ -149,12 +158,46 @@ Qdrant are bundled; about 4 GB of RAM. Details in <a href="#quick-start">Quick s
 <p><strong>Free for up to five people.</strong> The official build admits up to five people without a
 licence; a licence lifts that. Team is $15 per seat a month, Business is $29, both
 billed yearly, from six seats. Every plan is the same self-hosted installation, and the
-licence is an offline key.
+licence is an offline key. <strong>Every paid licence is also a
+<a href="https://github.com/Celmis-labs/Celmis/blob/main/COMMERCIAL-LICENSE.md">commercial licence</a></strong>: you use Celmis instead of under the AGPL
+and keep your changes private. The Software Factory has a free trial (14 days, 2 tasks,
+1 repository).
 <a href="https://celmis.app/pricing/">Pricing</a> ·
 <a href="https://celmis.app/compare/">how it compares</a> ·
 <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSING.md">what is licensed</a></p>
+<h2 id="before-updating-to-34"><a class="anchor" href="#before-updating-to-34" aria-label="Link to this section"></a>Before updating to 3.4</h2>
+<p>Most installations update as they always did. Check this list first; the
+<a href="https://github.com/Celmis-labs/Celmis/blob/main/CHANGELOG.md">changelog</a> has the detail of each item.</p>
+<ul>
+<li><strong>A model server on your own network</strong> (Ollama, vLLM, LM Studio) is used only if its
+host is in <code>LOCAL_LLM_ALLOWED_HOSTS</code>, or on a single-tenant install with
+<code>EGRESS_ALLOW_PRIVATE_NETWORK=1</code>.</li>
+<li><strong>Multi-tenant installs that pay every workspace's model calls from the keys in <code>.env</code></strong>
+set <code>LLM_HOUSE_ACCOUNT_FOR_EVERY_WORKSPACE=true</code>.</li>
+<li><strong>The LiteLLM gateway gets its own Postgres role.</strong> Run <code>./scripts/init-env.sh</code> to give
+it a password (<code>LITELLM_DB_PASSWORD</code>); until then it uses <code>POSTGRES_PASSWORD</code>.</li>
+<li><strong>The sandbox no longer reaches your private network.</strong> Tests that need a LAN host:
+<code>CELMIS_SANDBOX_REACHES_PRIVATE_NETWORK=1</code>. A resolver on a private address goes in
+<code>CELMIS_SANDBOX_DNS_RESOLVERS</code> before <code>scripts/deploy-on-server.sh</code>.</li>
+<li><strong>Releases come only from a <code>v*</code> tag</strong> through a GitHub environment named <code>release</code>;
+<code>CELMIS_VERIFY_IMAGES=1</code> makes the deploy script start only attested images.</li>
+<li><strong>Backups leave out <code>jwt.key</code></strong>, and <code>.master.key</code> when <code>CREDENTIAL_MASTER_KEY</code> is set:
+keep that variable outside the backups.</li>
+<li><strong>Reviews on the Claude Code engine never use a subscription token.</strong> Add an Anthropic
+API key to keep them on Claude Code; otherwise they run on the standard pipeline.</li>
+<li><strong>Software Factory is off unless <code>CELMIS_FACTORY_ENABLED=true</code>.</strong> Server runs need a
+server runner (<code>analyzer factory add-server-runner</code>) and LiteLLM's own password
+(<code>LITELLM_DB_PASSWORD</code>, above): while it is empty, server runs are refused. An optional
+second token in
+<code>CELMIS_RUNNER_CHECKS_TOKEN_FILE</code> gives verify runs their own slot. See
+<a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/FACTORY.md">docs/FACTORY.md</a>.</li>
+<li><strong>Review webhooks also subscribe to issue events.</strong> Installed hooks show as outdated
+until an admin repairs them from the repository's webhook settings; reviews keep working
+meanwhile.</li>
+</ul>
 <h2 id="whats-new-in-v3"><a class="anchor" href="#whats-new-in-v3" aria-label="Link to this section"></a>What's new in v3</h2>
 <ul>
+<li><strong>Software Factory (3.4).</strong> A task, or an issue from GitHub, GitLab, Jira or Linear, goes through research, ADRs and steps to pull requests that carry their checks and a Celmis review; autonomy <code>L0</code>–<code>L2</code> and a money cap per task. Off unless <code>CELMIS_FACTORY_ENABLED=true</code>. <a href="https://celmis.app/software-factory-issue-to-merged-pr/">Guide</a> · <a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/FACTORY.md">docs/FACTORY.md</a></li>
 <li><strong>Review that earns its comments.</strong> Findings below your comment level never reach the pull request; a review with nothing to say stays quiet, and approves the pull request only when the repository turns on <code>approve_when_clean</code>. Comments are the problem, the reason and the fix, in the repository's language (3.1).</li>
 <li><strong>A reviewer you can talk to.</strong> <code>@celmis</code> commands and questions in the thread, <code>remember</code> rules, learning from what the team dismisses, incremental review of each push, Jira acceptance criteria checked in the summary (2.3).</li>
 <li><strong>Knowledge packs.</strong> Versioned skills, API examples and checklists per workspace, readable in the app and by coding assistants through <code>brief</code> and <code>skills</code>; <code>celmis-pack</code> publishes them (3.0).</li>
@@ -1476,12 +1519,14 @@ whose name contains <code>.ee.</code>, is covered by <a href="https://github.com
 <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSING.md">LICENSING.md</a> states the boundary in full — <code>LICENSE</code> itself is
 the unmodified AGPL text, because a licence file with a preamble in front of
 it is not recognised as that licence.
-Three enterprise features live behind it today — single sign-on (OIDC /
-Keycloak), review analytics, and making a repository share (the rest of
-<a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/SHARING.md">sharing</a> is AGPL), in <code>src/ee/</code> and <code>web/ee/</code>, switched on by an
-offline licence key (see <a href="https://github.com/Celmis-labs/Celmis/blob/main/ee/README.md">ee/README.md</a>). The boundary was drawn
+Four enterprise features live behind it today — single sign-on (OIDC /
+Keycloak), review analytics, making a repository share (the rest of
+<a href="https://github.com/Celmis-labs/Celmis/blob/main/docs/SHARING.md">sharing</a> is AGPL) and the Software Factory, in <code>src/ee/</code> and
+<code>web/ee/</code>, switched on by an offline licence key (see <a href="https://github.com/Celmis-labs/Celmis/blob/main/ee/README.md">ee/README.md</a>). The boundary was drawn
 before the first tag because adding it afterwards means re-asking every
 contributor who has already sent work under an unqualified AGPL.</p>
+<p>Every paid licence also comes with the <a href="https://github.com/Celmis-labs/Celmis/blob/main/COMMERCIAL-LICENSE.md">Celmis Commercial Licence</a>,
+so a company that pays can use the whole of Celmis instead of under the AGPL.</p>
 <p>Everything else shipped here is AGPL, including the parts that look commercial: the
 audit console, usage and spend, compliance checks, installation metrics.
 Security controls are never enterprise-only — the audit <em>log</em> is written under
@@ -1490,7 +1535,7 @@ code goes.</p>
 
       <div class="docnav"><a href="/docs/">← All documentation</a><a href="/docs/litellm/">LiteLLM gateway →</a></div>
     </article>
-    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-it-does">What it does</a></li><li><a class="lvl2" href="#install">Install</a></li><li><a class="lvl2" href="#whats-new-in-v3">What&#x27;s new in v3</a></li><li><a class="lvl2" href="#logs-and-where-the-line-falls">Logs, and where the line falls</a></li><li><a class="lvl2" href="#what-that-buys-you-that-a-diff-only-tool-cannot">What that buys you that a diff-only tool cannot</a></li><li><a class="lvl2" href="#nine-things-people-do-with-it">Nine things people do with it</a></li><li><a class="lvl2" href="#three-numbers">Three numbers</a></li><li><a class="lvl2" href="#quick-start">Quick start</a></li><li><a class="lvl3" href="#what-you-need">What you need</a></li><li><a class="lvl3" href="#start-it">Start it</a></li><li><a class="lvl3" href="#stop">Stop</a></li><li><a class="lvl2" href="#first-user-and-admin">First user and admin</a></li><li><a class="lvl3" href="#workspace-roles">Workspace roles</a></li><li><a class="lvl3" href="#getting-in-invites-and-access-requests">Getting in: invites and access requests</a></li><li><a class="lvl2" href="#connect-a-repository">Connect a repository</a></li><li><a class="lvl2" href="#ask-the-code">Ask the code</a></li><li><a class="lvl2" href="#pull-request-review">Pull-request review</a></li><li><a class="lvl3" href="#talking-to-the-reviewer-and-what-it-learns">Talking to the reviewer, and what it learns</a></li><li><a class="lvl2" href="#dependencies-sbom-and-the-evidence-pack">Dependencies, SBOM and the evidence pack</a></li><li><a class="lvl2" href="#fix-from-here">Fix from here</a></li><li><a class="lvl3" href="#it-runs-on-your-own-claude-account-on-your-machine">It runs on your own Claude account, on your machine</a></li><li><a class="lvl3" href="#what-the-runner-allows-and-what-it-does-not">What the runner allows, and what it does not</a></li><li><a class="lvl2" href="#alerts-and-fixing-from-a-phone">Alerts, and fixing from a phone</a></li><li><a class="lvl2" href="#ask-for-work-across-repositories">Ask for work across repositories</a></li><li><a class="lvl2" href="#who-can-see-what">Who can see what</a></li><li><a class="lvl2" href="#languages-and-formats">Languages and formats</a></li><li><a class="lvl2" href="#deterministic-checks-no-model-no-false-positives">Deterministic checks — no model, no false positives</a></li><li><a class="lvl2" href="#connect-claude-code-and-other-mcp-clients">Connect Claude Code and other MCP clients</a></li><li><a class="lvl3" href="#what-an-agent-can-ask">What an agent can ask</a></li><li><a class="lvl3" href="#what-the-agent-can-ask-for">What the agent can ask for</a></li><li><a class="lvl2" href="#results">Results</a></li><li><a class="lvl2" href="#audit-of-the-false-positives">Audit of the false positives</a></li><li><a class="lvl2" href="#test-repositories">Test repositories</a></li><li><a class="lvl2" href="#configuration">Configuration</a></li><li><a class="lvl2" href="#operations">Operations</a></li><li><a class="lvl2" href="#local-development">Local development</a></li><li><a class="lvl2" href="#cli-reference">CLI reference</a></li><li><a class="lvl2" href="#architecture">Architecture</a></li><li><a class="lvl2" href="#troubleshooting">Troubleshooting</a></li><li><a class="lvl2" href="#project-layout">Project layout</a></li><li><a class="lvl2" href="#provenance-and-rights">Provenance and rights</a></li></ol></aside>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#what-it-does">What it does</a></li><li><a class="lvl2" href="#install">Install</a></li><li><a class="lvl2" href="#before-updating-to-34">Before updating to 3.4</a></li><li><a class="lvl2" href="#whats-new-in-v3">What&#x27;s new in v3</a></li><li><a class="lvl2" href="#logs-and-where-the-line-falls">Logs, and where the line falls</a></li><li><a class="lvl2" href="#what-that-buys-you-that-a-diff-only-tool-cannot">What that buys you that a diff-only tool cannot</a></li><li><a class="lvl2" href="#nine-things-people-do-with-it">Nine things people do with it</a></li><li><a class="lvl2" href="#three-numbers">Three numbers</a></li><li><a class="lvl2" href="#quick-start">Quick start</a></li><li><a class="lvl3" href="#what-you-need">What you need</a></li><li><a class="lvl3" href="#start-it">Start it</a></li><li><a class="lvl3" href="#stop">Stop</a></li><li><a class="lvl2" href="#first-user-and-admin">First user and admin</a></li><li><a class="lvl3" href="#workspace-roles">Workspace roles</a></li><li><a class="lvl3" href="#getting-in-invites-and-access-requests">Getting in: invites and access requests</a></li><li><a class="lvl2" href="#connect-a-repository">Connect a repository</a></li><li><a class="lvl2" href="#ask-the-code">Ask the code</a></li><li><a class="lvl2" href="#pull-request-review">Pull-request review</a></li><li><a class="lvl3" href="#talking-to-the-reviewer-and-what-it-learns">Talking to the reviewer, and what it learns</a></li><li><a class="lvl2" href="#dependencies-sbom-and-the-evidence-pack">Dependencies, SBOM and the evidence pack</a></li><li><a class="lvl2" href="#fix-from-here">Fix from here</a></li><li><a class="lvl3" href="#it-runs-on-your-own-claude-account-on-your-machine">It runs on your own Claude account, on your machine</a></li><li><a class="lvl3" href="#what-the-runner-allows-and-what-it-does-not">What the runner allows, and what it does not</a></li><li><a class="lvl2" href="#alerts-and-fixing-from-a-phone">Alerts, and fixing from a phone</a></li><li><a class="lvl2" href="#ask-for-work-across-repositories">Ask for work across repositories</a></li><li><a class="lvl2" href="#who-can-see-what">Who can see what</a></li><li><a class="lvl2" href="#languages-and-formats">Languages and formats</a></li><li><a class="lvl2" href="#deterministic-checks-no-model-no-false-positives">Deterministic checks — no model, no false positives</a></li><li><a class="lvl2" href="#connect-claude-code-and-other-mcp-clients">Connect Claude Code and other MCP clients</a></li><li><a class="lvl3" href="#what-an-agent-can-ask">What an agent can ask</a></li><li><a class="lvl3" href="#what-the-agent-can-ask-for">What the agent can ask for</a></li><li><a class="lvl2" href="#results">Results</a></li><li><a class="lvl2" href="#audit-of-the-false-positives">Audit of the false positives</a></li><li><a class="lvl2" href="#test-repositories">Test repositories</a></li><li><a class="lvl2" href="#configuration">Configuration</a></li><li><a class="lvl2" href="#operations">Operations</a></li><li><a class="lvl2" href="#local-development">Local development</a></li><li><a class="lvl2" href="#cli-reference">CLI reference</a></li><li><a class="lvl2" href="#architecture">Architecture</a></li><li><a class="lvl2" href="#troubleshooting">Troubleshooting</a></li><li><a class="lvl2" href="#project-layout">Project layout</a></li><li><a class="lvl2" href="#provenance-and-rights">Provenance and rights</a></li></ol></aside>
   </div>
 </main>
 <footer>
