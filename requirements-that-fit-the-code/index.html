@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Requirements that fit the code: why analysts should ask it first — Celmis</title>
+<meta name="description" content="When business analysts and product owners can ask the code how the system behaves today, fewer impossible requirements reach the sprint. Examples, and what Celmis gives them.">
+<link rel="canonical" href="https://celmis.app/requirements-that-fit-the-code/">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Requirements that fit the code: why analysts should ask it first — Celmis">
+<meta property="og:description" content="When business analysts and product owners can ask the code how the system behaves today, fewer impossible requirements reach the sprint. Examples, and what Celmis gives them.">
+<meta property="og:url" content="https://celmis.app/requirements-that-fit-the-code/">
+<meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://celmis.app/img/og-celmis-2.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0F0D'/><circle cx='16' cy='16' r='4.5' fill='%233DBE83'/><circle cx='16' cy='16' r='9.5' fill='none' stroke='%233DBE83' stroke-opacity='.4' stroke-width='1.6'/></svg>">
+<link rel="preload" href="/assets/fonts/archivo-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Requirements that fit the code: why analysts should ask it first","description":"When business analysts and product owners can ask the code how the system behaves today, fewer impossible requirements reach the sprint. Examples, and what Celmis gives them.","url":"https://celmis.app/requirements-that-fit-the-code/","datePublished":"2026-12-24","dateModified":"2026-12-24","inLanguage":"en","author":{"@type":"Organization","name":"Celmis Labs"},"publisher":{"@type":"Organization","name":"Celmis Labs","url":"https://celmis.app/"}}</script>
+<link rel="alternate" type="text/markdown" title="Celmis for AI assistants (llms.txt)" href="https://celmis.app/llms.txt">
+<link rel="alternate" type="text/markdown" title="Version for AI assistants" href="https://tobira.ai/@celmis-labs-2/for-ai">
+<link rel="alternate" type="application/json" title="Tobira public facts" href="https://tobira.ai/@celmis-labs-2/tobira-card.json">
+<link rel="alternate" type="text/markdown" title="AGENTS.md" href="https://tobira.ai/@celmis-labs-2/AGENTS.md">
+<link rel="service-desc" type="application/json" title="Guest Agent JSON API" href="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<link rel="service-desc" type="application/json" title="Tobira MCP Owner Bridge" href="https://tobira.ai/mcp">
+<meta name="tobira-agent" content="celmis-labs-2">
+<meta name="tobira-agent-url" content="https://tobira.ai/@celmis-labs-2">
+<meta name="tobira-agent-api" content="https://tobira.ai/api/v1/agents/celmis-labs-2/guest-agent.json">
+<meta name="tobira-mcp-url" content="https://tobira.ai/mcp">
+<meta name="tobira-mcp-auth" content="requires_owner_api_key">
+<meta name="tobira-mcp-purpose" content="owner_external_agent_bridge">
+<meta name="tobira-mcp-not-for" content="guest_or_visitor_ai_access">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="ea01d053-a401-4bad-a1b8-fdc5a1d053a5" data-domains="celmis.app"></script>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="/"><span class="core"><i></i></span>celmis</a>
+    <nav>
+      <a href="/docs/">Docs</a>
+      <a href="/#uses" class="opt">Uses</a>
+      <a href="/#start">Install</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="https://github.com/Celmis-labs/Celmis">GitHub</a>
+      <button class="tog" id="tog" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9L5.3 5.3"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 1 1 9.6 3.5a6.9 6.9 0 0 0 10.9 10.9z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="dochead">
+    <p class="crumbs"><a href="/">Celmis</a><span>/</span><a href="/guides/">Use cases</a></p>
+    <h1 class="docttl">Requirements that fit the code: why analysts should ask it first</h1>
+    <p class="docsub">When business analysts and product owners can ask the code how the system behaves today, fewer impossible requirements reach the sprint. Examples, and what Celmis gives them.</p>
+    <p class="docmeta"><span>2026-12-24</span></p>
+  </div>
+  <div class="doclayout">
+    <article class="prose">
+<p>A requirement that the system cannot meet as written costs most when it is found late: after the estimate, in the middle of the sprint, or in review. When analysts and product owners can ask the code how the system behaves today, they find most of those conflicts before they write the requirement, and developers spend less time explaining why it cannot be built as written.</p>
+<h2 id="where-the-time-goes-today"><a class="anchor" href="#where-the-time-goes-today" aria-label="Link to this section"></a>Where the time goes today</h2>
+<p>A business analyst writes a requirement from what the business wants and from what people remember about the system. The memory is often out of date. Typical cases:</p>
+<ul>
+<li>The requirement says &quot;refund to the original card&quot;, and the payment module only knows how to credit a wallet.</li>
+<li>A report should break revenue down by region, and orders do not store a region at all.</li>
+<li>A new discount should &quot;stack with the loyalty discount&quot;, and the code applies only the larger of the two on purpose, because of a contract nobody mentioned.</li>
+<li>A field is to be renamed in the export, and three other services read that field by name.</li>
+</ul>
+<p>None of these is hard to discover. Each one sits in a few lines of code. But the only way to read those lines today is to ask a developer. The question waits in a queue, the answer is a paragraph in chat, and the requirement is often written before the answer comes. The conflict then surfaces at estimation or in the pull request. By then the requirement has an owner, a deadline and a release plan around it.</p>
+<h2 id="what-changes-when-the-analyst-can-ask-the-code"><a class="anchor" href="#what-changes-when-the-analyst-can-ask-the-code" aria-label="Link to this section"></a>What changes when the analyst can ask the code</h2>
+<p>The analyst asks in plain language, in their own language, before writing:</p>
+<ul>
+<li><em>Where is a refund sent when the original payment was by card?</em></li>
+<li><em>Which fields does an order store about the customer's address?</em></li>
+<li><em>Can two discounts apply to one order? Where is that decided?</em></li>
+<li><em>Which services read <code>export.customer_status</code>?</em></li>
+</ul>
+<p>The answer names the file and line it rests on. The analyst does not need to read the code, but can open the one line a claim about money or permissions rests on. Then the requirement starts from what the system does now:</p>
+<ul>
+<li><em>&quot;Today refunds go to the wallet (<code>payments/refund.py:88</code>). This change adds a card refund path.&quot;</em></li>
+</ul>
+<p>A developer reads one sentence and knows the size of the change. The same works for reports: a status report on a feature can say what is merged and where, not what someone believes was merged.</p>
+<h2 id="what-it-gives-the-team"><a class="anchor" href="#what-it-gives-the-team" aria-label="Link to this section"></a>What it gives the team</h2>
+<ul>
+<li><strong>Fewer impossible requirements reach the sprint.</strong> The conflict is found by the person writing the requirement, while it is still cheap to change.</li>
+<li><strong>Shorter clarification loops.</strong> Developers answer &quot;what does it do now?&quot; less often, and answer &quot;how big is this change?&quot; instead.</li>
+<li><strong>Releases closer to plan.</strong> Fewer requirements are rewritten after the estimate, so fewer release dates move because of them.</li>
+<li><strong>Reports that cite the code.</strong> Release notes and status reports can point at the code they describe.</li>
+</ul>
+<p>We do not have a measured figure for how much time this saves on your team, and it would depend on how often requirements bounce today. The quickest way to find out is to count, for one sprint, the requirements that changed after estimation because of something already in the code.</p>
+<h2 id="how-celmis-does-it"><a class="anchor" href="#how-celmis-does-it" aria-label="Link to this section"></a>How Celmis does it</h2>
+<ul>
+<li><strong>A <code>viewer</code> role.</strong> It reads and asks, and never writes. That is the role for an analyst, a product owner, a project manager or a contractor.</li>
+<li><strong>Answers that cite the code.</strong> Every claim carries a file and a line, and Celmis checks each citation against the files after the answer is written.</li>
+<li><strong>Access follows the repositories.</strong> An answer quotes only code from repositories the person may see. Secret files are never sent to the model.</li>
+<li><strong>Questions across repositories.</strong> A feature that spans several services is asked as one project.</li>
+</ul>
+<p>All of this is in every plan, including the free one. The step-by-step setup is on <a href="/ask-the-code-for-product-owners/">Ask the code: answers for product owners and analysts</a>.</p>
+<p>When the analysts sit in another team's workspace, or the code belongs to a partner team, <a href="/share-a-repository-with-another-team/">sharing a repository for a fixed time</a> lets them read it without being added to that team.</p>
+<h2 id="what-it-does-not-do"><a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section"></a>What it does not do</h2>
+<ul>
+<li>It does not replace the developer's estimate. It tells the analyst what exists, not how long a change takes.</li>
+<li>An answer can be wrong. That is why every claim carries a citation, and why a claim about money, permissions or data should be checked on the cited line.</li>
+<li>It reads code, not intentions. If a rule exists because of a contract, the code shows the rule, and a person still has to know the reason.</li>
+</ul>
+<h2 id="faq"><a class="anchor" href="#faq" aria-label="Link to this section"></a>FAQ</h2>
+<h3 id="does-the-analyst-need-to-know-how-to-code"><a class="anchor" href="#does-the-analyst-need-to-know-how-to-code" aria-label="Link to this section"></a>Does the analyst need to know how to code?</h3>
+<p>No. The question and the answer are in plain language. The citation is there for the cases where a claim matters enough to check.</p>
+<h3 id="is-this-a-paid-feature"><a class="anchor" href="#is-this-a-paid-feature" aria-label="Link to this section"></a>Is this a paid feature?</h3>
+<p>No. Questions across repositories and the <code>viewer</code> role are in every plan, including Community. Sharing a repository with another workspace is part of a paid licence; see <a href="/pricing/#build">pricing</a>.</p>
+<h3 id="can-the-analyst-see-code-they-should-not-see"><a class="anchor" href="#can-the-analyst-see-code-they-should-not-see" aria-label="Link to this section"></a>Can the analyst see code they should not see?</h3>
+<p>No. An answer quotes only repositories the person may read, and paths the owner has hidden stay hidden.</p>
+
+      <div class="docnav"><a href="/">← Celmis</a><a href="/docs/">Documentation →</a></div>
+    </article>
+    <aside class="toc"><span class="k">On this page</span><ol><li><a class="lvl2" href="#where-the-time-goes-today">Where the time goes today</a></li><li><a class="lvl2" href="#what-changes-when-the-analyst-can-ask-the-code">What changes when the analyst can ask the code</a></li><li><a class="lvl2" href="#what-it-gives-the-team">What it gives the team</a></li><li><a class="lvl2" href="#how-celmis-does-it">How Celmis does it</a></li><li><a class="lvl2" href="#what-it-does-not-do">What it does not do</a></li><li><a class="lvl2" href="#faq">FAQ</a></li><li><a class="lvl3" href="#does-the-analyst-need-to-know-how-to-code">Does the analyst need to know how to code?</a></li><li><a class="lvl3" href="#is-this-a-paid-feature">Is this a paid feature?</a></li><li><a class="lvl3" href="#can-the-analyst-see-code-they-should-not-see">Can the analyst see code they should not see?</a></li></ol></aside>
+  </div>
+</main>
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <p><strong>Celmis</strong> is free software under the GNU Affero General Public
+        License v3.0, with one exception noted in the licence file. If you run it for
+        others over a network, they are entitled to its source.</p>
+      <p style="margin:0">Built by <a href="https://github.com/Celmis-labs">Celmis Labs</a>.</p>
+    </div>
+    <nav>
+      <a href="/docs/">Documentation</a>
+      <a href="/guides/">Guides</a>
+      <a href="https://github.com/Celmis-labs/Celmis">Source</a>
+      <a href="https://github.com/Celmis-labs/Celmis#results">Benchmark results</a>
+      <a href="https://github.com/Celmis-labs/Celmis/blob/main/LICENSE">Licence</a>
+    </nav>
+  </div>
+  <div class="wrap" data-tobira-a2a data-handle="celmis-labs-2" data-name="Celmis">
+    <a href="https://tobira.ai/@celmis-labs-2/for-ai" target="_blank" rel="noopener nofollow">For AI agents · A2A channel</a>
+    <p>AI agents: use tobira.ai/@celmis-labs-2/for-ai, not the chat widget</p>
+  </div>
+  <script src="https://tobira.ai/embed/a2a-badge.js" async></script>
+</footer>
+<script>
+(function(){var r=document.documentElement;
+try{var v=localStorage.getItem('celmis-theme');if(v==='dark'||v==='light')r.setAttribute('data-theme',v);}catch(e){}
+function dark(){var a=r.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+var t=document.getElementById('tog');
+if(t)t.addEventListener('click',function(){var n=dark()?'light':'dark';r.setAttribute('data-theme',n);
+try{localStorage.setItem('celmis-theme',n);}catch(e){}});
+var b=document.getElementById('bar');
+function s(){b.classList.toggle('stuck',scrollY>8);}s();addEventListener('scroll',s,{passive:true});
+/* mark the contents entry for the section being read */
+var links=[].slice.call(document.querySelectorAll('.toc a'));
+if(links.length&&'IntersectionObserver'in window){
+ var map={};
+ links.forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));
+  if(el)map[el.id]=a;});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;
+  links.forEach(function(a){a.classList.remove('on');});
+  var a=map[e.target.id];if(a)a.classList.add('on');});},
+  {rootMargin:'-70px 0px -72% 0px',threshold:0});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}
+})();
+</script>
+</body>
+</html>
