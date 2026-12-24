@@ -71,7 +71,9 @@ commercial licence instead of the AGPL.
   Team is $15 per seat a month (6 to 50 seats, adds review
   analytics), Business is $29 per seat a month (6 to 200 seats, adds single sign-on for
   everyone and repository sharing between workspaces), both billed yearly; more than 200
-  seats is agreed individually. Every plan is self-hosted, model usage is paid to the
+  seats is agreed individually. Modules can also be bought one by one, per seat a month:
+  licence $10, review analytics +$5, single sign-on +$6, repository sharing +$8,
+  Software Factory +$20 (https://celmis.app/pricing/#build). Every plan is self-hosted, model usage is paid to the
   operator's own provider, support is best effort by email, and a licence is an offline signed token. Prices:
   https://celmis.app/pricing/ and a comparison with other products' published
   self-hosted prices: https://celmis.app/compare/

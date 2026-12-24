@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Celmis pricing: free for five people, from $15 a seat</title>
-<meta name="description" content="Celmis is one self-hosted place to understand, review, secure and fix code. Free for up to five people; Team is $15 per seat a month and Business $29, billed yearly, from six seats.">
+<title>Celmis pricing: free for five people, from $10 a seat</title>
+<meta name="description" content="Celmis is one self-hosted place to understand, review, secure and fix code. Free for up to five people; the licence is $10 per seat a month with modules added one by one, Team is $15 and Business $29, billed yearly, from six seats.">
 <link rel="canonical" href="https://celmis.app/pricing/">
 <meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080A09" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Celmis pricing: free for five people, from $15 a seat">
-<meta property="og:description" content="Free for five people, $15 a seat after that. Self-hosted on every plan.">
+<meta property="og:title" content="Celmis pricing: free for five people, from $10 a seat">
+<meta property="og:description" content="Free for five people, from $10 a seat after that. Build your own set of modules. Self-hosted on every plan.">
 <meta property="og:image" content="https://celmis.app/img/og-celmis-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -51,6 +51,12 @@
 .cfg .out p{margin:0 0 6px}
 .cfg #cfg-plan{font-weight:600;font-size:1.05rem}
 .cfg #cfg-note{color:var(--ink-2);font-size:.93rem}
+.cfg .mod b .pr{font-style:normal;font-weight:600;color:var(--accent);font-size:.88rem;margin-left:6px;white-space:nowrap}
+.cfg .lines{margin:8px 0 10px;font-size:.93rem}
+.cfg .lines div{display:grid;grid-template-columns:1fr auto 7.5em;gap:4px 18px;padding:5px 0;border-bottom:1px solid var(--rule-soft)}
+.cfg .lines span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.cfg .lines .tot{font-weight:700;border-bottom:0}
+.cfg .lines .tot span{color:var(--ink)}
 .cfg .out .btn{margin-top:14px;font:inherit;font-weight:600;cursor:pointer}
 .cfg .out .btn[disabled]{opacity:.6;cursor:wait;transform:none}
 .cfg .ask{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px}
@@ -63,7 +69,7 @@
 .cfg #cfg-status{margin:10px 0 0;font-weight:600}
 .cfg #cfg-status:empty{display:none}
 .cfg .priv{font-size:.86rem;color:var(--muted);margin:8px 0 0}
-@media (max-width:560px){.cfg .ask{grid-template-columns:1fr}}
+@media (max-width:560px){.cfg .ask{grid-template-columns:1fr}.cfg .lines div{grid-template-columns:1fr auto}.cfg .lines span:nth-child(2){display:none}}
 .facts{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--rule)}
 .facts li{padding:14px 0;border-bottom:1px solid var(--rule-soft)}
 .facts b{display:block;font-size:1.02rem;margin-bottom:2px}
@@ -82,7 +88,7 @@
    "url": "https://celmis.app/pricing/",
    "name": "Pricing — Celmis",
    "inLanguage": "en",
-   "dateModified": "2026-12-20"
+   "dateModified": "2026-12-24"
   },
   {
    "@type": "SoftwareApplication",
@@ -135,6 +141,18 @@
       "unitText": "seats"
      },
      "description": "Per seat per month, billed yearly, 6 to 200 seats. Adds single sign-on for everyone, repository sharing between workspaces, help with deployment and priority best-effort email support."
+    },
+    {
+     "@type": "Offer",
+     "name": "Software Factory module",
+     "url": "https://celmis.app/pricing/#factory",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "20",
+      "priceCurrency": "USD",
+      "unitText": "seat per month"
+     },
+     "description": "Add-on per seat per month, billed yearly, from six seats, on top of the licence. Free 14-day trial: up to 2 tasks and 1 repository. Model usage is billed by your own provider."
     }
    ]
   },
@@ -146,7 +164,7 @@
      "name": "We are seven people. What do we pay?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "$1,260 a year on Team: seven seats at $15 a month. Licences start at six seats."
+      "text": "$840 a year for the licence alone: seven seats at $10 a month. With review analytics it is the Team plan, $1,260 a year. Licences start at six seats."
      }
     },
     {
@@ -273,7 +291,7 @@
 <main class="wrap">
   <div class="dochead">
     <p class="crumbs"><a href="/">Celmis</a><span>/</span>Pricing</p>
-    <h1 class="docttl">Free for five people. $15 a seat after that.</h1>
+    <h1 class="docttl">Free for five people. From $10 a seat after that.</h1>
     <p class="docsub">Celmis is one self-hosted place to understand, review, secure and fix
       code across a team's repositories. Every plan runs on your machine with your model keys.
       Licences start at six seats, one more than the free edition holds.</p>
@@ -342,29 +360,30 @@
   <article class="prose pbody">
 
     <h2 id="build">Build your own set</h2>
-    <p>Pick how many people will use Celmis and only the modules you need. You see the closest plan
-      and its price, and you can ask for a price for exactly this set.</p>
+    <p>Pick how many people will use Celmis and only the modules you need. The price adds up as you go:
+      the licence and each module cost a fixed amount per person a month, billed yearly.</p>
     <form class="cfg" id="cfg" data-endpoint="https://script.google.com/macros/s/AKfycbxKcFqGlnmp01AC39mZCt1ZnsD3y07c5Ne8F6Z9FK-qrCXrwLGwgjZD8a3OR6Hn1lvj/exec" novalidate>
       <label class="seats">People who will use Celmis
         <input type="number" id="cfg-n" min="1" max="100000" value="10" inputmode="numeric"></label>
-      <div class="mod inc"><span class="box" aria-hidden="true">✓</span><div><b>Ask the code, pull-request review, dependency audit, MCP</b>
-        <span class="d">In every plan, including the free one. Analysts and product owners ask how the system behaves
+      <div class="mod inc"><span class="box" aria-hidden="true">✓</span><div><b>Ask the code, pull-request review, dependency audit, MCP <em class="pr">free up to 5 people, then $10</em></b>
+        <span class="d">Prices are per person a month. Above five people the core needs the licence, which is also a commercial licence instead of the AGPL. Analysts and product owners ask how the system behaves
         today and get answers that cite the file and line. <a href="/requirements-that-fit-the-code/">Why analysts need it →</a></span></div></div>
-      <label class="mod"><input type="checkbox" value="factory" data-name="Software Factory"><div><b>Software Factory</b>
+      <label class="mod"><input type="checkbox" value="factory" data-name="Software Factory"><div><b>Software Factory <em class="pr">+$20</em></b>
         <span class="d">Agents implement the tasks your people specify and open a pull request per step; developers
         decide and review. Free 14-day trial. <a href="/software-factory-more-output-same-team/">More output from the same team →</a></span></div></label>
-      <label class="mod"><input type="checkbox" value="sharing" data-name="Repository sharing between teams"><div><b>Repository sharing between teams</b>
+      <label class="mod"><input type="checkbox" value="sharing" data-name="Repository sharing between teams"><div><b>Repository sharing between teams <em class="pr">+$8</em></b>
         <span class="d">Another team reads one repository, read-only and until a date, with private paths hidden.
         <a href="/share-a-repository-with-another-team/">When teams need it →</a></span></div></label>
-      <label class="mod"><input type="checkbox" value="sso" data-name="Single sign-on for everyone"><div><b>Single sign-on for everyone</b>
+      <label class="mod"><input type="checkbox" value="sso" data-name="Single sign-on for everyone"><div><b>Single sign-on for everyone <em class="pr">+$6</em></b>
         <span class="d">OIDC sign-in is free for five people; this covers the rest. <a href="/self-hosted-code-review-sso/">How it works →</a></span></div></label>
-      <label class="mod"><input type="checkbox" value="analytics" data-name="Review analytics"><div><b>Review analytics</b>
+      <label class="mod"><input type="checkbox" value="analytics" data-name="Review analytics"><div><b>Review analytics <em class="pr">+$5</em></b>
         <span class="d">What reviews cost and find, by severity, and team metrics such as cycle time and DORA.</span></div></label>
-      <label class="mod"><input type="checkbox" value="deploy" data-name="Help with deployment"><div><b>Help with deployment</b>
+      <label class="mod"><input type="checkbox" value="deploy" data-name="Help with deployment"><div><b>Help with deployment <em class="pr">$490 once, free with the full set</em></b>
         <span class="d">We help you install Celmis and connect your code host and model provider.</span></div></label>
       <div class="out" aria-live="polite">
-        <p id="cfg-plan">Closest plan: Team, $1,800 a year for 10 people.</p>
-        <p id="cfg-note">Every paid plan includes the commercial licence instead of the AGPL.</p>
+        <p id="cfg-plan">$1,200 a year for 10 seats</p>
+        <div class="lines" id="cfg-lines"></div>
+        <p id="cfg-note">Includes the commercial licence instead of the AGPL.</p>
         <div class="ask">
           <label><span>Work email</span> <input type="email" id="cfg-email" name="email" required maxlength="200" autocomplete="email"></label>
           <label><span>Name or company <i>optional</i></span> <input type="text" id="cfg-name" maxlength="200" autocomplete="organization"></label>
@@ -372,7 +391,7 @@
           <label class="wide"><span>Anything we should know <i>optional</i></span> <textarea id="cfg-msg" rows="3" maxlength="3000"></textarea></label>
           <input class="hp" type="text" id="cfg-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         </div>
-        <button class="btn primary" type="submit" id="cfg-send">Ask for a price for this set</button>
+        <button class="btn primary" type="submit" id="cfg-send">Request this set</button>
         <p id="cfg-status" role="status"></p>
         <p class="priv">We use your email only to answer this request. Prefer email?
           <a id="cfg-mail" href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20custom%20set">Write to us</a>.</p>
@@ -411,8 +430,9 @@
         copy the installation id it shows and
         <a href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20Software%20Factory%20trial&amp;body=Installation%20id%3A%0A">send it to us</a>.
         You get a trial key bound to that installation. One trial per installation.</li>
-      <li><b>After the trial:</b> <a href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20Software%20Factory%20module">write to us</a>
-        for the module. Seats and the other features stay as they are.</li>
+      <li><b>After the trial:</b> $20 per person a month on top of the licence, billed yearly, from six seats.
+        Model usage is billed by your own provider. <a href="#build">Add it to your set</a> or
+        <a href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20Software%20Factory%20module">write to us</a>.</li>
     </ul>
 
     <h2 id="always">What never depends on a licence</h2>
@@ -447,7 +467,7 @@
     <h3>Do we have to publish our changes under the AGPL?</h3>
     <p>Not with a paid licence: it includes a <a href="#commercial">commercial licence</a> that replaces the AGPL for your company. On the free edition the AGPL applies as written.</p>
     <h3>We are seven people. What do we pay?</h3>
-    <p>$1,260 a year on Team: seven seats at $15 a month. Licences start at six seats.</p>
+    <p>$840 a year for the licence alone: seven seats at $10 a month. With review analytics it is the Team plan, $1,260 a year. Licences start at six seats.</p>
     <h3>How fast is support?</h3>
     <p>Best effort by email, with no guaranteed response time. Business requests are answered before Team ones. Security reports get a reply within three working days.</p>
     <h3>What counts as a seat?</h3>
@@ -525,20 +545,35 @@ nm=$('cfg-name'),ho=$('cfg-host'),msg=$('cfg-msg'),hp=$('cfg-hp'),btn=$('cfg-sen
 var EP=f.getAttribute('data-endpoint')||'',t0=Date.now(),cur={};
 var boxes=[].slice.call(f.querySelectorAll('input[type=checkbox]'));
 function fmt(x){return '$'+x.toLocaleString('en-US');}
-function body(){return 'People: '+cur.k+'\nModules: '+cur.mods+'\nClosest plan shown: '+cur.plan+
+function body(){return 'People: '+cur.k+'\nModules: '+cur.mods+'\nPrice shown: '+cur.plan+
  '\nCode host: '+(ho.value||'')+'\nName or company: '+nm.value+'\n\n'+msg.value;}
+var P={analytics:5,sso:6,sharing:8,factory:20},BASE=10,DEPLOY=490,LB=$('cfg-lines');
+function row(a,b,c,cl){var d=document.createElement('div');if(cl)d.className=cl;
+ [a,b,c].forEach(function(t){var x=document.createElement('span');x.textContent=t;d.appendChild(x);});LB.appendChild(d);}
 function upd(){var k=Math.max(1,Math.floor(+n.value||1)),on={},names=[];
  boxes.forEach(function(b){if(b.checked){on[b.value]=1;names.push(b.getAttribute('data-name'));}});
- var biz=on.sso||on.sharing||on.deploy||k>50,team=on.analytics||k>5,plan,txt,seats=Math.max(k,6);
- if(k>200){plan='Enterprise';txt='Closest plan: Enterprise, terms agreed with you.';}
- else if(biz){plan='Business';txt='Closest plan: Business, '+fmt(29*12*seats)+' a year for '+seats+' seats.';}
- else if(team){plan='Team';txt='Closest plan: Team, '+fmt(15*12*seats)+' a year for '+seats+' seats.';}
- else{plan='Community';txt='Closest plan: Community, free for up to 5 people.';}
- var note=[];
- if(on.factory)note.push(plan==='Community'?'Software Factory: a separate module, priced with you. Start with the free trial: 14 days, 2 tasks, 1 repository.':'Plus the Software Factory module, priced with you. Start with the free trial: 14 days, 2 tasks, 1 repository.');
- if(plan!=='Community')note.push('Every paid plan includes the commercial licence instead of the AGPL.');
- if(names.length&&plan!=='Community'&&plan!=='Enterprise')note.push('Need only some of what the plan includes? Ask for a price for exactly this set.');
- pl.textContent=txt;no.textContent=note.join(' ');
+ var paid=k>5||on.analytics||on.sharing||on.factory,seats=paid?Math.max(k,6):0,per=0,note=[],plan;
+ LB.textContent='';
+ if(paid){per=BASE;row('Licence, the whole core','$'+BASE+' × '+seats,fmt(BASE*seats*12));
+  [['analytics','Review analytics'],['sso','Single sign-on for everyone'],['sharing','Repository sharing between teams'],['factory','Software Factory']]
+  .forEach(function(x){if(!on[x[0]])return;
+   if(x[0]==='sso'&&k<=5){row(x[1],'free up to 5 people','$0');return;}
+   per+=P[x[0]];row(x[1],'$'+P[x[0]]+' × '+seats,fmt(P[x[0]]*seats*12));});}
+ var full=on.analytics&&on.sso&&on.sharing,dep=on.deploy?(full&&paid?0:DEPLOY):-1,yr=per*seats*12;
+ if(dep>=0)row('Help with deployment',dep?'once':'included',dep?fmt(dep):'$0');
+ if(paid){row('Per year','$'+per+' per person a month',fmt(yr),'tot');
+  pl.textContent=fmt(yr)+' a year for '+seats+' seats'+(dep>0?', plus '+fmt(dep)+' once':'');
+  plan=fmt(yr)+'/yr, '+seats+' seats, $'+per+' per seat-month'+(dep>0?' + '+fmt(dep)+' once':'');
+  if(k<6)note.push('Licences start at six seats, so this is priced for six.');
+  if(on.analytics&&!on.sso&&!on.sharing&&!on.factory)note.push('This is the Team plan.');
+  if(full)note.push('This is the Business plan'+(on.factory?' plus the factory':'')+': help with deployment and priority email are included.');
+  if(on.factory)note.push('Model usage for the factory is billed by your own provider. Start with the free trial: 14 days, 2 tasks, 1 repository.');
+  if(k>200)note.push('These are list prices; above 200 people we agree volume terms with you.');
+  note.push('Includes the commercial licence instead of the AGPL. Prices exclude taxes.');}
+ else{pl.textContent='Free: Community, up to 5 people'+(dep>0?', plus '+fmt(dep)+' once for help with deployment':'');
+  plan='Community (free)'+(dep>0?' + '+fmt(dep)+' once':'');
+  note.push('The whole AGPL core, with single sign-on for up to five people.');}
+ no.textContent=note.join(' ');
  cur={k:k,plan:plan,mods:names.length?names.join(', '):'none beyond the core'};
  m.href='mailto:kostiantynmakoid@gmail.com?subject='+encodeURIComponent('Celmis custom set')+'&body='+encodeURIComponent(body());}
 function mailFallback(t){st.textContent=t+' ';var a=document.createElement('a');a.href=m.href;
