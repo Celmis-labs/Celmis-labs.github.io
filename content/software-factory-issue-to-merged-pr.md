@@ -43,6 +43,12 @@ A run that would pass the cap is not made, and the task waits for the owner to r
 
 Nothing runs until an operator sets `CELMIS_FACTORY_ENABLED=true`. You also need a licence that grants the factory and a per-person grant for everyone except the workspace owner and the superadmin. Server runs need the gateway, the factory containers, two images built on your host and a server runner. The order is in the [operator runbook](https://github.com/Celmis-labs/Celmis/blob/main/docs/FACTORY.md).
 
+## Try it free
+
+A trial key covers 14 days, up to 2 tasks and 1 repository. Open *Factory* on your installation: without a licence it shows the installation id. Send that id to us, as described on the [pricing page](/pricing/#factory), and paste the key you get under *Admin, Health*. The key works only on that installation, and an installation gets one trial.
+
+When the trial ends, running work is asked to stop and hand its work back, and the history stays readable.
+
 ## First real job
 
 We gave the factory one complex task: build a VS Code extension for Celmis factory tasks, in the repository of the companion app.
@@ -69,6 +75,10 @@ That repository has no continuous delivery, so this job did not exercise deploym
 
 No. It stays off until you set `CELMIS_FACTORY_ENABLED=true`, and the licence and the grants still apply.
 
+### Can I try it without paying?
+
+Yes. A trial key covers 14 days, up to 2 tasks and 1 repository on one installation. See [Try it free](#try-it-free).
+
 ### Does it use my Claude subscription on the server?
 
 No. Server runs use an API key or a local model. A subscription is used only on your own machine, in the vendor's own program signed in by you.
@@ -77,4 +87,4 @@ No. Server runs use an API key or a local model. A subscription is used only on 
 
 Changes arrive as pull requests. At `L0` and `L1` a person merges. At `L2` the factory merges when the conditions above hold, so choose that level per workspace with care.
 
-Installation of Celmis itself is in the [guide](/docs/guide/#quick-start). For a licence that grants the factory, see [how to buy](/pricing/). More pages like this are under [guides](/guides/).
+Installation of Celmis itself is in the [guide](/docs/guide/#quick-start). For the trial and the module, see the [pricing page](/pricing/#factory). More pages like this are under [guides](/guides/).

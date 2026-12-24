@@ -34,7 +34,7 @@ The model does the reviewing. The deterministic checks are a short, fixed list d
 
 Across repositories, Celmis links code through contracts: HTTP routes served and called, and packages published and imported, for Python, TypeScript and JavaScript, Go and Java. Review uses these. It is not a graph of every function call.
 
-The review is meant to be quiet. Findings below the repository's comment level never reach the pull request. A review approves only when the repository turns on `approve_when_clean`. Celmis opens pull requests and never merges them.
+The review is meant to be quiet. Findings below the repository's comment level never reach the pull request. A review approves only when the repository turns on `approve_when_clean`. Review and fixes never merge a pull request. Only the [Software Factory](/software-factory-issue-to-merged-pr/), at autonomy level L2 and if you turn it on, merges its own pull requests.
 
 ## Where SonarQube is the better choice
 

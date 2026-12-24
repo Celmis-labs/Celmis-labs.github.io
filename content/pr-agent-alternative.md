@@ -35,7 +35,7 @@ Celmis is the opposite trade. It runs six services, with Postgres and Qdrant bun
 - **An [MCP endpoint](/mcp/)** that lets Claude Code, Cursor or Codex read the same index.
 - **Access control and an audit trail** per repository.
 
-The reviewer also keeps memory between pull requests: `remember` rules, learning from findings a team dismisses, and incremental review of each push. A review approves only when the repository turns on `approve_when_clean`, and Celmis never merges.
+The reviewer also keeps memory between pull requests: `remember` rules, learning from findings a team dismisses, and incremental review of each push. A review approves only when the repository turns on `approve_when_clean`, and review never merges. Only the [Software Factory](/software-factory-issue-to-merged-pr/), at autonomy level L2 and if you turn it on, merges its own pull requests.
 
 ## Where PR-Agent or Qodo is the better choice
 

@@ -41,7 +41,7 @@ The index does not stop at GitLab. A team with some services in GitLab and other
 
 Coding agents read that index over [MCP](/mcp/).
 
-Review comments stay below a threshold you set. Findings under the repository's comment level never reach the merge request, and a review approves only when the repository turns on `approve_when_clean`. Celmis opens merge requests for fixes. It never merges one.
+Review comments stay below a threshold you set. Findings under the repository's comment level never reach the merge request, and a review approves only when the repository turns on `approve_when_clean`. Celmis opens merge requests for fixes. It never merges one. Only the [Software Factory](/software-factory-issue-to-merged-pr/), at autonomy level L2 and if you turn it on, merges its own merge requests.
 
 ## Where GitLab Duo is the better choice
 

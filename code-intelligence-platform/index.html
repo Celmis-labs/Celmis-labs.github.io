@@ -119,7 +119,7 @@ docker compose --env-file .env up -d
 <li>It has no cloud version. If you want a vendor to run it for you, Celmis is the wrong choice.</li>
 <li>It does not keep a full cross-repository call graph. Links between repositories come from contracts: HTTP routes served and called, packages published and imported, for Python, TypeScript and JavaScript, Go and Java. Questions and the MCP reference lookup across repositories match names per repository, which is a heuristic. The page on <a href="/cross-repository-code-search/">questions across repositories</a> explains the boundary.</li>
 <li>It does not watch your services. Your monitoring does that, and Celmis starts from the alert it sends.</li>
-<li>It opens pull requests and never merges them. It never deploys.</li>
+<li>It opens pull requests, and a person merges them. The <a href="/software-factory-issue-to-merged-pr/">Software Factory</a> merges on its own only at autonomy level L2, if you turn it on. It never deploys.</li>
 <li>It does not claim regulatory compliance on anyone's behalf.</li>
 <li>Its review is not the best on public benchmarks. It placed 17th of 50 on the Martian Code Review Bench offline set, measured before later review changes and not yet re-run.</li>
 </ul>

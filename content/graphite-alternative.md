@@ -31,7 +31,7 @@ The AI privacy page names Anthropic and OpenAI as the AI subprocessors. It says 
 | Model | Anthropic and OpenAI as subprocessors | Your provider and key, or a local OpenAI-compatible server |
 | Git hosts | GitHub. GitHub Enterprise Server on Enterprise | GitHub, GitLab, Bitbucket Cloud |
 | Stacked pull requests | Yes, with a CLI | No |
-| Merge queue | Yes, from the Team plan | No. Celmis never merges |
+| Merge queue | Yes, from the Team plan | No. Review never merges; the Software Factory merges its own pull requests only at autonomy L2 |
 | AI review | Yes | Yes, with consumers in other repositories named |
 | Other | Chat, MCP, VS Code extension, team insights | Questions across repositories, dependency audit with an SBOM, fix pull requests, MCP server |
 
@@ -52,7 +52,7 @@ Review and questions use whatever model you configure: a cloud provider with you
 ## Where Graphite is the better choice
 
 - **Your team works in stacks.** Graphite's CLI and interface are built for stacked pull requests. Celmis does nothing for that.
-- **You want a merge queue.** Graphite has one. Celmis opens pull requests and never merges them.
+- **You want a merge queue.** Graphite has one. Celmis has no merge queue: review and fixes never merge, and the Software Factory merges only its own pull requests, at autonomy L2.
 - **You want a better human review interface.** Graphite lists a review inbox and notifications. Celmis posts into the forge's own interface.
 - **You are a GitHub-only team and a cloud service is fine.** Graphite installs on the organisation and there is nothing to maintain.
 - **You run GitHub Enterprise Server and need a vendor-supported connection.** Graphite documents one on Enterprise.
