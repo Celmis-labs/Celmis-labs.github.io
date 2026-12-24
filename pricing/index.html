@@ -51,7 +51,19 @@
 .cfg .out p{margin:0 0 6px}
 .cfg #cfg-plan{font-weight:600;font-size:1.05rem}
 .cfg #cfg-note{color:var(--ink-2);font-size:.93rem}
-.cfg .out .btn{margin-top:10px}
+.cfg .out .btn{margin-top:14px;font:inherit;font-weight:600;cursor:pointer}
+.cfg .out .btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.cfg .ask{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px}
+.cfg .ask label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.cfg .ask label i{font-style:normal;font-weight:400;color:var(--muted)}
+.cfg .ask .wide{grid-column:1/-1}
+.cfg .ask input,.cfg .ask select,.cfg .ask textarea{padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400}
+.cfg .ask [aria-invalid=true]{border-color:#c0392b}
+.cfg .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cfg #cfg-status{margin:10px 0 0;font-weight:600}
+.cfg #cfg-status:empty{display:none}
+.cfg .priv{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+@media (max-width:560px){.cfg .ask{grid-template-columns:1fr}}
 .facts{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--rule)}
 .facts li{padding:14px 0;border-bottom:1px solid var(--rule-soft)}
 .facts b{display:block;font-size:1.02rem;margin-bottom:2px}
@@ -332,7 +344,7 @@
     <h2 id="build">Build your own set</h2>
     <p>Pick how many people will use Celmis and only the modules you need. You see the closest plan
       and its price, and you can ask for a price for exactly this set.</p>
-    <form class="cfg" id="cfg" action="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20custom%20set&amp;body=People%3A%0AModules%3A%0ACode%20host%20(GitHub%2C%20GitLab%2C%20Bitbucket)%3A%0A" method="get" onsubmit="return false">
+    <form class="cfg" id="cfg" data-endpoint="" novalidate>
       <label class="seats">People who will use Celmis
         <input type="number" id="cfg-n" min="1" max="100000" value="10" inputmode="numeric"></label>
       <div class="mod inc"><span class="box" aria-hidden="true">✓</span><div><b>Ask the code, pull-request review, dependency audit, MCP</b>
@@ -353,7 +365,17 @@
       <div class="out" aria-live="polite">
         <p id="cfg-plan">Closest plan: Team, $1,800 a year for 10 people.</p>
         <p id="cfg-note">Every paid plan includes the commercial licence instead of the AGPL.</p>
-        <a class="btn primary" id="cfg-mail" href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20custom%20set&amp;body=People%3A%0AModules%3A%0ACode%20host%20(GitHub%2C%20GitLab%2C%20Bitbucket)%3A%0A">Ask for a price for this set</a>
+        <div class="ask">
+          <label><span>Work email</span> <input type="email" id="cfg-email" name="email" required maxlength="200" autocomplete="email"></label>
+          <label><span>Name or company <i>optional</i></span> <input type="text" id="cfg-name" maxlength="200" autocomplete="organization"></label>
+          <label><span>Code host</span> <select id="cfg-host"><option value="">Choose</option><option>GitHub</option><option>GitLab</option><option>Bitbucket</option><option>Other</option></select></label>
+          <label class="wide"><span>Anything we should know <i>optional</i></span> <textarea id="cfg-msg" rows="3" maxlength="3000"></textarea></label>
+          <input class="hp" type="text" id="cfg-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <button class="btn primary" type="submit" id="cfg-send">Ask for a price for this set</button>
+        <p id="cfg-status" role="status"></p>
+        <p class="priv">We use your email only to answer this request. Prefer email?
+          <a id="cfg-mail" href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20custom%20set">Write to us</a>.</p>
       </div>
     </form>
 
@@ -497,10 +519,14 @@ if(links.length&&'IntersectionObserver'in window){
 </script>
 <script>
 (function(){var f=document.getElementById('cfg');if(!f)return;
-var n=document.getElementById('cfg-n'),pl=document.getElementById('cfg-plan'),
-no=document.getElementById('cfg-note'),m=document.getElementById('cfg-mail');
+var $=function(i){return document.getElementById(i);};
+var n=$('cfg-n'),pl=$('cfg-plan'),no=$('cfg-note'),m=$('cfg-mail'),em=$('cfg-email'),
+nm=$('cfg-name'),ho=$('cfg-host'),msg=$('cfg-msg'),hp=$('cfg-hp'),btn=$('cfg-send'),st=$('cfg-status');
+var EP=f.getAttribute('data-endpoint')||'',t0=Date.now(),cur={};
 var boxes=[].slice.call(f.querySelectorAll('input[type=checkbox]'));
 function fmt(x){return '$'+x.toLocaleString('en-US');}
+function body(){return 'People: '+cur.k+'\nModules: '+cur.mods+'\nClosest plan shown: '+cur.plan+
+ '\nCode host: '+(ho.value||'')+'\nName or company: '+nm.value+'\n\n'+msg.value;}
 function upd(){var k=Math.max(1,Math.floor(+n.value||1)),on={},names=[];
  boxes.forEach(function(b){if(b.checked){on[b.value]=1;names.push(b.getAttribute('data-name'));}});
  var biz=on.sso||on.sharing||on.deploy||k>50,team=on.analytics||k>5,plan,txt,seats=Math.max(k,6);
@@ -513,9 +539,26 @@ function upd(){var k=Math.max(1,Math.floor(+n.value||1)),on={},names=[];
  if(plan!=='Community')note.push('Every paid plan includes the commercial licence instead of the AGPL.');
  if(names.length&&plan!=='Community'&&plan!=='Enterprise')note.push('Need only some of what the plan includes? Ask for a price for exactly this set.');
  pl.textContent=txt;no.textContent=note.join(' ');
- var body='People: '+k+'\nModules: '+(names.length?names.join(', '):'none beyond the core')+'\nClosest plan shown: '+plan+'\nCode host (GitHub, GitLab, Bitbucket): \n';
- m.href='mailto:kostiantynmakoid@gmail.com?subject='+encodeURIComponent('Celmis custom set')+'&body='+encodeURIComponent(body);}
-f.addEventListener('input',upd);f.addEventListener('change',upd);upd();})();
+ cur={k:k,plan:plan,mods:names.length?names.join(', '):'none beyond the core'};
+ m.href='mailto:kostiantynmakoid@gmail.com?subject='+encodeURIComponent('Celmis custom set')+'&body='+encodeURIComponent(body());}
+function mailFallback(t){st.textContent=t+' ';var a=document.createElement('a');a.href=m.href;
+ a.textContent='Send it by email instead';st.appendChild(a);st.appendChild(document.createTextNode('.'));}
+f.addEventListener('input',upd);f.addEventListener('change',upd);upd();
+f.addEventListener('submit',function(ev){ev.preventDefault();upd();
+ var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim());
+ em.setAttribute('aria-invalid',ok?'false':'true');
+ if(!ok){st.textContent='Add a work email so we can reply.';em.focus();return;}
+ if(!EP){location.href=m.href;return;}
+ var d=new URLSearchParams();
+ [['email',em.value.trim()],['name',nm.value],['host',ho.value],['message',msg.value],['people',String(cur.k)],
+  ['modules',cur.mods],['plan',cur.plan],['page',location.pathname],['website',hp.value],['t',String(Date.now()-t0)]]
+  .forEach(function(x){d.append(x[0],x[1]);});
+ btn.disabled=true;st.textContent='Sending…';
+ fetch(EP,{method:'POST',mode:'no-cors',body:d}).then(function(){
+  st.textContent='Thank you. We got your request and will reply to '+em.value.trim()+'.';
+  btn.textContent='Sent';try{if(window.umami)umami.track('pricing-request',{plan:cur.plan});}catch(e){}
+ }).catch(function(){btn.disabled=false;mailFallback('Could not send it from here.');});
+});})();
 </script>
 </body>
 </html>
