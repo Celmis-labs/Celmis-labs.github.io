@@ -1,0 +1,8 @@
+{
+ "slug": "share-a-repository-with-another-team",
+ "path": "share-a-repository-with-another-team",
+ "title": "Share a repository with another team, read-only and until a date",
+ "blurb": "One workspace lets another read one repository for a fixed time, with private paths hidden and every change on record. Examples: integrations, analysts, reviews, contractors.",
+ "date": "2026-12-24",
+ "crumb": "Use cases"
+}

@@ -38,6 +38,20 @@
 .fine{font-size:.86rem;color:var(--muted);margin:0 0 clamp(26px,4vw,40px)}
 .pbody{max-width:860px}
 .pbody h2{margin-top:clamp(34px,5vw,48px)}
+.cfg{border:1px solid var(--rule);border-radius:12px;background:var(--surface);padding:18px 18px 20px;margin:16px 0 0}
+.cfg .seats{display:flex;align-items:center;gap:12px;font-weight:600;margin:0 0 12px;flex-wrap:wrap}
+.cfg .seats input{width:7em;padding:7px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.cfg .mod{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--rule-soft);cursor:pointer}
+.cfg .mod input{margin:.3em 0 0;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.cfg .mod.inc{cursor:default}
+.cfg .mod .box{flex:none;width:17px;text-align:center;color:var(--accent);font-weight:700}
+.cfg .mod b{display:block}
+.cfg .mod span.d{color:var(--ink-2);font-size:.93rem}
+.cfg .out{border-top:1px solid var(--rule);margin-top:6px;padding-top:14px}
+.cfg .out p{margin:0 0 6px}
+.cfg #cfg-plan{font-weight:600;font-size:1.05rem}
+.cfg #cfg-note{color:var(--ink-2);font-size:.93rem}
+.cfg .out .btn{margin-top:10px}
 .facts{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--rule)}
 .facts li{padding:14px 0;border-bottom:1px solid var(--rule-soft)}
 .facts b{display:block;font-size:1.02rem;margin-bottom:2px}
@@ -310,9 +324,38 @@
     </div>
   </section>
   <p class="fine">Prices in US dollars, excluding taxes. Model usage is not included: you pay
-    your own provider. <a href="/compare/">What the alternatives cost at 10, 30 and 100 developers →</a></p>
+    your own provider. <a href="#build">Only need some modules? Build your own set →</a>
+    <a href="/compare/">What the alternatives cost at 10, 30 and 100 developers →</a></p>
 
   <article class="prose pbody">
+
+    <h2 id="build">Build your own set</h2>
+    <p>Pick how many people will use Celmis and only the modules you need. You see the closest plan
+      and its price, and you can ask for a price for exactly this set.</p>
+    <form class="cfg" id="cfg" action="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20custom%20set&amp;body=People%3A%0AModules%3A%0ACode%20host%20(GitHub%2C%20GitLab%2C%20Bitbucket)%3A%0A" method="get" onsubmit="return false">
+      <label class="seats">People who will use Celmis
+        <input type="number" id="cfg-n" min="1" max="100000" value="10" inputmode="numeric"></label>
+      <div class="mod inc"><span class="box" aria-hidden="true">✓</span><div><b>Ask the code, pull-request review, dependency audit, MCP</b>
+        <span class="d">In every plan, including the free one. Analysts and product owners ask how the system behaves
+        today and get answers that cite the file and line. <a href="/requirements-that-fit-the-code/">Why analysts need it →</a></span></div></div>
+      <label class="mod"><input type="checkbox" value="factory" data-name="Software Factory"><div><b>Software Factory</b>
+        <span class="d">Agents implement the tasks your people specify and open a pull request per step; developers
+        decide and review. Free 14-day trial. <a href="/software-factory-more-output-same-team/">More output from the same team →</a></span></div></label>
+      <label class="mod"><input type="checkbox" value="sharing" data-name="Repository sharing between teams"><div><b>Repository sharing between teams</b>
+        <span class="d">Another team reads one repository, read-only and until a date, with private paths hidden.
+        <a href="/share-a-repository-with-another-team/">When teams need it →</a></span></div></label>
+      <label class="mod"><input type="checkbox" value="sso" data-name="Single sign-on for everyone"><div><b>Single sign-on for everyone</b>
+        <span class="d">OIDC sign-in is free for five people; this covers the rest. <a href="/self-hosted-code-review-sso/">How it works →</a></span></div></label>
+      <label class="mod"><input type="checkbox" value="analytics" data-name="Review analytics"><div><b>Review analytics</b>
+        <span class="d">What reviews cost and find, by severity, and team metrics such as cycle time and DORA.</span></div></label>
+      <label class="mod"><input type="checkbox" value="deploy" data-name="Help with deployment"><div><b>Help with deployment</b>
+        <span class="d">We help you install Celmis and connect your code host and model provider.</span></div></label>
+      <div class="out" aria-live="polite">
+        <p id="cfg-plan">Closest plan: Team, $1,800 a year for 10 people.</p>
+        <p id="cfg-note">Every paid plan includes the commercial licence instead of the AGPL.</p>
+        <a class="btn primary" id="cfg-mail" href="mailto:kostiantynmakoid@gmail.com?subject=Celmis%20custom%20set&amp;body=People%3A%0AModules%3A%0ACode%20host%20(GitHub%2C%20GitLab%2C%20Bitbucket)%3A%0A">Ask for a price for this set</a>
+      </div>
+    </form>
 
     <h2 id="compare">What each plan includes</h2>
     <div class="tablewrap"><table>
@@ -338,7 +381,7 @@
       set in your order, and larger customers can agree their own contract.</p>
 
     <h2 id="factory">Software Factory</h2>
-    <p>The <a href="/software-factory-issue-to-merged-pr/">Software Factory</a> is a separate module:
+    <p>The <a href="/software-factory-issue-to-merged-pr/">Software Factory</a> is a separate module (<a href="/software-factory-more-output-same-team/">why teams use it</a>):
       a task goes in, and pull requests with evidence and a Celmis review come out. It is off until an
       operator turns it on, and model usage runs on your own provider key.</p>
     <ul>
@@ -451,6 +494,28 @@ if(links.length&&'IntersectionObserver'in window){
  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 }
 })();
+</script>
+<script>
+(function(){var f=document.getElementById('cfg');if(!f)return;
+var n=document.getElementById('cfg-n'),pl=document.getElementById('cfg-plan'),
+no=document.getElementById('cfg-note'),m=document.getElementById('cfg-mail');
+var boxes=[].slice.call(f.querySelectorAll('input[type=checkbox]'));
+function fmt(x){return '$'+x.toLocaleString('en-US');}
+function upd(){var k=Math.max(1,Math.floor(+n.value||1)),on={},names=[];
+ boxes.forEach(function(b){if(b.checked){on[b.value]=1;names.push(b.getAttribute('data-name'));}});
+ var biz=on.sso||on.sharing||on.deploy||k>50,team=on.analytics||k>5,plan,txt,seats=Math.max(k,6);
+ if(k>200){plan='Enterprise';txt='Closest plan: Enterprise, terms agreed with you.';}
+ else if(biz){plan='Business';txt='Closest plan: Business, '+fmt(29*12*seats)+' a year for '+seats+' seats.';}
+ else if(team){plan='Team';txt='Closest plan: Team, '+fmt(15*12*seats)+' a year for '+seats+' seats.';}
+ else{plan='Community';txt='Closest plan: Community, free for up to 5 people.';}
+ var note=[];
+ if(on.factory)note.push(plan==='Community'?'Software Factory: a separate module, priced with you. Start with the free trial: 14 days, 2 tasks, 1 repository.':'Plus the Software Factory module, priced with you. Start with the free trial: 14 days, 2 tasks, 1 repository.');
+ if(plan!=='Community')note.push('Every paid plan includes the commercial licence instead of the AGPL.');
+ if(names.length&&plan!=='Community'&&plan!=='Enterprise')note.push('Need only some of what the plan includes? Ask for a price for exactly this set.');
+ pl.textContent=txt;no.textContent=note.join(' ');
+ var body='People: '+k+'\nModules: '+(names.length?names.join(', '):'none beyond the core')+'\nClosest plan shown: '+plan+'\nCode host (GitHub, GitLab, Bitbucket): \n';
+ m.href='mailto:kostiantynmakoid@gmail.com?subject='+encodeURIComponent('Celmis custom set')+'&body='+encodeURIComponent(body);}
+f.addEventListener('input',upd);f.addEventListener('change',upd);upd();})();
 </script>
 </body>
 </html>

@@ -265,6 +265,9 @@ Practical pages on self-hosted code review and code intelligence. Index: https:/
 - [Self-hosted AI code review with SSO (OIDC, Keycloak)](https://celmis.app/self-hosted-code-review-sso/): Single sign-on in self-hosted Celmis: OIDC with Keycloak or any provider, the settings, free for five people, the plan above that, and the honest limits.
 - [Self-hosted SBOM generation and dependency audit (CycloneDX)](https://celmis.app/self-hosted-sbom-dependency-audit/): Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.
 - [Software Factory: from an issue to a merged pull request on your own server](https://celmis.app/software-factory-issue-to-merged-pr/): How the Celmis Software Factory takes a task through written decisions, steps and pull requests, what its three autonomy levels let it do alone, and what it does not do yet.
+- [Requirements that fit the code: why analysts should ask it first](https://celmis.app/requirements-that-fit-the-code/): When business analysts and product owners can ask the code how the system behaves today, fewer impossible requirements reach the sprint. Examples, and what Celmis gives them.
+- [Software Factory: more finished work from the same team](https://celmis.app/software-factory-more-output-same-team/): Agents implement the tasks people specify, so developer time moves to deciding and reviewing. Work that fits, one real task, the autonomy levels and what it does not do yet.
+- [Share a repository with another team, read-only and until a date](https://celmis.app/share-a-repository-with-another-team/): One workspace lets another read one repository for a fixed time, with private paths hidden and every change on record. Examples: integrations, analysts, reviews, contractors.
 
 ---
 
@@ -329,7 +332,7 @@ Support | public issues | email, best effort | priority email, best effort | agr
 A paid licence is also a commercial licence
 Every paid licence comes with the Celmis Commercial Licence (https://github.com/Celmis-labs/Celmis/blob/main/COMMERCIAL-LICENSE.md): the company uses Celmis under it instead of the AGPL and keeps its changes private. Prices, term and governing law are set in the order.
 Software Factory
-The Software Factory (https://celmis.app/software-factory-issue-to-merged-pr/) is a separate module. Free trial: 14 days, up to 2 tasks and 1 repository; send the installation id shown on the Factory page and get a trial key bound to that installation, one trial per installation. After the trial, write to us for the module.
+The Software Factory (https://celmis.app/software-factory-issue-to-merged-pr/) is a separate module. Free trial: 14 days, up to 2 tasks and 1 repository; send the installation id shown on the Factory page and get a trial key bound to that installation, one trial per installation. After the trial, write to us for the module. The pricing page has a builder (https://celmis.app/pricing/#build): pick the number of people and only the modules needed (Software Factory, repository sharing between teams, single sign-on for everyone, review analytics, help with deployment); it shows the closest plan and its price and asks for a price for exactly that set.
 What never depends on a licence
 The code stays on your machine.
 Every plan is the same self-hosted installation. There is no hosted edition.
