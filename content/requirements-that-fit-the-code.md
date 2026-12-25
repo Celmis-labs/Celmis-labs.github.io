@@ -44,6 +44,8 @@ We do not have a measured figure for how much time this saves on your team, and 
 
 All of this is in every plan, including the free one. The step-by-step setup is on [Ask the code: answers for product owners and analysts](/ask-the-code-for-product-owners/).
 
+What the rest of the team gets from the same index: [Celmis for product teams](/for-product-teams/).
+
 When the analysts sit in another team's workspace, or the code belongs to a partner team, [sharing a repository for a fixed time](/share-a-repository-with-another-team/) lets them read it without being added to that team.
 
 ## What it does not do

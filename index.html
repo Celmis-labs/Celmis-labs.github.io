@@ -42,7 +42,7 @@
    "description": "Celmis puts everything an engineering team needs to understand, review, secure and fix its code in one self-hosted place. It indexes all of a team's repositories once into a symbol graph, and every tool reads that index: questions across repositories with file and line citations, pull-request review that looks past the changed repository, dependency and CVE audit with a CycloneDX SBOM, fixes opened as pull requests from an alert or a finding, and the same context for coding agents over MCP. It runs on a single machine under docker compose with the model provider of your choice, and the code never leaves your network.",
    "audience": {
     "@type": "Audience",
-    "audienceType": "Engineering teams that ship code and own it in production"
+    "audienceType": "Product teams that ship code and own it in production: engineers, product engineers, product owners, product managers and analysts"
    },
    "featureList": [
     "Ask questions across several repositories at once, answered with file and line citations",
@@ -149,7 +149,7 @@
      "name": "Who is Celmis for?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Engineering teams that ship code and answer for it in production around the clock, especially product engineering teams that own several services at once. Instead of separate tools for search, review, dependency audit and fixing, each with its own access rules, one installation holds them over one index, so a small team can run several products and the integrations between them."
+      "text": "Product teams that ship code and answer for it in production around the clock: engineers, product engineers who own several services at once, and the product owners, product managers and analysts who decide what to build. Engineers review, audit and fix; product owners ask the code how the system behaves today through a read-only viewer account; everyone reads one index with one set of access rules, so a small team can run several products and the integrations between them."
      }
     },
     {
@@ -403,7 +403,7 @@ main > section h2{max-width:none;text-align:center;font-size:clamp(1.7rem,4.2vw,
     <p class="pill"><i></i>Self-hosted code intelligence</p>
     <h1>Understand, review, secure and fix your code. <em>In one place.</em></h1>
     <p class="sub">Celmis indexes every repository your team owns, once, on your own machine.
-      People and coding agents read the same index.</p>
+      Engineers, product engineers, product owners and coding agents read the same index.</p>
     <div class="cta">
       <a class="btn primary" href="#start" data-goal="install-hero" data-umami-event="install-hero">Install <span class="arw">→</span></a>
       <a class="btn" href="/pricing/" data-goal="pricing-hero" data-umami-event="pricing-hero">See pricing</a>
@@ -507,6 +507,20 @@ docker compose --env-file .env up -d</pre>
   </div>
 </section>
 
+<section id="who">
+  <div class="wrap">
+    <p class="eyebrow c">Who uses it</p>
+    <h2>The whole product team, one index</h2>
+    <div class="nf">
+      <div><b>Product owners, PMs, analysts</b><span>Ask how the system behaves today, in your own language, and get the file and line. A read-only account, in every plan.</span></div>
+      <div><b>Product engineers</b><span>Own several services from one index. Review names what a change breaks in the others; routine tasks go to the factory.</span></div>
+      <div><b>Engineers</b><span>Review, dependency audit and fixes as pull requests, with fewer "what does this do?" interruptions.</span></div>
+      <div><b>Coding agents</b><span>Claude Code, Cursor and Codex read the same index over MCP, under the same access rules.</span></div>
+    </div>
+    <p class="center" style="margin:26px 0 0"><a class="btn" href="/for-product-teams/">Celmis for product teams <span class="arw">→</span></a></p>
+  </div>
+</section>
+
 <section id="real" class="tint">
   <div class="wrap">
     <p class="eyebrow c">Not a mock</p>
@@ -589,7 +603,7 @@ docker compose --env-file .env up -d</pre>
     <h2>What people ask first</h2>
     <div class="faq">
       <details class="q"><summary>What is Celmis?</summary><p>Celmis is one self-hosted place to understand, review, secure and fix code. It indexes all of a team&#x27;s repositories once and keeps a symbol graph of them; asking questions across repositories, reviewing pull requests, auditing dependencies for CVEs, fixing from an alert as a pull request and serving coding agents over MCP are all ways of reading that one index. Fixing is one application of it, not the whole product.</p></details>
-      <details class="q"><summary>Who is Celmis for?</summary><p>Engineering teams that ship code and answer for it in production around the clock, especially product engineering teams that own several services at once. Instead of separate tools for search, review, dependency audit and fixing, each with its own access rules, one installation holds them over one index, so a small team can run several products and the integrations between them.</p></details>
+      <details class="q"><summary>Who is Celmis for?</summary><p>Product teams that ship code and answer for it in production around the clock: engineers, product engineers who own several services at once, and the product owners, product managers and analysts who decide what to build. Engineers review, audit and fix; product owners ask the code how the system behaves today through a read-only viewer account; everyone reads one index with one set of access rules, so a small team can run several products and the integrations between them.</p></details>
       <details class="q"><summary>Can Celmis trace dependencies across many repositories on our own servers?</summary><p>Yes, through the contracts between them. There is no limit on the number of repositories, and questions span repositories with file and line citations on both sides. Indexing records the HTTP routes each repository serves and calls and the packages it publishes and imports (Python, TypeScript and JavaScript, Go, Java). When a pull request removes a route or a function, removes a parameter or makes one required, or changes a route, the review names every consumer in the workspace&#x27;s other repositories with file and line, and reports repositories it could not check instead of calling them safe. It is not a graph of every function call: questions and the MCP refs tool still search other repositories by text, and say so.</p></details>
       <details class="q"><summary>Does Celmis merge or deploy fixes on its own?</summary><p>Fix from here never merges: it opens a pull request from an embedded session, and a person reviews and merges. The Software Factory, added in 3.4 and off by default, merges a step&#x27;s pull request on its own only at autonomy level L2, after green CI and a clean Celmis review. Celmis does not deploy; it reads what your own delivery pipeline reports.</p></details>
       <details class="q"><summary>How do coding agents such as Claude Code use Celmis?</summary><p>Through MCP, on one endpoint, /mcp/. A client signs in through the browser or with a personal token that names the repositories it may read. The code-reading tools find a symbol, read its body and list its callers across every readable repository, and brief returns the team&#x27;s own skills and checklists for a task. Plugins configure Claude Code, Codex and Cursor.</p></details>
