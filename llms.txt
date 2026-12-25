@@ -11,9 +11,12 @@
 > under `docker compose`, with the model provider of the operator's choice, and the
 > code never leaves the company's network.
 
-Celmis is for engineering teams that ship code and answer for it in production around
-the clock, which increasingly means product engineering teams that own several
-services at once. Instead of a separate tool for search, review, dependency audit,
+Celmis is for product teams that ship code and answer for it in production around
+the clock: engineers, product engineers who own several services at once, and the
+product owners, product managers and analysts who decide what to build. A product
+owner asks the code how the system behaves today through a read-only `viewer`
+account and gets answers that cite file and line; with a factory grant they can put
+a task to the Software Factory, and an engineer with review rights approves it. Instead of a separate tool for search, review, dependency audit,
 documentation and fixing, each with its own access rules and its own copy of the
 code, one installation holds all of them over one index and one access model. The aim
 is a small team that can run several products and the integrations between them.
@@ -271,6 +274,7 @@ Practical pages on self-hosted code review and code intelligence. Index: https:/
 - [Self-hosted SBOM generation and dependency audit (CycloneDX)](https://celmis.app/self-hosted-sbom-dependency-audit/): Celmis exports a CycloneDX 1.5 SBOM per repository and runs a deterministic dependency and CVE audit on your own server, with a verifiable evidence pack.
 - [Catch risky dependencies before CVE scanners can: install scripts, typosquats, lock drift](https://celmis.app/detect-malicious-dependencies-install-scripts-typosquats/): Seven deterministic checks read manifests and lock files, no model: install scripts, git dependencies, lookalike names, lock drift. A suspect name is flagged with a reason, never called malicious.
 - [Software Factory: from an issue to a merged pull request on your own server](https://celmis.app/software-factory-issue-to-merged-pr/): How the Celmis Software Factory takes a task through written decisions, steps and pull requests, what its three autonomy levels let it do alone, and what it does not do yet.
+- [Celmis for the whole product team: engineers, product engineers, product owners](https://celmis.app/for-product-teams/): One self-hosted index of a team's code, read by everyone who decides what to build: product owners and analysts ask it, product engineers run several services from it, engineers review and fix with it.
 - [Requirements that fit the code: why analysts should ask it first](https://celmis.app/requirements-that-fit-the-code/): When business analysts and product owners can ask the code how the system behaves today, fewer impossible requirements reach the sprint. Examples, and what Celmis gives them.
 - [Software Factory: more finished work from the same team](https://celmis.app/software-factory-more-output-same-team/): Agents implement the tasks people specify, so developer time moves to deciding and reviewing. Work that fits, one real task, the autonomy levels and what it does not do yet.
 - [Share a repository with another team, read-only and until a date](https://celmis.app/share-a-repository-with-another-team/): One workspace lets another read one repository for a fixed time, with private paths hidden and every change on record. Examples: integrations, analysts, reviews, contractors.

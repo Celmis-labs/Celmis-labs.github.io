@@ -1,6 +1,7 @@
 # Celmis, for AI agents
 
-Celmis puts everything an engineering team needs to understand, review, secure and fix
+Celmis puts everything a product team (engineers, product engineers, product owners and
+analysts) needs to understand, review, secure and fix
 its code in one self-hosted place. It indexes all of a team's repositories once and every
 tool reads that index: questions across repositories with file and line citations,
 pull-request review that looks past the changed repository, dependency and CVE audit with a

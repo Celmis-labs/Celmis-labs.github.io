@@ -1,5 +1,7 @@
 A product owner or business analyst can find out how the system behaves today without reading code or booking a developer: ask the question in plain language and read an answer that names the file and line it rests on. Celmis indexes a team's repositories on its own server, answers questions in the web chat, and checks every citation against the files before it shows a verdict. A `viewer` account reads and never writes, and its answers quote only code that person is allowed to see.
 
+What the rest of the team gets from the same index: [Celmis for product teams](/for-product-teams/).
+
 Why it pays off, with examples of requirements that would otherwise bounce: [requirements that fit the code](/requirements-that-fit-the-code/).
 
 ## The questions this is for
